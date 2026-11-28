@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="tr" class="dark">
 <head>
@@ -348,4 +347,403 @@
                     wrong: ['Rodajcı', 'Kurye', 'Turcu']
                 },
                 {
-                    q: 'S
+                    q: 'Soğuk havalarda motoru çalıştırıp hemen gazı köklemek neden sevilmez?',
+                    correct: 'Yağ henüz her yere tam dolaşmamış ve motor ısınmamış olur',
+                    wrong: ['Depo kapağı açılır', 'Fren hidroliği biter', 'Sinyaller yanmaz']
+                },
+                {
+                    q: 'Uzun yola çıkarken yanına alman gereken en temel koruyucu parçalardan biri nedir?',
+                    correct: 'Kask, mont, eldiven gibi koruyucu ekipman',
+                    wrong: ['Sadece güneş gözlüğü', 'Şemsiye', 'Termos']
+                }
+            ],
+            araba: [
+                {
+                    q: 'Sanayide ustaya "arabada avans vuruntusu var, bir de sibop ayarı kaçık galiba" dedin. Usta sana nasıl bakar?',
+                    correct: 'Sende para çok galiba, gel önce bir çay içelim',
+                    wrong: ['Gel kardeşim hemen şu bobini değiştirelim', 'O lastik havasındandır, sen devam et', 'Buna komple motor lazım']
+                },
+                {
+                    q: 'Frene basınca direksiyonda titreme hissediyorsan ilk bakılan yerlerden biri neresidir?',
+                    correct: 'Ön fren diskleri (yamulma/aşınma)',
+                    wrong: ['Silecek lastiği', 'Teyp sigortası', 'Ayna ayarı']
+                },
+                {
+                    q: 'Araçta "yağ yakma" muhabbeti döndüğünde genelde neye dikkat edilir?',
+                    correct: 'Egzozdan mavi/gri duman çıkması ve yağ seviyesinin eksilmesi',
+                    wrong: ['Cam suyunun azalması', 'Farların sararması', 'Kapı fitillerinin ötmesi']
+                },
+                {
+                    q: 'Baskı balata bitmeye yakınsa sürüşte en sık hangi belirti görülür?',
+                    correct: 'Gaza basınca devir yükselir ama araba hızlanmakta nazlanır (kaçırma)',
+                    wrong: ['Direksiyon ağırlaşır', 'Radyatör soğur', 'Kornanın sesi değişir']
+                },
+                {
+                    q: 'Kasislerden geçerken alttan "tak tuk" ya da "gacır gucur" ses geliyorsa akla ne gelir?',
+                    correct: 'Ön takım / amortisör / rotil / salıncak / burç bakımı',
+                    wrong: ['Yakıt filtresi', 'Buji kablosu', 'Anten']
+                },
+                {
+                    q: 'Hararet ibresi normalin üstüne çıkıp tırmanmaya başlarsa ilk yapman gereken nedir?',
+                    correct: 'Güvenli bir yerde durup motoru kontrol etmek, radyatör/su/fan durumuna bakmak',
+                    wrong: ['Gaza daha sert basıp rüzgarla soğutmak', 'Camları açıp müziği kısmak', 'Silecekleri çalıştırmak']
+                },
+                {
+                    q: 'Alt devirde cansız ama devirlenince açılan atmosferik bir araç için arkadaş ortamında ne denir?',
+                    correct: 'Üst devirde canlanıyor, çevirdikçe yürüyor',
+                    wrong: ['Dizel gibi torklu', 'Elektrikli gibi sessiz', 'Otomatik gibi vites atıyor']
+                },
+                {
+                    q: 'Sanayide "şunu bi bilgisayara bağlayalım" dendiğinde ne yapılıyor demektir?',
+                    correct: 'OBD arıza tespit cihazıyla beyindeki hata kodlarına bakılıyor',
+                    wrong: ['Oyun açılıyor', 'Lastik balans ayarı yapılıyor', 'Pasta-cila çekiliyor']
+                },
+                {
+                    q: 'Lastik basınçları dengesizse veya rot ayarı bozuksa araba ne yapar?',
+                    correct: 'Düz yolda bir tarafa çekme eğilimi gösterir ve lastik düzensiz aşınır',
+                    wrong: ['Vites kolu kilitlenir', 'Yakıt ibresi sıfırlanır', 'Sinyaller yanmaz']
+                },
+                {
+                    q: 'Aracı ilk çalıştırdığında akü lambası sönmüyorsa neye işaret eder?',
+                    correct: 'Şarj dinamosu / şarj sisteminde bir problem olabileceğine',
+                    wrong: ['Kapıların açık olduğuna', 'Klima gazının bittiğine', 'Camların kirli olduğuna']
+                }
+            ]
+        };
+
+        // Oyun Durum Değişkenleri
+        const QUESTION_DURATION = 15; // Saniye
+        const QUESTIONS_PER_ROUND = 10;
+
+        let currentCategory = 'araba';
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let speedBonus = 0;
+        let timeLeft = QUESTION_DURATION;
+        let timerInterval = null;
+        let autoAdvanceTimeout = null;
+        let isLocked = false;
+        let lastShareText = '';
+
+        // Fisher-Yates Karıştırma Algoritması (Hem soruları hem şıkları rastgele yapmak için)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Ekran Geçiş Yardımcısı
+        function showScreen(screenId) {
+            ['screen-home', 'screen-quiz', 'screen-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            const target = document.getElementById(screenId);
+            target.classList.remove('hidden');
+            target.classList.remove('animate-enter');
+            void target.offsetWidth; // Animasyonu yeniden tetikle
+            target.classList.add('animate-enter');
+        }
+
+        // Ana Ekrana Dön
+        function goHome() {
+            clearTimers();
+            document.getElementById('header-badge').classList.add('hidden');
+            showScreen('screen-home');
+        }
+
+        // Zamanlayıcıları Temizle
+        function clearTimers() {
+            if (timerInterval) clearInterval(timerInterval);
+            if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+            timerInterval = null;
+            autoAdvanceTimeout = null;
+        }
+
+        // Testi Başlat
+        function startQuiz(category) {
+            clearTimers();
+            currentCategory = category;
+            currentIndex = 0;
+            score = 0;
+            speedBonus = 0;
+
+            // Havuzdan rastgele 10 soru seç
+            const pool = QUESTION_POOLS[category] || QUESTION_POOLS.araba;
+            activeQuestions = shuffleArray(pool).slice(0, QUESTIONS_PER_ROUND);
+
+            // Kategori rozetlerini güncelle
+            const badgeEl = document.getElementById('quiz-category-badge');
+            const headerBadge = document.getElementById('header-badge');
+            headerBadge.classList.remove('hidden');
+
+            if (category === 'motor') {
+                badgeEl.innerHTML = '🏍️ Motor Testi';
+                badgeEl.className = 'px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-400 border border-cyan-500/30';
+                headerBadge.textContent = '🏍️ Motor Modu';
+            } else {
+                badgeEl.innerHTML = '🚗 Araba Testi';
+                badgeEl.className = 'px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30';
+                headerBadge.textContent = '🚗 Araba Modu';
+            }
+
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        // Aynı Kategoriyi Tekrar Oyna
+        function replayQuiz() {
+            startQuiz(currentCategory);
+        }
+
+        // Soruyu Ekrana Bas
+        function renderQuestion() {
+            clearTimers();
+            isLocked = false;
+
+            const qObj = activeQuestions[currentIndex];
+            const total = activeQuestions.length;
+
+            // Üst sayaç ve ilerleme güncelle
+            document.getElementById('quiz-progress-text').textContent = `${currentIndex + 1} / ${total}`;
+            document.getElementById('quiz-score-text').textContent = score;
+            document.getElementById('question-number-label').textContent = `Soru ${currentIndex + 1}`;
+            document.getElementById('question-text').textContent = qObj.q;
+
+            // Geri bildirim barını gizle
+            document.getElementById('feedback-bar').classList.add('hidden');
+
+            // Şıkları oluştur ve rastgele karıştır
+            const allOptions = shuffleArray([
+                { text: qObj.correct, isCorrect: true },
+                ...qObj.wrong.map(w => ({ text: w, isCorrect: false }))
+            ]);
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            allOptions.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.correct = opt.isCorrect ? '1' : '0';
+                btn.className = 'option-btn w-full text-left p-4 rounded-xl bg-steel/70 hover:bg-steel border border-slate-700/80 hover:border-slate-500 flex items-start gap-3.5 focus:outline-none';
+                btn.innerHTML = `
+                    <span class="opt-letter shrink-0 w-7 h-7 rounded-lg bg-garage border border-slate-700 flex items-center justify-center font-display font-bold text-xs text-slate-300 mt-0.5">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium text-slate-100 leading-snug">
+                        ${opt.text}
+                    </span>
+                `;
+                btn.onclick = () => handleAnswer(btn, opt.isCorrect);
+                container.appendChild(btn);
+            });
+
+            startTimer();
+        }
+
+        // 15 Saniyelik Geri Sayımı Başlat
+        function startTimer() {
+            timeLeft = QUESTION_DURATION;
+            const timerSecondsEl = document.getElementById('timer-seconds');
+            const timerBarEl = document.getElementById('timer-bar');
+            const timerPillEl = document.getElementById('timer-pill');
+
+            timerSecondsEl.textContent = timeLeft;
+            timerBarEl.style.width = '100%';
+            timerBarEl.className = 'h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-100 ease-linear';
+            timerPillEl.className = 'flex items-center gap-1.5 px-3 py-1 rounded-lg bg-steel border border-slate-700 font-display font-bold text-sm text-amber-400';
+
+            const startTime = Date.now();
+            const totalMs = QUESTION_DURATION * 1000;
+
+            timerInterval = setInterval(() => {
+                if (isLocked) return;
+
+                const elapsed = Date.now() - startTime;
+                const remainingMs = Math.max(0, totalMs - elapsed);
+                const remainingSec = Math.ceil(remainingMs / 1000);
+                const pct = (remainingMs / totalMs) * 100;
+
+                timerSecondsEl.textContent = remainingSec;
+                timerBarEl.style.width = `${pct}%`;
+
+                // Son 5 saniyede kırmızı uyarı rengine geç
+                if (remainingSec <= 5) {
+                    timerBarEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-100 ease-linear';
+                    timerPillEl.className = 'flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 font-display font-bold text-sm text-rose-400 animate-pulse';
+                }
+
+                if (remainingMs <= 0) {
+                    handleTimeUp();
+                }
+            }, 100);
+        }
+
+        // Kullanıcı Şık Seçtiğinde
+        function handleAnswer(selectedBtn, isCorrect) {
+            if (isLocked) return;
+            isLocked = true;
+            clearTimers();
+
+            const remainingSec = parseInt(document.getElementById('timer-seconds').textContent, 10) || 0;
+            const buttons = document.querySelectorAll('#options-container .option-btn');
+
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                const btnCorrect = btn.dataset.correct === '1';
+
+                if (btnCorrect) {
+                    btn.className = 'option-btn w-full text-left p-4 rounded-xl bg-emerald-500/20 border-2 border-emerald-500 flex items-start gap-3.5';
+                    btn.querySelector('.opt-letter').className = 'opt-letter shrink-0 w-7 h-7 rounded-lg bg-emerald-500 text-black flex items-center justify-center font-display font-bold text-xs mt-0.5';
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.className = 'option-btn w-full text-left p-4 rounded-xl bg-rose-500/20 border-2 border-rose-500 flex items-start gap-3.5';
+                    btn.querySelector('.opt-letter').className = 'opt-letter shrink-0 w-7 h-7 rounded-lg bg-rose-500 text-white flex items-center justify-center font-display font-bold text-xs mt-0.5';
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            const feedbackBar = document.getElementById('feedback-bar');
+            const feedbackMsg = document.getElementById('feedback-message');
+            feedbackBar.classList.remove('hidden');
+
+            if (isCorrect) {
+                score++;
+                speedBonus += Math.max(2, remainingSec); // Hızlı bilene ekstra hız puanı
+                document.getElementById('quiz-score-text').textContent = score;
+                feedbackMsg.textContent = '🔥 Tam isabet! Temiz bildin.';
+                feedbackMsg.className = 'text-sm font-bold text-emerald-400';
+            } else {
+                feedbackMsg.textContent = '❌ Yanlış şık! Doğrusu yeşille işaretlendi.';
+                feedbackMsg.className = 'text-sm font-bold text-rose-400';
+            }
+
+            // 1.3 saniye sonra otomatik sonraki soruya geç
+            autoAdvanceTimeout = setTimeout(() => {
+                nextQuestion();
+            }, 1300);
+        }
+
+        // Süre Dolduğunda
+        function handleTimeUp() {
+            if (isLocked) return;
+            isLocked = true;
+            clearTimers();
+
+            const buttons = document.querySelectorAll('#options-container .option-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.correct === '1') {
+                    btn.className = 'option-btn w-full text-left p-4 rounded-xl bg-emerald-500/20 border-2 border-emerald-500 flex items-start gap-3.5';
+                    btn.querySelector('.opt-letter').className = 'opt-letter shrink-0 w-7 h-7 rounded-lg bg-emerald-500 text-black flex items-center justify-center font-display font-bold text-xs mt-0.5';
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            const feedbackBar = document.getElementById('feedback-bar');
+            const feedbackMsg = document.getElementById('feedback-message');
+            feedbackBar.classList.remove('hidden');
+            feedbackMsg.textContent = '⏰ Süre bitti kanka! Geç kaldın.';
+            feedbackMsg.className = 'text-sm font-bold text-amber-400';
+
+            autoAdvanceTimeout = setTimeout(() => {
+                nextQuestion();
+            }, 1400);
+        }
+
+        // Sonraki Soru veya Sonuç Ekranı
+        function nextQuestion() {
+            clearTimers();
+            currentIndex++;
+            if (currentIndex < activeQuestions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Rütbe Hesapla ve Sonuç Kartını Göster
+        function showResults() {
+            clearTimers();
+            const total = activeQuestions.length;
+            const accuracy = Math.round((score / total) * 100);
+
+            let rankIcon = '🚌';
+            let rankTitle = 'Yaya / Otobüscü Modu';
+            let rankDesc = 'Kanka sen şimdilik durağa yürüyerek git, oradan bakarız.';
+            let borderClass = 'border-slate-600';
+
+            if (score >= 9) {
+                rankIcon = '👑';
+                rankTitle = 'Garaj Efsanesi';
+                rankDesc = 'Kulağın egzoz sesinden arıza okuyor, sanayide kimse seni kandıramaz.';
+                borderClass = 'border-amber-400';
+            } else if (score >= 7) {
+                rankIcon = '🏁';
+                rankTitle = 'Cadde / Makas Ustası';
+                rankDesc = 'Gazı açınca neyin ne olduğunu çözüyorsun, boş değilmişsin.';
+                borderClass = 'border-cyan-400';
+            } else if (score >= 4) {
+                rankIcon = '🔧';
+                rankTitle = 'Sanayi Çırağı';
+                rankDesc = 'Anahtar tutmayı biliyorsun ama usta gelince kenara çekilmen lazım.';
+                borderClass = 'border-emerald-400';
+            }
+
+            const catLabel = currentCategory === 'motor' ? '🏍️ Motor Testi' : '🚗 Araba Testi';
+            document.getElementById('result-category-tag').textContent = catLabel;
+            document.getElementById('result-rank-icon').textContent = rankIcon;
+            document.getElementById('result-rank-title').textContent = rankTitle;
+            document.getElementById('result-rank-desc').textContent = `"${rankDesc}"`;
+            document.getElementById('result-score').textContent = `${score}/${total}`;
+            document.getElementById('result-accuracy').textContent = `%${accuracy}`;
+            document.getElementById('result-speed-bonus').textContent = `+${speedBonus}`;
+
+            const cardEl = document.getElementById('rank-card');
+            cardEl.className = `rank-card-glow relative overflow-hidden bg-gradient-to-b from-garage to-[#0e1116] border-2 ${borderClass} rounded-3xl p-6 sm:p-8 text-center shadow-2xl space-y-5`;
+
+            // Paylaşım metnini hazırla
+            lastShareText = `GarajQuiz (${catLabel}) Sonucum:\n${rankIcon} Rütbe: ${rankTitle}\n🎯 Skor: ${score}/${total} (%${accuracy} isabet)\n"${rankDesc}"\nSen de bilgini test et!`;
+
+            showScreen('screen-result');
+        }
+
+        // Sonucu Panoya Kopyala (Iframe ve Mobil Uyumlu Fallback ile)
+        function copyShareResult() {
+            const textArea = document.createElement('textarea');
+            textArea.value = lastShareText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Rütbe sonucun panoya kopyalandı! Yapıştır paylaş.');
+            } catch (err) {
+                showToast('Kopyalanamadı, kartın ekran görüntüsünü alabilirsin.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Toast Bildirim Göster
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
