@@ -1,0 +1,351 @@
+```html
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garaj Quiz | Sanayi & Cadde Bilgi Testi</title>
+    <!-- Google Fonts: Inter & Chakra Petch (otomotiv/kadran havası için) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Chakra Petch', 'sans-serif'],
+                    },
+                    colors: {
+                        asphalt: '#0b0d10',
+                        garage: '#14171d',
+                        steel: '#1e232c',
+                        amberNeon: '#f59e0b',
+                        cyanNeon: '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Karbon / Asfalt dokulu arka plan ve ince parlamalar */
+        body {
+            background-color: #0b0d10;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        }
+
+        /* Seçim kartları ve şık animasyonları */
+        .option-btn {
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.2); }
+            50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.4); }
+        }
+        .rank-card-glow {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-enter {
+            animation: slideUpFade 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between antialiased selection:bg-amber-500 selection:text-black">
+
+    <!-- Üst Marka Barı -->
+    <header class="w-full max-w-2xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
+        <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-black font-display font-bold text-lg shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+                GQ
+            </div>
+            <div class="text-left">
+                <span class="font-display font-bold text-lg tracking-wide text-white block leading-none">GARAJ<span class="text-amber-500">QUIZ</span></span>
+                <span class="text-[11px] text-slate-400 tracking-wider uppercase">Sanayi & Cadde Arenası</span>
+            </div>
+        </button>
+
+        <div id="header-badge" class="hidden px-3 py-1 rounded-full bg-steel border border-slate-700/70 text-xs font-semibold text-slate-300">
+            10 Soru • 15 Sn
+        </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="w-full max-w-2xl mx-auto px-4 py-4 flex-1 flex flex-col justify-center">
+
+        <!-- 1. ANA EKRAN (KATEGORİ SEÇİMİ) -->
+        <section id="screen-home" class="animate-enter space-y-6">
+            <div class="text-center space-y-3 pt-2">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold">
+                    <span>⚡</span> 10 Soru • 15 Saniye • Rütbeni Kap
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+                    Sanayi & Cadde Bilgisi Testi
+                </h1>
+                <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                    Kuru ansiklopedi sorusu yok. Tarafını seç, süreyi eritmeden soruları patlat, <span class="text-slate-200 font-medium">rütbe kartını</span> kap!
+                </p>
+            </div>
+
+            <!-- Mod Seçim Kartları -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <!-- Motor Testi Kartı -->
+                <button onclick="startQuiz('motor')" class="group relative text-left bg-garage hover:bg-steel/80 border border-slate-800 hover:border-cyan-500/60 rounded-2xl p-6 transition-all duration-200 shadow-xl hover:shadow-cyan-500/10 focus:outline-none">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+                            🏍️
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase tracking-wider">
+                            2 Teker
+                        </span>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                        Motor Testi
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1.5 leading-relaxed">
+                        Rodaj, egzoz, viraj, zincir bakımı ve motorcu tayfa muhabbeti.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-cyan-400">
+                        <span>Rastgele 10 Soru Başlat</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </button>
+
+                <!-- Araba Testi Kartı -->
+                <button onclick="startQuiz('araba')" class="group relative text-left bg-garage hover:bg-steel/80 border border-slate-800 hover:border-amber-500/60 rounded-2xl p-6 transition-all duration-200 shadow-xl hover:shadow-amber-500/10 focus:outline-none">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+                            🚗
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                            4 Teker
+                        </span>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">
+                        Araba Testi
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1.5 leading-relaxed">
+                        Sanayi ustaları, baskı balata, hararet, ön takım ve cadde jargonu.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+                        <span>Rastgele 10 Soru Başlat</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Alt Bilgi Bandı -->
+            <div class="bg-garage/70 border border-slate-800/80 rounded-2xl p-4 flex items-center justify-between text-xs text-slate-400">
+                <div class="flex items-center gap-2">
+                    <span class="text-amber-500 text-base">🎲</span>
+                    <span>Her girişte sorular ve şıklar otomatik karıştırılır.</span>
+                </div>
+                <span class="hidden sm:inline text-slate-500 font-medium">Ücretsiz • Hızlı Tur</span>
+            </div>
+        </section>
+
+        <!-- 2. TEST EKRANI (OYUN ALANI) -->
+        <section id="screen-quiz" class="hidden space-y-5">
+            <!-- Üst Durum Çubuğu -->
+            <div class="bg-garage border border-slate-800 rounded-2xl p-4 space-y-3 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-category-badge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                            🚗 Araba Testi
+                        </span>
+                        <span id="quiz-progress-text" class="text-sm font-bold text-slate-300">
+                            1 / 10
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="text-xs font-semibold text-slate-400">
+                            Skor: <span id="quiz-score-text" class="text-white font-bold text-sm">0</span>
+                        </div>
+                        <div id="timer-pill" class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-steel border border-slate-700 font-display font-bold text-sm text-amber-400">
+                            <span>⏱</span>
+                            <span id="timer-seconds">15</span>s
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15 Saniyelik Geri Sayım Barı -->
+                <div class="w-full h-2 bg-steel rounded-full overflow-hidden">
+                    <div id="timer-bar" class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-100 ease-linear" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <!-- Soru Kartı -->
+            <div id="question-card" class="bg-garage border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl space-y-6">
+                <div class="space-y-2">
+                    <span id="question-number-label" class="text-xs font-bold uppercase tracking-widest text-slate-500">Soru 1</span>
+                    <h2 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-snug">
+                        Soru metni buraya gelecek...
+                    </h2>
+                </div>
+
+                <!-- Şıklar Listesi -->
+                <div id="options-container" class="space-y-3">
+                    <!-- JS ile doldurulacak -->
+                </div>
+
+                <!-- Anlık Geri Bildirim & Sonraki Butonu -->
+                <div id="feedback-bar" class="hidden pt-2 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                    <p id="feedback-message" class="text-sm font-semibold"></p>
+                    <button onclick="nextQuestion()" class="shrink-0 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+                        Sonraki Soru →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SONUÇ & RÜTBE KARTI EKRANI -->
+        <section id="screen-result" class="hidden animate-enter space-y-5">
+            <!-- Ekran Görüntüsüne Hazır Rütbe Kartı -->
+            <div id="rank-card" class="rank-card-glow relative overflow-hidden bg-gradient-to-b from-garage to-[#0e1116] border-2 border-amber-500/50 rounded-3xl p-6 sm:p-8 text-center shadow-2xl space-y-5">
+                <!-- Üst Etiket -->
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <span id="result-category-tag" class="px-3 py-1 rounded-full bg-steel border border-slate-700 text-slate-200">
+                        🚗 Araba Testi
+                    </span>
+                    <span class="font-display text-amber-500">GARAJQUIZ.APP</span>
+                </div>
+
+                <!-- Rütbe İkonu ve Başlığı -->
+                <div class="pt-2 space-y-2">
+                    <div id="result-rank-icon" class="w-20 h-20 mx-auto rounded-2xl bg-steel/90 border border-slate-700 flex items-center justify-center text-5xl shadow-inner">
+                        🏁
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-amber-400 pt-1">Kazanılan Rütbe</p>
+                    <h2 id="result-rank-title" class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Cadde / Makas Ustası
+                    </h2>
+                </div>
+
+                <!-- Samimi Yorum -->
+                <p id="result-rank-desc" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto bg-steel/50 border border-slate-800 rounded-2xl p-4 leading-relaxed">
+                    "Gazı açınca neyin ne olduğunu çözüyorsun, boş değilmişsin."
+                </p>
+
+                <!-- Skor İstatistikleri -->
+                <div class="grid grid-cols-3 gap-3 pt-1">
+                    <div class="bg-steel/70 border border-slate-800 rounded-2xl p-3">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Doğru</span>
+                        <span id="result-score" class="font-display text-xl sm:text-2xl font-bold text-white">8/10</span>
+                    </div>
+                    <div class="bg-steel/70 border border-slate-800 rounded-2xl p-3">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">İsabet</span>
+                        <span id="result-accuracy" class="font-display text-xl sm:text-2xl font-bold text-emerald-400">%80</span>
+                    </div>
+                    <div class="bg-steel/70 border border-slate-800 rounded-2xl p-3">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Hız Puanı</span>
+                        <span id="result-speed-bonus" class="font-display text-xl sm:text-2xl font-bold text-cyan-400">+42</span>
+                    </div>
+                </div>
+
+                <div class="text-[11px] text-slate-500 pt-1">
+                    Ekran görüntüsü al, arkadaşlarına at bakalım geçebilecekler mi!
+                </div>
+            </div>
+
+            <!-- Aksiyon Butonları -->
+            <div class="space-y-3">
+                <button onclick="copyShareResult()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                    <span>📋</span>
+                    <span>Sonucu Kopyala / Paylaş</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="replayQuiz()" class="py-3 px-4 rounded-2xl bg-garage hover:bg-steel border border-slate-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+                        <span>🔄</span>
+                        <span>Tekrar Oyna</span>
+                    </button>
+                    <button onclick="goHome()" class="py-3 px-4 rounded-2xl bg-garage hover:bg-steel border border-slate-700 text-slate-300 font-semibold text-sm flex items-center justify-center gap-2 transition">
+                        <span>🏠</span>
+                        <span>Kategori Değiştir</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Alt Bilgi -->
+    <footer class="w-full max-w-2xl mx-auto px-4 py-4 text-center text-xs text-slate-500">
+        GarajQuiz • Tamamen eğlence ve sanayi muhabbeti amaçlıdır.
+    </footer>
+
+    <!-- Bildirim (Toast) Kutusu -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-2">
+        <div class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-bold text-xs sm:text-sm shadow-xl flex items-center gap-2">
+            <span>✅</span>
+            <span id="toast-text">Sonuç panoya kopyalandı!</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * SORU HAVUZLARI (YENİ SORU EKLEMEK İÇİN SADECE DİZİYE YENİ OBJE EKLEYİN)
+         * Format: { q: "Soru", correct: "Doğru Cevap", wrong: ["Yanlış 1", "Yanlış 2", "Yanlış 3"] }
+         */
+        const QUESTION_POOLS = {
+            motor: [
+                {
+                    q: 'Motorcu tayfada "kanka rodajdayım, devri çok zorlamıyorum" lafı ne anlama gelir?',
+                    correct: 'Motoru yeni açtım/topladım, parçalar birbirine alışsın diye sakin gidiyorum',
+                    wrong: ['Depo tam dolu, hiç durmayacağım', 'Fren balatalarını yeni söktüm', 'Lastik basıncını 40 yaptım']
+                },
+                {
+                    q: 'Gazı kapattığında egzozdan "pat pat" ses geliyorsa ve sağa sola sıkarken coşuyorsa ilk akla ne gelir?',
+                    correct: 'Egzoz kaçağı / çiğ benzin / patlak muhabbeti',
+                    wrong: ['Far ampulü patlamıştır', 'Ayna gevşemiştir', 'Gösterge saati donmuştur']
+                },
+                {
+                    q: 'Şehir içinde kask takmadan veya açık kaskla yüksek sürate çıkınca yaşanan en klasik olay nedir?',
+                    correct: 'Gözler yaşarır, rüzgar sesi/uğultu beyni yorar ve sinek-böcek radar olur',
+                    wrong: ['Yakıt tüketimi düşer', 'Vitesler kendi kendine geçer', 'Lastik soğur']
+                },
+                {
+                    q: 'Yağmur ilk başladığında yolda en tehlikeli an neden o ilk 10-15 dakikadır?',
+                    correct: 'Yoldaki toz, yağ ve kir suyla karışıp sabun gibi kaygan tabaka yapar',
+                    wrong: ['Asfalt yumuşayıp erir', 'Lastikler şişer', 'Frenler ısınır']
+                },
+                {
+                    q: 'Zincir bakımı yapılmamış, kupkuru ve paslı bir zincirle gezerken ne olur?',
+                    correct: 'Şıkırtı/uğultu artar, zincir-dişli çabuk yıpranır ve kopma riski doğar',
+                    wrong: ['Motor daha az yakar', 'Süspansiyon yumuşar', 'Sele daha rahat olur']
+                },
+                {
+                    q: 'Lastik ısınmadan viraja sert girersen ne yaşarsın?',
+                    correct: 'Yol tutuşu zayıf olur, kayma/atılma ihtimali artar',
+                    wrong: ['Lastik asfaltı jilet gibi tutar', 'Egzoz sesi kısılır', 'Devir kesici devreye girer']
+                },
+                {
+                    q: 'Aküsü bitik bir motosiklette marşa basınca "tık tık" sesi geliyorsa ne anlama gelir?',
+                    correct: 'Akü voltajı marş motorunu çevirmeye yetmiyor',
+                    wrong: ['Şanzıman kilitlenmiş', 'Depoda hava kalmış', 'Debriyaj teli kopmuş']
+                },
+                {
+                    q: 'Kırmızı ışıkta dururken ayağını yere koymak yerine dengede durmaya çalışıp ayağı son anda indiren tiplere ne denir?',
+                    correct: 'Denge / lastik şovu yapan tayfa',
+                    wrong: ['Rodajcı', 'Kurye', 'Turcu']
+                },
+                {
+                    q: 'S
