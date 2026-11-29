@@ -44,13 +44,13 @@
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider">
           <span>GARAJQUIZ.APP</span>
           <span>•</span>
-          <span>100 SORU HAVUZU</span>
+          <span>400 SORU HAVUZU</span>
         </div>
         <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">
           GARAJ <span class="text-amber-500">QUIZ</span>
         </h1>
         <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto">
-          Her turda 50 soruluk havuzdan rastgele 10 soru gelir. Süre 15 saniye; sanayi, teknik ve efsane kasalarda rütbeni kap!
+          Her turda 200 soruluk havuzdan rastgele 10 soru gelir. Süre 15 saniye; sanayi, teknik ve efsane kasalarda rütbeni kap!
         </p>
       </div>
 
@@ -69,7 +69,7 @@
           id="player-name"
           type="text"
           maxlength="20"
-          placeholder="Örn: Tarık, MakasUstası..."
+          placeholder="Örn: Tarık, arabasevdam12..."
           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500"
         />
       </div>
@@ -82,7 +82,7 @@
         >
           <div class="flex items-center justify-between">
             <span class="text-2xl">🚗</span>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400">50 Soru</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400">200 Soru</span>
           </div>
           <h2 class="font-display text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
             Araba Testi
@@ -98,7 +98,7 @@
         >
           <div class="flex items-center justify-between">
             <span class="text-2xl">🏍️</span>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400">50 Soru</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400">200 Soru</span>
           </div>
           <h2 class="font-display text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
             Motor Testi
@@ -113,7 +113,6 @@
     <!-- 2. SORU EKRANI -->
     <section id="screen-quiz" class="hidden animate-enter space-y-4">
       <div class="bg-steel border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
-        <!-- Üst Bilgi Barı -->
         <div class="flex items-center justify-between gap-3">
           <span id="quiz-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-400">
             Araba Testi
@@ -126,18 +125,14 @@
           </div>
         </div>
 
-        <!-- İlerleme Çubuğu -->
         <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
           <div id="progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 10%;"></div>
         </div>
 
-        <!-- Soru Metni -->
         <h2 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-snug"></h2>
 
-        <!-- Şıklar -->
         <div id="options-container" class="space-y-2.5"></div>
 
-        <!-- Anlık Geri Bildirim & Sonraki Butonu -->
         <div id="feedback-bar" class="hidden pt-2 border-t border-slate-800/80 flex items-center justify-between gap-3">
           <p id="feedback-message" class="text-sm font-semibold"></p>
           <button
@@ -181,7 +176,6 @@
         </div>
       </div>
 
-      <!-- Aksiyon Butonları -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <button
           onclick="shareChallenge()"
@@ -211,515 +205,370 @@
 
   <script>
     // =========================================================================
-    // 50 ADET ARABA SORUSU
+    // 200 ADET ARABA SORUSU
     // =========================================================================
     const carQuestions = [
-      {
-        q: "Sanayide 'yatak sarmak' ne anlama gelir?",
-        options: ["Krank/biyel yataklarının yağsızlıktan aşınıp kaynaması", "Debriyaj balatasının sıyırması", "Triger kayışının kopması", "Radyatörün delinmesi"],
-        answer: 0
-      },
-      {
-        q: "Turbo beslemeli bir motorda 'wastegate' ne işe yarar?",
-        options: ["Yakıt pompasını soğutur", "Aşırı boost basıncını tahliye ederek turboyu korur", "Egzoz gazını katalizöre yönlendirir", "Emiş manifoldundaki vakumu artırır"],
-        answer: 1
-      },
-      {
-        q: "Kısa stroklu ve geniş çaplı (over-square) silindir yapısı neyi destekler?",
-        options: ["Düşük devirde dizel torku", "Daha yüksek devir çevirme isteği", "Daha az yağ tüketimi", "Daha uzun vites oranları"],
-        answer: 1
-      },
-      {
-        q: "Aşağıdaki araçlardan hangisi 'Wankel' (döner pistonlu) motoruyla efsaneleşmiştir?",
-        options: ["Mazda RX-7", "Honda Civic EG", "Nissan Silvia S15", "Subaru Impreza GC8"],
-        answer: 0
-      },
-      {
-        q: "Süspansiyonda 'negatif kamber' virajda nasıl bir etki sağlar?",
-        options: ["Tekerleğin üstü içeri yatar ve viraj tutuşu artar", "Tekerleğin altı dışa açılır ve direksiyon ağırlaşır", "Süspansiyon esnemesi tamamen kapanır", "Fren mesafesi iki katına çıkar"],
-        answer: 0
-      },
-      {
-        q: "Hangi şanzıman türünde vites geçişleri hidrolik kavrama ve planet dişli setleriyle yapılır?",
-        options: ["Klasik tam otomatik", "DSG / Çift kavramalı", "Sıralı (Sequential) yarış şanzımanı", "Kuru tip manuel"],
-        answer: 0
-      },
-      {
-        q: "Hararet göstergesi aniden yükseldiğinde ve kaloriferden soğuk hava geliyorsa ilk şüphelenilen nedir?",
-        options: ["Termostatın kapalı kalması veya soğutma suyu eksikliği", "Silecek suyunun bitmesi", "Akü kutup başının gevşemesi", "Alternatör kayışının gerginliği"],
-        answer: 0
-      },
-      {
-        q: "'LSD (Limited Slip Differential)' ne sağlar?",
-        options: ["İki tahrik tekerleği arasındaki hız farkını sınırlayıp tutuşu artırır", "Motor yağ basıncını sabitler", "ABS pompasının devreden çıkmasını sağlar", "Yakıt enjektör zamanlamasını değiştirir"],
-        answer: 0
-      },
-      {
-        q: "Efsanevi '2JZ-GTE' motoru hangi modelle özdeşleşmiştir?",
-        options: ["Toyota Supra Mk4", "Mitsubishi Lancer Evo VI", "Audi RS2 Avant", "BMW M3 E46"],
-        answer: 0
-      },
-      {
-        q: "Araçta 'blow-off valve' gazdan ayağı çekince ne yapar?",
-        options: ["Emiş hattındaki sıkışmış havayı tahliye eder", "Turbo pervanesini ters yönde döndürür", "Yakıt rail basıncını sıfırlar", "Egzoz kelebeğini kapatır"],
-        answer: 0
-      },
-      {
-        q: "Düşük devirde yüksek tork üreten atmosferik motorlarda hangisi öne çıkar?",
-        options: ["Daha uzun strok ve uygun emme manifoldu geometrisi", "Çok büyük tek turbo ve çok kısa vites", "Aşırı hafif volan ve dar emme kanalı", "Sadece yüksek oktan zorunluluğu"],
-        answer: 0
-      },
-      {
-        q: "Hangi marka 'Quattro' dört çeker sistemiyle ralli tarihinde iz bırakmıştır?",
-        options: ["Audi", "Peugeot", "Fiat", "Volvo"],
-        answer: 0
-      },
-      {
-        q: "Fren hidroliği zamanla ne emer ve bu durum freni nasıl etkiler?",
-        options: ["Nem emer; kaynama noktası düşer ve fren şişmesi yapabilir", "Motor yağı emer; balatalar yağlanır", "Hava emer; direksiyon sertleşir", "Frene hiçbir etkisi yoktur"],
-        answer: 0
-      },
-      {
-        q: "'Sleeper' terimi otomotiv kültüründe neyi ifade eder?",
-        options: ["Dışarıdan sıradan görünen ama kaput altında çok güçlü olan araç", "Sadece pist için soyulmuş yarış aracı", "Uzun yol kamyonu", "Fabrika çıkışı üstü açılır model"],
-        answer: 0
-      },
-      {
-        q: "Motor çalışırken yağ lambasının yanması ne anlama gelir?",
-        options: ["Yağ basıncının yetersiz olabileceğini gösterir; aracı durdurup kontrol etmelisin", "Cam suyunun azaldığını gösterir", "Sadece ampul testi yapıldığını gösterir", "Lastik basıncının düştüğünü gösterir"],
-        answer: 0
-      },
-      {
-        q: "BMW E46 M3'te yer alan ve yüksek devir çeviren atmosferik sıralı 6 silindir motor hangisidir?",
-        options: ["S54", "M50", "N20", "B58"],
-        answer: 0
-      },
-      {
-        q: "'Turbo lag' ne demektir?",
-        options: ["Gaz pedalına basıldıktan sonra turbonun istenen basıncı üretene kadar geçen gecikme", "Egzoz susturucusunun patlaması", "Vites kolunun boşluk yapması", "Radyatör fanının geç çalışması"],
-        answer: 0
-      },
-      {
-        q: "Hangi parça motorun krank milindeki titreşimleri sönümlemeye yardımcı olur?",
-        options: ["Krank kasnağı / harmonik dengeleyici", "Distribütör kapağı", "Yakıt şamandırası", "Silecek motoru"],
-        answer: 0
-      },
-      {
-        q: "Arkadan itişli (RWD) bir araçta 'oversteer' (arkadan kopma) nedir?",
-        options: ["Arka aksın virajda dışa doğru kaymaya başlaması", "Ön tekerleklerin direksiyonu dinlemeyip düz gitmesi", "Fren pedalının sertleşmesi", "Debriyajın kaçırması"],
-        answer: 0
-      },
-      {
-        q: "Önden çekişli (FWD) bir araçta viraj içinde gaza fazla basılınca sık görülen davranış nedir?",
-        options: ["Understeer (önden kayma / dışa açılma)", "Geri vitese geçme", "El freninin çekilmesi", "Direksiyonun kilitlenmesi"],
-        answer: 0
-      },
-      {
-        q: "'VTEC' sistemiyle bilinen marka hangisidir?",
-        options: ["Honda", "Mazda", "Hyundai", "Renault"],
-        answer: 0
-      },
-      {
-        q: "Triger kayışı koparsa girişim (interference) tipi bir motorda ne riski doğar?",
-        options: ["Pistonların subaplara çarparak ağır hasar vermesi", "Korna sesinin kesilmesi", "Bagaj kapağının açılması", "Klima gazının bitmesi"],
-        answer: 0
-      },
-      {
-        q: "'Intercooler' ne işe yarar?",
-        options: ["Turbo ile sıkıştırılıp ısınan havayı soğutarak yoğunluğunu artırır", "Motor yağını ısıtır", "Aküyü şarj eder", "Egzoz dumanını renklendirir"],
-        answer: 0
-      },
-      {
-        q: "Nissan Skyline GT-R R32, R33 ve R34 nesilleriyle özdeşleşen motor serisi hangisidir?",
-        options: ["RB26DETT", "SR20DE", "VQ35HR", "KA24DE"],
-        answer: 0
-      },
-      {
-        q: "Debriyaj baskı balatası bittiğinde en tipik belirti nedir?",
-        options: ["Devir yükseldiği halde hızlanmanın aynı oranda artmaması (kaçırma)", "Direksiyonun titremesi", "Farların sönmesi", "Hararetin sıfıra inmesi"],
-        answer: 0
-      },
-      {
-        q: "'Toe' (açı / klerans) ayarı bozuksa lastiklerde en sık ne görülür?",
-        options: ["Lastik sırtında düzensiz/kenar aşınması", "Jantın paslanması", "Subap kapağının çatlaması", "Yakıt deposunun delinmesi"],
-        answer: 0
-      },
-      {
-        q: "Hangi sistem frenleme sırasında tekerleklerin kilitlenmesini önleyerek direksiyon hakimiyetini korur?",
-        options: ["ABS", "TCS", "EGR", "TPMS"],
-        answer: 0
-      },
-      {
-        q: "Egzoz gazının bir kısmını yanma odasına geri göndererek NOx emisyonunu azaltan parça hangisidir?",
-        options: ["EGR valfi", "Baskı balata", "Rot başı", "Karter muhafazası"],
-        answer: 0
-      },
-      {
-        q: "Klasikleşmiş 'AE86' (Toyota Corolla Levin/Trueno) hangi sürüş tarzıyla özdeşleşmiştir?",
-        options: ["Drift / dağ inişi (touge)", "F1 pit stop", "Traktör çekişi", "Off-road kaya tırmanışı"],
-        answer: 0
-      },
-      {
-        q: "Volanın (flywheel) normalden daha hafif olması motorda nasıl bir etki yaratır?",
-        options: ["Motor devrinin daha çabuk yükselip düşmesi", "Rölantide klimanın kapanması", "Vites sayısının artması", "Direksiyonun hidrolik olması"],
-        answer: 0
-      },
-      {
-        q: "Motorda 'avansı vurmak' (detonasyon / vuruntu) neye yol açabilir?",
-        options: ["Piston ve segmanlarda ciddi hasar", "Camların buğulanması", "Sileceklerin hızlanması", "Gösterge ışığının sönmesi"],
-        answer: 0
-      },
-      {
-        q: "'Coilover' süspansiyon sisteminin temel özelliği nedir?",
-        options: ["Amortisör ve helezon yayın tek entegre ünite halinde yükseklik/sertlik ayarına izin vermesi", "Sadece arka camı ısıtması", "Yakıt pompasını devre dışı bırakması", "Far yıkama yapması"],
-        answer: 0
-      },
-      {
-        q: "Aşağıdakilerden hangisi 'boxer' (karşılıklı yatay silindir) motor düzeniyle bilinir?",
-        options: ["Subaru ve Porsche", "Fiat ve Alfa Romeo", "Peugeot ve Citroen", "Kia ve Hyundai"],
-        answer: 0
-      },
-      {
-        q: "Araçta 'karter basıncı' (kRANK karteri üflemesi) arttığında ne görülebilir?",
-        options: ["Yağ çubuğundan veya yağ kapağından duman/yağ buharı gelmesi", "Silecek suyunun taşması", "Radyatörün buz tutması", "Kornanın cızırdaması"],
-        answer: 0
-      },
-      {
-        q: "Jant 'offset (ET)' değeri azaldıkça (örneğin ET35'ten ET15'e indikçe) jant nasıl konumlanır?",
-        options: ["Dışa doğru daha fazla çıkar", "Tamamen içeri gömülür", "Çapı iki katına çıkar", "Bijon sayısı değişir"],
-        answer: 0
-      },
-      {
-        q: "'DSG' şanzımanların temel mimarisi nedir?",
-        options: ["Çift kavramalı yarı otomatik şanzıman", "CVT kayışlı şanzıman", "Tork konvertörlü klasik 4 ileri", "Sadece elektrikli tek oran"],
-        answer: 0
-      },
-      {
-        q: "Motor soğukken beyaz buhar çıkması her zaman arıza mıdır?",
-        options: ["Soğuk havalarda yoğuşma nedeniyle kısa süreli normal olabilir; sürekli yoğun beyaz duman contaya işaret edebilir", "Her zaman şanzıman bittiğini gösterir", "Her zaman lastik basıncının düşük olduğunu gösterir", "Her zaman akünün bittiğini gösterir"],
-        answer: 0
-      },
-      {
-        q: "Hangi parça alternatörden gelen elektriği düzenler ve aküyü aşırı şarjdan korur?",
-        options: ["Konjektör / voltaj regülatörü", "Rotil", "Salıncak burcu", "Egzantrik kasnağı"],
-        answer: 0
-      },
-      {
-        q: "'Restomod' ne demektir?",
-        options: ["Klasik bir aracın dış/iç karakterini koruyup modern yürür, fren veya motor teknolojisiyle yenilenmesi", "Aracın hurdaya ayrılması", "Sadece boyasının kazınması", "Plakasının iptal edilmesi"],
-        answer: 0
-      },
-      {
-        q: "Fren disklerinde 'yamulma' (warp) olduğunda frenlemede ne hissedilir?",
-        options: ["Frene basıldığında pedalda veya direksiyonda titreşim/vuruntu", "Vitesin boşa atması", "Klima kompresörünün durması", "Bagajın açılması"],
-        answer: 0
-      },
-      {
-        q: "Hangi motor tipi buji kıvılcımı olmadan sıkıştırılan havanın ısısıyla yakıtı ateşler?",
-        options: ["Dizel motor", "Wankel motor", "İki zamanlı benzinli motor", "Hidrojen yakıt hücreli motor"],
-        answer: 0
-      },
-      {
-        q: "'Strut bar' (kule gergisi) ön kuleler arasına takıldığında ne amaçlar?",
-        options: ["Şasi ön kısmının esnemesini azaltarak ön takım tepkisini netleştirmek", "Yakıt tüketimini yarıya indirmek", "Egzoz sesini susturmak", "Far ampulünü soğutmak"],
-        answer: 0
-      },
-      {
-        q: "Araçta 'sarı/turuncu motor arıza lambası' yandığında ne yapmalısın?",
-        options: ["Aracı güvenli şekilde kontrol edip OBD arıza kodu okutmak; ağır titreşim/hararet varsa durmak", "Hemen kontak kapatıp yokuş aşağı vurdurmak", "Sadece sigortayı sökmek", "Hiç aldırmadan kırmızı çizgide devir çevirmek"],
-        answer: 0
-      },
-      {
-        q: "Lancia Delta HF Integrale hangi alanın efsanesidir?",
-        options: ["Ralli (WRC) yarışları", "Formula 1 pit duvarı", "Drag yarışları", "Kamyon rallileri"],
-        answer: 0
-      },
-      {
-        q: "'Subframe' (ön/arka şasi beşiği) ne işe yarar?",
-        options: ["Süspansiyon ve aktarma organlarını taşıyıp yükü ana gövdeye yayar", "Cam sileceklerini çalıştırır", "Koltuk ısıtmasını sağlar", "Radyo antenini yükseltir"],
-        answer: 0
-      },
-      {
-        q: "Mavi renkli egzoz dumanı çoğunlukla neyin habercisidir?",
-        options: ["Motor yağının yanma odasında yakılması (segman/subap lastiği vb.)", "Cam suyunun karıştığını", "Klima gazının kaçtığını", "Lastiklerin yeni olduğunu"],
-        answer: 0
-      },
-      {
-        q: "Sanayide 'şanzıman inmesi' ne demektir?",
-        options: ["Debriyaj veya şanzıman tamiri için şanzımanın araçtan sökülüp indirilmesi", "Aracın çamura saplanması", "Havalı süspansiyonun alçalması", "Yakıt deposunun boşalması"],
-        answer: 0
-      },
-      {
-        q: "Hangi kavram motorun ürettiği döndürme kuvvetini ifade eder?",
-        options: ["Tork (Nm)", "Beygir gücü (HP)", "Sıkıştırma oranı", "Kamber açısı"],
-        answer: 0
-      },
-      {
-        q: "Beygir gücü (HP) ile tork arasındaki temel ilişki nedir?",
-        options: ["Güç, tork ile devrin çarpımıyla doğru orantılıdır", "Tork yalnızca elektrikli araçlarda bulunur", "Beygir gücü sadece fren mesafesini gösterir", "İkisi tamamen aynı fiziksel büyüklüktür"],
-        answer: 0
-      },
-      {
-        q: "Klasik 'Golf Mk1 GTI' otomotiv tarihinde neden önemlidir?",
-        options: ["Hot hatch sınıfının öncülerinden biri olarak kompakt spor otomobil akımını başlatması", "İlk uçan otomobil olması", "Altı tekerlekli üretilmesi", "Sadece tarım aracı olması"],
-        answer: 0
-      }
+      { q: "Sanayide 'yatak sarmak' ne anlama gelir?", options: ["Krank/biyel yataklarının yağsızlıktan aşınıp kaynaması", "Debriyaj balatasının sıyırması", "Triger kayışının kopması", "Radyatörün delinmesi"], answer: 0 },
+      { q: "Turbo beslemeli bir motorda 'wastegate' ne işe yarar?", options: ["Yakıt pompasını soğutur", "Aşırı boost basıncını tahliye ederek turboyu korur", "Egzoz gazını katalizöre yönlendirir", "Emiş manifoldundaki vakumu artırır"], answer: 1 },
+      { q: "Kısa stroklu ve geniş çaplı (over-square) silindir yapısı neyi destekler?", options: ["Düşük devirde dizel torku", "Daha yüksek devir çevirme isteği", "Daha az yağ tüketimi", "Daha uzun vites oranları"], answer: 1 },
+      { q: "Aşağıdaki araçlardan hangisi 'Wankel' (döner pistonlu) motoruyla efsaneleşmiştir?", options: ["Mazda RX-7", "Honda Civic EG", "Nissan Silvia S15", "Subaru Impreza GC8"], answer: 0 },
+      { q: "Süspansiyonda 'negatif kamber' virajda nasıl bir etki sağlar?", options: ["Tekerleğin üstü içeri yatar ve viraj tutuşu artar", "Tekerleğin altı dışa açılır ve direksiyon ağırlaşır", "Süspansiyon esnemesi tamamen kapanır", "Fren mesafesi iki katına çıkar"], answer: 0 },
+      { q: "Hangi şanzıman türünde vites geçişleri hidrolik kavrama ve planet dişli setleriyle yapılır?", options: ["Klasik tam otomatik", "DSG / Çift kavramalı", "Sıralı (Sequential) yarış şanzımanı", "Kuru tip manuel"], answer: 0 },
+      { q: "Hararet göstergesi aniden yükseldiğinde ve kaloriferden soğuk hava geliyorsa ilk şüphelenilen nedir?", options: ["Termostatın kapalı kalması veya soğutma suyu eksikliği", "Silecek suyunun bitmesi", "Akü kutup başının gevşemesi", "Alternatör kayışının gerginliği"], answer: 0 },
+      { q: "'LSD (Limited Slip Differential)' ne sağlar?", options: ["İki tahrik tekerleği arasındaki hız farkını sınırlayıp tutuşu artırır", "Motor yağ basıncını sabitler", "ABS pompasının devreden çıkmasını sağlar", "Yakıt enjektör zamanlamasını değiştirir"], answer: 0 },
+      { q: "Efsanevi '2JZ-GTE' motoru hangi modelle özdeşleşmiştir?", options: ["Toyota Supra Mk4", "Mitsubishi Lancer Evo VI", "Audi RS2 Avant", "BMW M3 E46"], answer: 0 },
+      { q: "Araçta 'blow-off valve' gazdan ayağı çekince ne yapar?", options: ["Emiş hattındaki sıkışmış havayı tahliye eder", "Turbo pervanesini ters yönde döndürür", "Yakıt rail basıncını sıfırlar", "Egzoz kelebeğini kapatır"], answer: 0 },
+      { q: "Düşük devirde yüksek tork üreten atmosferik motorlarda hangisi öne çıkar?", options: ["Daha uzun strok ve uygun emme manifoldu geometrisi", "Çok büyük tek turbo ve çok kısa vites", "Aşırı hafif volan ve dar emme kanalı", "Sadece yüksek oktan zorunluluğu"], answer: 0 },
+      { q: "Hangi marka 'Quattro' dört çeker sistemiyle ralli tarihinde iz bırakmıştır?", options: ["Audi", "Peugeot", "Fiat", "Volvo"], answer: 0 },
+      { q: "Fren hidroliği zamanla ne emer ve bu durum freni nasıl etkiler?", options: ["Nem emer; kaynama noktası düşer ve fren şişmesi yapabilir", "Motor yağı emer; balatalar yağlanır", "Hava emer; direksiyon sertleşir", "Frene hiçbir etkisi yoktur"], answer: 0 },
+      { q: "'Sleeper' terimi otomotiv kültüründe neyi ifade eder?", options: ["Dışarıdan sıradan görünen ama kaput altında çok güçlü olan araç", "Sadece pist için soyulmuş yarış aracı", "Uzun yol kamyonu", "Fabrika çıkışı üstü açılır model"], answer: 0 },
+      { q: "Motor çalışırken yağ lambasının yanması ne anlama gelir?", options: ["Yağ basıncının yetersiz olabileceğini gösterir; aracı durdurup kontrol etmelisin", "Cam suyunun azaldığını gösterir", "Sadece ampul testi yapıldığını gösterir", "Lastik basıncının düştüğünü gösterir"], answer: 0 },
+      { q: "BMW E46 M3'te yer alan ve yüksek devir çeviren atmosferik sıralı 6 silindir motor hangisidir?", options: ["S54", "M50", "N20", "B58"], answer: 0 },
+      { q: "'Turbo lag' ne demektir?", options: ["Gaz pedalına basıldıktan sonra turbonun istenen basıncı üretene kadar geçen gecikme", "Egzoz susturucusunun patlaması", "Vites kolunun boşluk yapması", "Radyatör fanının geç çalışması"], answer: 0 },
+      { q: "Hangi parça motorun krank milindeki titreşimleri sönümlemeye yardımcı olur?", options: ["Krank kasnağı / harmonik dengeleyici", "Distribütör kapağı", "Yakıt şamandırası", "Silecek motoru"], answer: 0 },
+      { q: "Arkadan itişli (RWD) bir araçta 'oversteer' (arkadan kopma) nedir?", options: ["Arka aksın virajda dışa doğru kaymaya başlaması", "Ön tekerleklerin direksiyonu dinlemeyip düz gitmesi", "Fren pedalının sertleşmesi", "Debriyajın kaçırması"], answer: 0 },
+      { q: "Önden çekişli (FWD) bir araçta viraj içinde gaza fazla basılınca sık görülen davranış nedir?", options: ["Understeer (önden kayma / dışa açılma)", "Geri vitese geçme", "El freninin çekilmesi", "Direksiyonun kilitlenmesi"], answer: 0 },
+      { q: "'VTEC' sistemiyle bilinen marka hangisidir?", options: ["Honda", "Mazda", "Hyundai", "Renault"], answer: 0 },
+      { q: "Triger kayışı koparsa girişim (interference) tipi bir motorda ne riski doğar?", options: ["Pistonların subaplara çarparak ağır hasar vermesi", "Korna sesinin kesilmesi", "Bagaj kapağının açılması", "Klima gazının bitmesi"], answer: 0 },
+      { q: "'Intercooler' ne işe yarar?", options: ["Turbo ile sıkıştırılıp ısınan havayı soğutarak yoğunluğunu artırır", "Motor yağını ısıtır", "Aküyü şarj eder", "Egzoz dumanını renklendirir"], answer: 0 },
+      { q: "Nissan Skyline GT-R R32, R33 ve R34 nesilleriyle özdeşleşen motor serisi hangisidir?", options: ["RB26DETT", "SR20DE", "VQ35HR", "KA24DE"], answer: 0 },
+      { q: "Debriyaj baskı balatası bittiğinde en tipik belirti nedir?", options: ["Devir yükseldiği halde hızlanmanın aynı oranda artmaması (kaçırma)", "Direksiyonun titremesi", "Farların sönmesi", "Hararetin sıfıra inmesi"], answer: 0 },
+      { q: "'Toe' (açı) ayarı bozuksa lastiklerde en sık ne görülür?", options: ["Lastik sırtında düzensiz/kenar aşınması", "Jantın paslanması", "Subap kapağının çatlaması", "Yakıt deposunun delinmesi"], answer: 0 },
+      { q: "Hangi sistem frenleme sırasında tekerleklerin kilitlenmesini önleyerek direksiyon hakimiyetini korur?", options: ["ABS", "TCS", "EGR", "TPMS"], answer: 0 },
+      { q: "Egzoz gazının bir kısmını yanma odasına geri göndererek NOx emisyonunu azaltan parça hangisidir?", options: ["EGR valfi", "Baskı balata", "Rot başı", "Karter muhafazası"], answer: 0 },
+      { q: "Klasikleşmiş 'AE86' hangi sürüş tarzıyla özdeşleşmiştir?", options: ["Drift / dağ inişi (touge)", "F1 pit stop", "Traktör çekişi", "Off-road kaya tırmanışı"], answer: 0 },
+      { q: "Volanın (flywheel) normalden daha hafif olması motorda nasıl bir etki yaratır?", options: ["Motor devrinin daha çabuk yükselip düşmesi", "Rölantide klimanın kapanması", "Vites sayısının artması", "Direksiyonun hidrolik olması"], answer: 0 },
+      { q: "Motorda 'avansı vurmak' (detonasyon) neye yol açabilir?", options: ["Piston ve segmanlarda ciddi hasar", "Camların buğulanması", "Sileceklerin hızlanması", "Gösterge ışığının sönmesi"], answer: 0 },
+      { q: "'Coilover' süspansiyon sisteminin temel özelliği nedir?", options: ["Amortisör ve helezon yayın tek ünite halinde yükseklik/sertlik ayarına izin vermesi", "Sadece arka camı ısıtması", "Yakıt pompasını devre dışı bırakması", "Far yıkama yapması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'boxer' (karşılıklı yatay silindir) motor düzeniyle bilinir?", options: ["Subaru ve Porsche", "Fiat ve Alfa Romeo", "Peugeot ve Citroen", "Kia ve Hyundai"], answer: 0 },
+      { q: "Araçta 'karter basıncı' / karter üflemesi arttığında ne görülebilir?", options: ["Yağ çubuğundan veya yağ kapağından duman/yağ buharı gelmesi", "Silecek suyunun taşması", "Radyatörün buz tutması", "Kornanın cızırdaması"], answer: 0 },
+      { q: "Jant 'offset (ET)' değeri azaldıkça jant nasıl konumlanır?", options: ["Dışa doğru daha fazla çıkar", "Tamamen içeri gömülür", "Çapı iki katına çıkar", "Bijon sayısı değişir"], answer: 0 },
+      { q: "'DSG' şanzımanların temel mimarisi nedir?", options: ["Çift kavramalı yarı otomatik şanzıman", "CVT kayışlı şanzıman", "Tork konvertörlü klasik 4 ileri", "Sadece elektrikli tek oran"], answer: 0 },
+      { q: "Motor soğukken beyaz buhar çıkması her zaman arıza mıdır?", options: ["Soğuk havalarda yoğuşma nedeniyle kısa süreli normal olabilir; sürekli yoğun beyaz duman contaya işaret edebilir", "Her zaman şanzıman bittiğini gösterir", "Her zaman lastik basıncının düşük olduğunu gösterir", "Her zaman akünün bittiğini gösterir"], answer: 0 },
+      { q: "Hangi parça alternatörden gelen elektriği düzenler ve aküyü aşırı şarjdan korur?", options: ["Konjektör / voltaj regülatörü", "Rotil", "Salıncak burcu", "Egzantrik kasnağı"], answer: 0 },
+      { q: "'Restomod' ne demektir?", options: ["Klasik aracın karakterini koruyup modern yürür, fren veya motor teknolojisiyle yenilenmesi", "Aracın hurdaya ayrılması", "Sadece boyasının kazınması", "Plakasının iptal edilmesi"], answer: 0 },
+      { q: "Fren disklerinde 'yamulma' (warp) olduğunda frenlemede ne hissedilir?", options: ["Frene basıldığında pedalda veya direksiyonda titreşim/vuruntu", "Vitesin boşa atması", "Klima kompresörünün durması", "Bagajın açılması"], answer: 0 },
+      { q: "Hangi motor tipi buji kıvılcımı olmadan sıkıştırılan havanın ısısıyla yakıtı ateşler?", options: ["Dizel motor", "Wankel motor", "İki zamanlı benzinli motor", "Hidrojen yakıt hücreli motor"], answer: 0 },
+      { q: "'Strut bar' (kule gergisi) ön kuleler arasına takıldığında ne amaçlar?", options: ["Şasi ön kısmının esnemesini azaltarak ön takım tepkisini netleştirmek", "Yakıt tüketimini yarıya indirmek", "Egzoz sesini susturmak", "Far ampulünü soğutmak"], answer: 0 },
+      { q: "Araçta turuncu/sarı motor arıza lambası yandığında en doğru yaklaşım nedir?", options: ["OBD kodu okutmak; ağır titreşim, yağ veya hararet varsa hemen durmak", "Kontak kapatıp vurdurmak", "Sigortayı sökmek", "Kırmızı çizgide devir çevirmek"], answer: 0 },
+      { q: "Lancia Delta HF Integrale hangi alanın efsanesidir?", options: ["Ralli (WRC) yarışları", "Formula 1 pit duvarı", "Drag yarışları", "Kamyon rallileri"], answer: 0 },
+      { q: "'Subframe' (ön/arka şasi beşiği) ne işe yarar?", options: ["Süspansiyon ve aktarma organlarını taşıyıp yükü ana gövdeye yayar", "Cam sileceklerini çalıştırır", "Koltuk ısıtmasını sağlar", "Radyo antenini yükseltir"], answer: 0 },
+      { q: "Mavi renkli egzoz dumanı çoğunlukla neyin habercisidir?", options: ["Motor yağının yanma odasında yakılması", "Cam suyunun karıştığını", "Klima gazının kaçtığını", "Lastiklerin yeni olduğunu"], answer: 0 },
+      { q: "Sanayide 'şanzıman inmesi' ne demektir?", options: ["Debriyaj veya şanzıman işlemi için şanzımanın araçtan sökülüp indirilmesi", "Aracın çamura saplanması", "Havalı süspansiyonun alçalması", "Yakıt deposunun boşalması"], answer: 0 },
+      { q: "Hangi kavram motorun ürettiği döndürme kuvvetini ifade eder?", options: ["Tork (Nm)", "Beygir gücü (HP)", "Sıkıştırma oranı", "Kamber açısı"], answer: 0 },
+      { q: "Beygir gücü (HP) ile tork arasındaki temel ilişki nedir?", options: ["Güç, tork ile devrin çarpımıyla doğru orantılıdır", "Tork yalnızca elektrikli araçlarda bulunur", "Beygir gücü sadece fren mesafesini gösterir", "İkisi tamamen aynı büyüklüktür"], answer: 0 },
+      { q: "Klasik 'Golf Mk1 GTI' otomotiv tarihinde neden önemlidir?", options: ["Hot hatch sınıfının öncülerinden biri olarak kompakt spor otomobil akımını başlatması", "İlk uçan otomobil olması", "Altı tekerlekli üretilmesi", "Sadece tarım aracı olması"], answer: 0 },
+      { q: "Sıkıştırma oranı (compression ratio) yükseldiğinde benzinli motorda ne eğilimi artar?", options: ["Termal verim artarken vuruntu (detonasyon) riski de yükselir", "Yağ tüketimi sıfırlanır", "Yakıt enjektörleri kapanır", "Egzoz susturucusu büyür"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'katalitik konvertör'ün temel görevidir?", options: ["Zararlı egzoz gazlarını kimyasal tepkimelerle daha az zararlı gazlara dönüştürmek", "Turboyu yağlamak", "Aküyü şarj etmek", "Silecek suyunu ısıtmak"], answer: 0 },
+      { q: "'Downpipe' modifikasyonu genellikle nerede yapılır?", options: ["Turbo çıkışından katalitik/egzoz hattına giden ilk boruda", "Ön tampon panjurunda", "Direksiyon kolonunda", "Yakıt kapağında"], answer: 0 },
+      { q: "Araçta 'süspansiyon kulesi' (strut mount) üstündeki bilye bozulursa ne hissedilir?", options: ["Direksiyon çevirirken takırtı/sertlik veya yayın atlaması", "Farların titremesi", "Radyonun çekmemesi", "Sileceklerin durması"], answer: 0 },
+      { q: "Aşağıdaki araçlardan hangisi 'VTEC Turbo' veya 'K20' gibi motorlarıyla tanınır?", options: ["Honda Civic Type R", "Renault Clio Symbol", "Fiat Egea", "Toyota Corolla Hybrid"], answer: 0 },
+      { q: "Hangi durumda 'hararet' yükselmesi contayı yakmaya kadar gidebilir?", options: ["Su eksilmesi, termostat arızası veya fan/devirdaim sorununda zorlayarak sürmekte", "Cam suyu bitince", "Park lambası yanınca", "Silecekler çalışınca"], answer: 0 },
+      { q: "'Rotil' ve 'rot başı' hangi sistemin kritik parçalarıdır?", options: ["Ön takım ve direksiyon/süspansiyon bağlantısının", "Yakıt deposunun", "Klima sisteminin", "Egzoz manifoldunun"], answer: 0 },
+      { q: "Manuel şanzımanda vites geçerken 'cartlama' sesi duyulmasının sık sebeplerinden biri nedir?", options: ["Debriyajın tam ayırmaması veya senkromeç aşınması", "Silecek suyunun azalması", "Antifriz rengi", "Korna rölesi"], answer: 0 },
+      { q: "Kış lastiklerinin yaz lastiklerine göre temel avantajı nedir?", options: ["Düşük sıcaklıklarda esnekliğini koruyan kauçuk hamuru ve kar/ıslak tahliye desenleri", "Sadece yazın daha sessiz olması", "Jantları büyütmesi", "Yakıt deposunu genişletmesi"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'diffüzör'ün aerodinamik amacına yakındır?", options: ["Araç altından çıkan hava akışını düzenleyerek arka yere basma kuvvetine katkı sağlamak", "Cam suyunu püskürtmek", "Kapıları kilitlemek", "Aküyü soğutmak"], answer: 0 },
+      { q: "Motorda 'subap ayarı' (subap boşluğu) bozulursa ne olabilir?", options: ["Rölanti bozukluğu, güç kaybı, tekleme veya subap yanması", "Sileceklerin hızlanması", "Klima gazının eksilmesi", "Bagaj amortisörünün sertleşmesi"], answer: 0 },
+      { q: "Hangi parça motor bloğunun alt kısmında yağın toplandığı haznedir?", options: ["Karter (oil pan)", "Külbütör kapağı", "Radyatör", "Emiş manifoldu"], answer: 0 },
+      { q: "Aşağıdaki modellerden hangisi 'GR Yaris' ile öne çıkan kompakt performans modelidir?", options: ["Toyota GR Yaris", "Fiat Doblo", "Renault Kangoo", "Volkswagen Caddy"], answer: 0 },
+      { q: "'Anti-lag system' (ALS) ralli araçlarında neyi hedefler?", options: ["Gaz bırakıldığında da turbonun devrini/basıncını canlı tutarak turbo gecikmesini azaltmayı", "Klima kompresörünü kapatmayı", "ABS'yi açmayı", "Silecekleri durdurmayı"], answer: 0 },
+      { q: "Yakıt enjektörleri tıkalı veya işemesi bozuksa motorda hangi belirti görülebilir?", options: ["Tekleme, rölanti dalgalanması, çekiş düşüklüğü veya yakıt artışı", "Direksiyonun kitlenmesi", "Camların açılmaması", "Kornanın kesilmesi"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'kasa kodu' örneğidir?", options: ["E36 (BMW 3 Serisi)", "95W (Yakıt türü)", "DOT4 (Hidrolik)", "PSI (Basınç)"], answer: 0 },
+      { q: "Araçta 'siyah duman' (özellikle dizel veya zengin karışımlı benzinlide) neye işaret edebilir?", options: ["Fazla yakıt / eksik hava (hava filtresi, enjektör, turbo/kaçak vb.)", "Temiz motor yağına", "Yeni lastiklere", "Cam suyuna"], answer: 0 },
+      { q: "'Volant göbeği' / çift kütleli volant (DMF) arızasında hangi belirti sık görülür?", options: ["Rölantide veya kalkışta/stopta vuruntu ve titreşim", "Farların yanmaması", "Sileceklerin takılması", "Radyonun cızırdaması"], answer: 0 },
+      { q: "Aşağıdaki markalardan hangisi 'AMG' performans bölümüyle bilinir?", options: ["Mercedes-Benz", "Peugeot", "Mazda", "Suzuki"], answer: 0 },
+      { q: "Aşağıdaki markalardan hangisi 'M' performans bölümüyle bilinir?", options: ["BMW", "Kia", "Skoda", "Dacia"], answer: 0 },
+      { q: "Aşağıdaki markalardan hangisi 'RS' / 'Cupra' gibi sportif çizgilerle de anılır?", options: ["Audi / Seat-Cupra", "Dacia", "Iveco", "MAN"], answer: 0 },
+      { q: "'Kule gergisi' (strut brace) aracın hangi iki noktasını birbirine bağlar?", options: ["Sağ ve sol ön amortisör kulelerinin üstünü", "Ön ve arka tamponu", "Sol ön ve sağ arka kapıyı", "Yakıt deposu ile radyatörü"], answer: 0 },
+      { q: "Motor soğutma suyunda 'yağ karışması' (tahin kıvamı/yağ tabakası) neyin şüphesini artırır?", options: ["Silindir kapak contası veya yağ soğutucusu arızasının", "Silecek suyunun azalmasının", "Lastik basıncının düşmesinin", "Polen filtresinin dolmasının"], answer: 0 },
+      { q: "Hangi parçanın aşınması veya gevşemesi şarj lambasının yanmasına ve alternatörün çalışmamasına yol açabilir?", options: ["V kayışı / alternatör kayışı", "Rotil", "Karter tapası", "Bagaj kilidi"], answer: 0 },
+      { q: "Aşağıdaki araçlardan hangisi 'Porsche 911' ile özdeşleşen klasik motor yerleşimini sürdürür?", options: ["Arkada konumlanan boxer motor", "Ortada 12 silindir dizel", "Önde elektrikli tek vites", "Tavan üstü motor"], answer: 0 },
+      { q: "'Havalı süspansiyon' (air suspension) sisteminin temel avantajı nedir?", options: ["Hava yastıklarıyla sürüş yüksekliği ve konfor/sertlik ayarı sunması", "Yakıtı bedava yapması", "Lastik aşınmasını sıfırlaması", "Vites kutusunu iptal etmesi"], answer: 0 },
+      { q: "Debriyaj pedalına basıldığında ses kesiliyor, bırakıldığında ses geliyorsa sanayide ilk akla gelenlerden biri nedir?", options: ["Şanzıman prizdirek bilyası / şanzıman içi rulmanlar", "Silecek motoru", "Korna düğmesi", "Yakıt şamandırası"], answer: 0 },
+      { q: "Debriyaj pedalına basıldığında ses geliyorsa neyden şüphelenilir?", options: ["Baskı balata / debriyaj rulmanı (bilyası)", "Cam suyu pompası", "Anten kablosu", "Plaka lambası"], answer: 0 },
+      { q: "'Bujiler' benzinli motorda ne işe yarar?", options: ["Sıkıştırılmış hava-yakıt karışımını ateşleyecek kıvılcımı üretir", "Motor yağını soğutur", "Fren basıncını artırır", "Direksiyonu çevirir"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'yakıt pompası' arızasının belirtilerinden olabilir?", options: ["Marş basıp aracın çalışmaması veya yüksek devirde/yükte tekleme/stop", "Camların açılmaması", "Sileceklerin hızlı çalışması", "Kornanın kısılması"], answer: 0 },
+      { q: "Araçta 'süspansiyon salıncağı' (kontrol kolu) ne işe yarar?", options: ["Tekerleği şasiye bağlayıp dikey hareketine izin verirken yatay/boyuna kuvvetleri karşılar", "Yakıtı buharlaştırır", "Klima havasını soğutur", "Far açısını ayarlar"], answer: 0 },
+      { q: "Klasik 'Renault 5 Turbo' veya 'Clio Williams' hangi otomotiv kültürüne göz kırpar?", options: ["80'ler-90'lar sıcak hatch / ralli homologasyon ruhuna", "Ağır vasıta çekiciliğine", "Tekne motorlarına", "Tarım biçerdöverlerine"], answer: 0 },
+      { q: "'Vakum kaçağı' (emme manifoldu hava kaçağı) motorda nasıl bir etki yapabilir?", options: ["Yüksek/düzensiz rölanti, fakir karışım ve tekleme", "Lastiklerin şişmesi", "Bagajın açılması", "Kornanın ötmesi"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'CVT' şanzımanların tipik hissedilen özelliğidir?", options: ["Sabit oranlı vites atışı yerine devrin ve oranın kademesiz değişmesi", "Her viteste sert debriyaj tekmesi", "Sadece 2 ileri vites", "Pedalsız kuru balata"], answer: 0 },
+      { q: "Fren balataları inceldiğinde bazı araçlarda duyulan metalik sürtme/cıyak sesi neyi haber verir?", options: ["Balata ömrünün azaldığını / aşınma uyarısını", "Akünün dolduğunu", "Yağın değiştiğini", "Sileceklerin bittiğini"], answer: 0 },
+      { q: "Aşağıdaki markalardan hangisi 'Supra', 'Celica' ve 'MR2' gibi modelleriyle de tanınır?", options: ["Toyota", "Dacia", "Seat", "Skoda"], answer: 0 },
+      { q: "Aşağıdaki markalardan hangisi 'RX-7', 'RX-8' ve 'MX-5 Miata' ile bilinir?", options: ["Mazda", "Fiat", "Peugeot", "Opel"], answer: 0 },
+      { q: "Aşağıdaki markalardan hangisi 'Impreza WRX STI' ile efsaneleşmiştir?", options: ["Subaru", "Citroen", "Volvo", "Hyundai"], answer: 0 },
+      { q: "Aşağıdaki markalardan hangisi 'Lancer Evolution' ile ralli/sokak kültüründe yer alır?", options: ["Mitsubishi", "Renault", "Dacia", "Fiat"], answer: 0 },
+      { q: "Aşağıdaki markalardan hangisi 'Silvia' ve 'GT-R' ile bilinir?", options: ["Nissan", "Alfa Romeo", "Lancia", "Seat"], answer: 0 },
+      { q: "Araçta 'devirdaim pompası' (su pompası) bozulursa ne olur?", options: ["Soğutma sıvısı dolaşımı aksar ve hararet yükselir", "Lastik basıncı düşer", "Camlar buğulanır", "Korna çalışmaz"], answer: 0 },
+      { q: "'Katalizör iptali' veya 'düz boru' egzozda neyi değiştirir?", options: ["Geri basıncı/sesi ve emisyon değerlerini değiştirir (muayene/yasal sınırlar dikkate alınmalıdır)", "Direksiyon açısını", "Lastik ebadını", "Silecek hızını"], answer: 0 },
+      { q: "Araçta 'süspansiyon burçları' yıprandığında hangi durum görülebilir?", options: ["Kasis/çukurda tıkırtı, boşluk hissi ve yol tutuşta/rot ayarında bozulma", "Farların kendi kendine sönmesi", "Radyonun kapanması", "Yakıt kapağının kitlenmesi"], answer: 0 },
+      { q: "Hangi sürüş düzeninde motor önde ve güç arka tekerleklere iletilir?", options: ["FR (Front-engine, Rear-wheel-drive)", "MR (Mid-engine, Rear-wheel-drive)", "FF (Front-engine, Front-wheel-drive)", "RR (Rear-engine, Rear-wheel-drive)"], answer: 0 },
+      { q: "Hangi sürüş düzeninde motor önde ve güç ön tekerleklere iletilir?", options: ["FF (Önden motor, önden çekiş)", "RR (Arkadan motor, arkadan itiş)", "MR (Ortadan motor, arkadan itiş)", "Sadece 4x4 kilitli"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'krank sensörü' arızasının tipik sonuçlarından biridir?", options: ["Marş basmasına rağmen çalışmama veya seyir halinde aniden stop etme", "Cam suyunun bitmesi", "Sileceklerin durması", "Kornanın cızırdaması"], answer: 0 },
+      { q: "'Eksantrik mili' (camshaft) motorda neyi yönetir?", options: ["Subapların açılıp kapanma zamanlamasını ve miktarını", "Tekerlek bijonlarını", "Direksiyon mafsalını", "Radyatör fanını"], answer: 0 },
+      { q: "DOHC (Double Overhead Camshaft) ne demektir?", options: ["Silindir kapağında çift eksantrik mili bulunması", "Çift turbo bulunması", "Çift yakıt deposu bulunması", "Çift direksiyon simidi bulunması"], answer: 0 },
+      { q: "Sıkıştırılmış havanın turbo ile beslenip emme hattına gönderilmesinde 'boost' neyi ifade eder?", options: ["Atmosferik basıncın üzerindeki aşırı doldurma basıncını", "Motor yağ sıcaklığını", "Fren pedal boşluğunu", "Akü voltajını"], answer: 0 },
+      { q: "Araçta 'şarj dinamosu' (alternatör) arızalanırsa akü ne olur?", options: ["Şarj olamaz ve zamanla deşarj olup araç elektriksiz kalabilir", "Kendi kendine iki kat dolar", "Yağ sızdırır", "Patlar"], answer: 0 },
+      { q: "'Külbütör kapağı' (subap kapağı) contasından yağ kaçırıyorsa ne görülür?", options: ["Motor üst kısmında/buji kuyularında yağ terlemesi veya sızıntısı", "Radyatörde su kaçağı", "Fren diskinde çizik", "Lastikte balon"], answer: 0 },
+      { q: "Fren hidroliğinde 'DOT 4' ile 'DOT 5.1' neye işaret eder?", options: ["Fren hidroliği standart/kaynama noktası sınıflarına", "Lastik hamuruna", "Motor yağına", "Cam suyuna"], answer: 0 },
+      { q: "Araçta 'el freni' çekili unutulup kısa mesafe gidilirse ne riski oluşur?", options: ["Arka frenlerin aşırı ısınıp balata/disk hasarı veya tutuş kaybı", "Ön camın çatlaması", "Direksiyonun kilitlenmesi", "Sileceklerin bozulması"], answer: 0 },
+      { q: "Aşağıdaki araçlardan hangisi 'hot hatch' sınıfının klasik örneklerinden biridir?", options: ["Volkswagen Golf GTI", "Mercedes Sprinter", "Ford Transit", "Iveco Daily"], answer: 0 },
+      { q: "Araçta 'rölanti valfi / boğaz kelebeği' kirlendiğinde ne sık görülür?", options: ["Rölantide dalgalanma, stop etme eğilimi veya gaz tepkisinde gecikme", "Lastik diş derinliği azalması", "Zincir uzaması", "Ayna buğulanması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'karter koruma' (karter muhafaza) parçasının amacıdır?", options: ["Motor altını taş, kasis veya sürtme darbelerine karşı korumak", "Turboyu soğutmak", "Cam suyunu püskürtmek", "Frenleri kilitlemek"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'hava filtresi' tıkandığında görülebilecek etkilerdendir?", options: ["Hava akışının kısıtlanmasıyla çekiş düşüklüğü ve yakıt tüketiminde artış", "Lastik basıncının yükselmesi", "Kornanın sesinin değişmesi", "Camların buğulanması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'polen filtresi'nin (kabin filtresi) görevidir?", options: ["İçeri giren havanın toz, polen ve partiküllerini süzmek", "Motor yağını süzmek", "Yakıtı süzmek", "Fren hidroliğini süzmek"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'yakıt filtresi'nin görevidir?", options: ["Depodan gelen yakıttaki kir ve partikülleri süzerek enjektör/pompayı korumak", "Kabin havasını temizlemek", "Motor suyunu soğutmak", "Aküyü korumak"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'yağ filtresi'nin görevidir?", options: ["Dolaşan motor yağındaki metal partikül ve tortuları süzmek", "Egzoz gazını arıtmak", "Cam suyunu temizlemek", "Lastik havasını dengelemek"], answer: 0 },
+      { q: "Araçta 'ESP / ESC' (Elektronik Denge Kontrolü) ne işe yarar?", options: ["Kayma/savrulma algıladığında tekerleklere seçici fren uygulayıp motor gücünü yöneterek dengeyi korumaya yardımcı olur", "Sadece hız sabitleme yapar", "Camları açar", "Kornayı çalar"], answer: 0 },
+      { q: "'TCS / ASR' (Çekiş Kontrol Sistemi) temel olarak neyi engellemeye çalışır?", options: ["Kalkışta veya gaza basıldığında tahrik tekerleklerinin patinaj çekmesini", "Kapıların açık kalmasını", "Sileceklerin çalışmasını", "Farların sönmesini"], answer: 0 },
+      { q: "Aşağıdaki terimlerden hangisi 'tek seferde kalkış / hızlanma' anlamında da kullanılır?", options: ["Launch (kalkış)", "Parking", "Wiper", "Defroster"], answer: 0 },
+      { q: "'Launch control' (kalkış kontrolü) neyi optimize etmeyi hedefler?", options: ["Duran konumdan maksimum çekiş ve kontrollü kalkış ivmelenmesini", "Park manevrasını", "Cam yıkamayı", "Radyo kanalı aramayı"], answer: 0 },
+      { q: "Araçta 'süspansiyon yayının' (helezon) kırılması durumunda ne görülebilir?", options: ["Aracın o köşesinin çökmesi ve esnemede/kasislerde vuruntu/ses", "Klima gazının bitmesi", "Radyonun çekmemesi", "Sileceklerin hızlanması"], answer: 0 },
+      { q: "Aşağıdaki durumlardan hangisi 'rot ayarı' (ön düzen) bozukluğuna işaret edebilir?", options: ["Direksiyonun düz tutulduğunda aracın tek tarafa çekmesi veya direksiyon simidinin eğri durması", "Cam suyunun azalması", "Kornanın cızırdaması", "Antenin kırılması"], answer: 0 },
+      { q: "Aşağıdaki durumlardan hangisi 'balans ayarı' bozukluğuna işaret edebilir?", options: ["Belirli hız aralıklarında (örneğin 90-120 km/s) direksiyonda veya araçta titreşim", "Farların kısık yanması", "Radyonun kesilmesi", "Kapıların kilitlenmemesi"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'atmosferik' motoru tanımlar?", options: ["Silindirlere havayı turbo veya supercharger olmadan emme strokuyla alan motor", "Çift turbolu dizel motor", "Elektrikli motor", "Wankel motor"], answer: 0 },
+      { q: "'Supercharger' ile 'turbocharger' arasındaki temel farklardan biri nedir?", options: ["Supercharger genellikle motordan kayış/mekanik tahrik alır; turbo egzoz gazıyla çalışır", "Supercharger suya dayanıklıdır", "Turbo sadece aküyle çalışır", "İkisi tamamen aynı parçadır"], answer: 0 },
+      { q: "Araçta 'şanzıman yağı' kontrolü veya değişimi ihmal edilirse ne risk doğar?", options: ["Aşınma, ısınma, vites geçişlerinde sertleşme veya şanzıman arızası", "Camların buğulanması", "Sileceklerin durması", "Kornanın ötmesi"], answer: 0 },
+      { q: "Aşağıdaki terimlerden hangisi 'vites oranlarının birbirine yakın olması' anlamına gelen 'sık oranlı' (close-ratio) şanzımanı ifade eder?", options: ["Vites değişimlerinde motor devrinin fazla düşmeden güç bandında kalmasını sağlayan yapı", "Sadece geri vites bulunması", "Vites kolunun olmaması", "Sadece 1. vitesin çalışması"], answer: 0 },
+      { q: "Aşağıdaki terimlerden hangisi 'uzun vites oranları'nın (uzun şanzıman) tipik etkisidir?", options: ["Aynı hızda daha düşük devir çevirme ve otoyol/uzun yolda yakıt/devir avantajı", "Sürekli patinaj çekme", "Frenlerin tutmaması", "Kornanın susması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'aks körüğü' (aks keçesi) yırtılırsa zamanla görülebilecek sorundur?", options: ["Gres yağının dışarı çıkıp aks kafasına toz/su girmesi ve dönüşlerde tıkırtı/bozulma", "Cam suyunun eksilmesi", "Farların sönmesi", "Radyonun kapanması"], answer: 0 },
+      { q: "Araçta 'süspansiyon amortisörü' patlarsa/yağ kaçırırsa ne hissedilir?", options: ["Kasis/çukur sonrası aracın salınımının sönümlenemeyip zıplaması ve yol tutuşun düşmesi", "Direksiyonun kitlenmesi", "Sileceklerin hızlanması", "Kornanın cızırdaması"], answer: 0 },
+      { q: "Aşağıdaki kavramlardan hangisi 'kasa rijitliği / burulma direnci' ile ilgilidir?", options: ["Şasinin viraj ve kasis kuvvetleri altında esnemeye karşı direnci", "Lastik diş derinliği", "Yakıt oktan sayısı", "Cam silecek lastiği"], answer: 0 },
+      { q: "Hangi durumda 'akü takviyesi' yaparken kıvılcım ve ters kutup riskine ekstra dikkat edilmelidir?", options: ["Kutup başlarını bağlarken + ve - kutupları karıştırmamaya ve son bağlantıyı güvenli noktaya yapmaya", "Cam suyu eklerken", "Lastik havası basarken", "Silecek değiştirirken"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'klima kompresörü' devreye girdiğinde motorda hissedilebilecek normal etkilerden biridir?", options: ["Hafif yük artışı ve özellikle küçük motorlarda devir/çekişte ufak değişim", "Lastiklerin şişmesi", "Vitesin boşa düşmesi", "Direksiyonun kilitlenmesi"], answer: 0 },
+      { q: "'Oktan sayısı' yüksek benzin temel olarak neye karşı daha dirençlidir?", options: ["Erken ateşleme / vuruntuya (detonasyon)", "Paslanmaya", "Lastik aşınmasına", "Cam buğulanmasına"], answer: 0 },
+      { q: "Aşağıdaki araçlardan hangisi 'hatchback' gövde tipine örnektir?", options: ["Bagaj kapağının arka camla birlikte yukarı açıldığı kompakt gövde tipi", "İki kapılı üstü tamamen açık roadster", "Yüksek yerden pickup kamyonet", "Uzun sedye/ambulans kasası"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'station wagon / touring / avant' gövde tipinin öne çıkan özelliğidir?", options: ["Tavan hattının arkaya doğru uzanarak geniş bagaj hacmi sunması", "Tek koltuklu yarış kokpiti", "Üstü branda off-road jeep", "Sadece 2 kişilik coupe"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'coupe' gövde tipinin klasik çağrışımıdır?", options: ["Sportif hatlar ve çoğunlukla iki kapılı (veya coupe-formlu) tasarım", "Yüksek tavanlı panelvan", "Traktör kabini", "Otobüs kasası"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'sedan' gövde tipini tanımlar?", options: ["Motor, yolcu ve ayrı bagaj bölmesine sahip dört kapılı klasik gövde tipi", "Arkası açık kasa kamyonet", "Tamamen üstü açık tek kişilik araç", "Paletli iş makinesi"], answer: 0 },
+      { q: "Aşağıdaki durumlardan hangisi 'oksijen / lambda sensörü' arızasında görülebilir?", options: ["Yakıt karışımının ayarlanmasında sapma, yakıt artışı veya motor arıza ışığı", "Lastik ebadının değişmesi", "Sileceklerin durması", "Kornanın kesilmesi"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'MAF / MAP sensörü' ile ilgilidir?", options: ["Motorun emdiği hava miktarı veya emme manifoldu basıncı bilgisiyle yakıt/ateşleme hesabına katkı verir", "Cam suyu seviyesini ölçer", "Lastik dişini ölçer", "Korna sesini ayarlar"], answer: 0 },
+      { q: "Araçta 'süspansiyon viraj demiri' (anti-roll bar / sway bar) ne işe yarar?", options: ["Virajda gövdenin yana yatmasını (roll) azaltarak sol ve sağ tekerlek arasındaki yük transferini dengeler", "Yakıtı soğutur", "Silecekleri çalıştırır", "Aküyü şarj eder"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'viraj demiri z rotu' (denge kolu) bozulduğunda sık duyulan belirtidir?", options: ["Kasis ve bozuk yolda tıkırtı/lokurtu sesi", "Farların sönmesi", "Radyonun kapanması", "Camların açılmaması"], answer: 0 },
+      { q: "Aşağıdaki markalardan hangisi 'Mustang' ikonuyla bilinir?", options: ["Ford", "Peugeot", "Citroen", "Fiat"], answer: 0 },
+      { q: "Aşağıdaki markalardan hangisi 'Corvette' ile özdeşleşmiştir?", options: ["Chevrolet", "Renault", "Dacia", "Skoda"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'Challenger / Charger' ile Amerikan kaslı araç (muscle) kültüründe yer alır?", options: ["Dodge", "Toyota", "Honda", "Mazda"], answer: 0 },
+      { q: "Araçta 'hız sabitleyici' (cruise control) ne işe yarar?", options: ["Sürücünün belirlediği hızı (uygun koşullarda) gaz pedalına basmadan korumaya yardımcı olur", "Aracı kendi kendine park eder", "Lastik havasını şişirir", "Yağ değiştirir"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'far ayarı' bozuksa yaratacağı başlıca sorundur?", options: ["Yolu yetersiz aydınlatma veya karşıdan gelen sürücülerin gözünü alma", "Motor yağının eksilmesi", "Vitesin geçmemesi", "Lastiğin patlaması"], answer: 0 },
+      { q: "Aşağıdaki durumlardan hangisi 'karter yağ seviyesi' düşükse risk oluşturur?", options: ["Yağlamanın yetersiz kalması, ısınma ve yatak/motor hasarı", "Camların buğulanması", "Sileceklerin hızlanması", "Kornanın cızırdaması"], answer: 0 },
+      { q: "Aşağıdaki durumlardan hangisi 'karter yağ seviyesi' aşırı fazlaysa risk oluşturabilir?", options: ["Krankın yağa çarpıp köpürtmesi, keçe/contalardan kaçak veya emişe yağ gitmesi", "Lastiklerin şişmesi", "Farların yanması", "Radyonun açılması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'tork konvertörü' bulunan klasik otomatik şanzımanlarda güç aktarımına yardımcı olur?", options: ["Şanzıman yağı (ATF) ve türbin/pompa/stator yapısı", "Kuru debriyaj balatası", "Zincir kayış", "Pedallı debriyaj"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'yakıt tüketimini' günlük kullanımda artıran etkenlerden biridir?", options: ["Düşük lastik basıncı, gereksiz ağırlık, ani gaz/fren veya bakım eksikliği", "Düzgün lastik basıncı", "Sabit ve akıcı hız", "Temiz hava filtresi"], answer: 0 },
+      { q: "Aşağıdaki terimlerden hangisi 'pist günü' (track day) kültürünü ifade eder?", options: ["Araçların kapalı pistte güvenli kurallar altında sürüş/performans/yol tutuş denemesi yapması", "Sanayide yağ değişimi", "Oto yıkama köpükleme", "Muayene randevusu"], answer: 0 },
+      { q: "Aşağıdaki terimlerden hangisi 'time attack' (zamana karşı tur) formatını tanımlar?", options: ["Pistte en hızlı tek tur zamanını elde etmeye odaklanan süre yarışı", "Uzun yol yakıt tasarruf yarışı", "Park etme yarışı", "Ses sistemi yarışması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'drift' disiplininde puanlama/değerlendirme unsurlarından biridir?", options: ["Açı (angle), çizgi (line) ve stil/akıcılık", "En düşük hız", "En az yakıt tüketimi", "En sessiz egzoz"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'drag' yarışının temel formatıdır?", options: ["Düz ve kısa mesafede (örneğin 1/4 mil) dur kalk hızlanma yarışı", "24 saat dayanıklılık yarışı", "Dağ viraj yarışı", "Çamur tırmanışı"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'endurance' (dayanıklılık) yarışlarının karakteridir?", options: ["Saatler süren (örneğin 6, 12 veya 24 saat) pilot değişimli ve strateji/dayanıklılık odaklı yarışlar", "Sadece 10 saniyelik kalkış", "Tek kişilik parkur", "Sadece rölanti testi"], answer: 0 },
+      { q: "Araçta 'süspansiyon kule gergisi' ile birlikte 'şasi alt gergileri' (lower tie bar) neyi destekler?", options: ["Şasi burulmasını azaltıp süspansiyon geometrisinin yük altında daha kararlı kalmasını", "Yakıt deposunu büyütmeyi", "Cam suyu sıkmayı", "Kornayı güçlendirmeyi"], answer: 0 },
+      { q: "Aşağıdaki durumlardan hangisi 'egzoz manifoldu çatlağı veya contası' kaçağında görülebilir?", options: ["Motor çalışırken/gaz verince tik-tik/pıslama sesi veya egzoz kokusu", "Lastik dişlerinin büyümesi", "Camların açılması", "Kornanın susması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'subap bindirmesi' / yanık subap belirtilerinden olabilir?", options: ["Rölantide titreme/tekleme, kompresyon düşüklüğü ve çekiş kaybı", "Sileceklerin hızlanması", "Radyonun çekmesi", "Bagajın açılması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'sıkıştırma testi'nin (kompresyon testi) amacına uygundur?", options: ["Silindirlerin basınç tutma durumunu ve segman/subap/conta sağlığını değerlendirmek", "Akü voltajını ölçmek", "Lastik dişini ölçmek", "Klima gazını ölçmek"], answer: 0 },
+      { q: "Araçta 'radyatör petekleri' çamur, böcek veya kirle tıkanırsa ne olur?", options: ["Hava akışı azalır ve soğutma verimi düşüp hararet yükselebilir", "Lastik havası artar", "Vites sayısı değişir", "Korna ötmez"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'antifriz'in soğutma sistemindeki görevlerinden biridir?", options: ["Suyun donma noktasını düşürmek, kaynama noktasını yükseltmek ve korozyonu önlemek", "Motor yağını inceltmek", "Fren balatasını yağlamak", "Camları parlatmak"], answer: 0 },
+      { q: "Aşağıdaki durumlardan hangisi 'direksiyon pompası' (hidrolik) arızasında hissedilebilir?", options: ["Direksiyonun ağırlaşması veya çevirirken uğultu/inilti sesi", "Sileceklerin durması", "Farların sönmesi", "Radyonun kesilmesi"], answer: 0 },
+      { q: "Elektrik destekli direksiyon (EPS) sisteminde direksiyon desteği nereden gelir?", options: ["Elektrik motorundan", "Egzoz manifoldundan", "Yakıt pompasından", "Klima kompresöründen"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'bijon somunu/cıvatası' sıkılırken dikkat edilmesi gereken önemli bir noktadır?", options: ["Tork değerine uygun ve çapraz sırayla sıkmak", "Tek bir bijonu aşırı sıkmak", "Bijonları gevşek bırakmak", "Yağlayıp rastgele bırakmak"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'lastik yanak balonunun' en sık nedenlerinden biridir?", options: ["Sert çukur, kaldırıma çarpma veya düşük basınçla darbe alma", "Klima açma", "Cam yıkama", "Radyo dinleme"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'lastik diş derinliği' çok azaldığında özellikle hangi zeminde riski büyütür?", options: ["Islak zeminde suda kızaklama (aquaplaning) ve fren mesafesinin uzaması", "Kapalı garajda", "Düz park yerinde", "Sadece rölantide"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'suda kızaklama' (aquaplaning) anında yapılması gereken doğru yaklaşıma yakındır?", options: ["Ani direksiyon ve sert frenden kaçınıp gazı yumuşakça bırakarak yönü korumaya çalışmak", "Direksiyonu tam kırmak", "Ani el freni çekmek", "Kontağı kapatmak"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'turboşarjlı' bir motorda sürüş sonrası (özellikle sert kullanımdan sonra) dikkat edilmesi gereken bir noktadır?", options: ["Turbonun yağlanmaya ve soğumaya zaman bulması için aracı tamamen rölantide/sakin bir şekilde dengelemek", "Hemen gaz verip kontağı çekmek", "Su hortumu tutmak", "Yağ çubuğunu çekmek"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'benzinli motor' ile 'dizel motor' arasındaki temel farklardan biridir?", options: ["Benzinlide genellikle buji ateşlemesi, dizelde sıkıştırma ısısıyla kendiliğinden tutuşma esastır", "Dizelde buji zorunludur", "Benzinli sadece kamyonlarda olur", "Dizel kıvılcımla çalışır"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'yakıt enjeksiyonu'nun karbüratöre göre öne çıkan avantajlarından biridir?", options: ["Farklı devir, yük ve hava koşullarında daha hassas yakıt/hava kontrolü", "Hiç bakım gerektirmemesi", "Lastik aşınmasını durdurması", "Vites kutusunu kaldırması"], answer: 0 },
+      { q: "Aşağıdaki terimlerden hangisi 'motorda boşluk/ses olmadan düzgün çalışma' ile ilişkilidir?", options: ["Dengeli rölanti ve sağlıklı yağ basıncı", "Krank vuruntusu", "Subap şakırtısı", "Eksik soğutma suyu"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'vites geçişlerinde debriyajın tam basılmaması' durumunda görülür?", options: ["Vitesin zor girmesi veya dişli sesi gelmesi", "Farların sönmesi", "Cam suyunun bitmesi", "Radyonun kapanması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'katalizör tıkalıysa' motorda görülebilecek belirtilerden biridir?", options: ["Egzoz gazı çıkışının zorlanmasıyla çekiş düşüklüğü ve ısınma", "Lastik dişlerinin artması", "Sileceklerin hızlanması", "Kornanın ötmesi"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'araç muayenesinde' / yasal trafik güvenliğinde kritik öneme sahiptir?", options: ["Frenler, aydınlatma, lastikler, süspansiyon ve emisyon/güvenlik donanımları", "Koltuk kılıfı rengi", "Korna melodisi", "Koku ağacı"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'hız göstergesi' ile 'GPS hızı' arasındaki ufak farkın yaygın nedenlerinden biridir?", options: ["Otomobil göstergelerinin güvenlik payı amacıyla genellikle gerçek hızdan bir miktar yüksek göstermesi", "GPS'in lastik çevresini ölçmesi", "Vitesin boşa alınması", "Camların açık olması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'kısa far' ile 'uzun far' kullanımında temel kuraldır?", options: ["Karşıdan araç gelirken veya öndeki aracı takip ederken göz kamaştırmamak için kısa fara geçmek", "Şehir içinde sürekli uzun yakmak", "Gündüz hiç far yakmamak", "Sis varken uzun yakmak"], answer: 0 },
+      { q: "Sisli havada neden 'kısa far / sis farı' tercih edilip 'uzun far'dan kaçınılır?", options: ["Uzun far ışığı sisteki su damlacıklarından geri yansıyıp görüşü (duvar etkisiyle) daha da bozabileceği için", "Uzun far yakıtı bitirdiği için", "Sis farı lastikleri ısıttığı için", "Uzun far kornayı susturduğu için"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'arka sis lambası'nın kullanımında dikkat edilmesi gereken bir noktadır?", options: ["Görüşün gerçekten kötü olduğu sis/yoğun yağış/kar durumlarında yakıp netleşince kapatmak", "Açık havada sürekli açık bırakmak", "Park ederken yakmak", "Sadece gündüz yakmak"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'karter yağ değişiminde' genellikle yağla birlikte yenilenen parçadır?", options: ["Yağ filtresi (ve gerekiyorsa tapa contası)", "Triger kayışı", "Ön cam", "Direksiyon simidi"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'akü ömrünü' olumsuz etkileyebilecek durumlardan biridir?", options: ["Derin deşarj, aşırı sıcağa/soğuğa maruz kalma, gevşek kutup başı veya şarj arızası", "Düzenli sürüş", "Temiz kutup başları", "Sağlıklı alternatör"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'süspansiyon geometrisinde' aracın virajdaki davranışını etkileyen unsurlardan biridir?", options: ["Kamber, kaster ve toe açıları ile süspansiyon tipi", "Cam silecek hızı", "Korna sesi", "Radyo frekansı"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'kaster (caster) açısı'nın yüksek olmasının tipik etkilerinden biridir?", options: ["Düz gidiş kararlılığı ve virajda tekerleğin kamber kazanma eğilimi", "Yakıt tüketiminin yarıya inmesi", "Sileceklerin durması", "Bagajın açılması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'spor egzoz / son susturucu' değişiminde en belirgin farkı yaratır?", options: ["Egzoz sesi tonu ve akış karakteristiği", "Lastik boyutu", "Koltuk sayısı", "Direksiyon yönü"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'turbo beslemeli' bir araçta 'boost kaçağı' (intercooler hortumu çıkması/yırtılması) olduğunda görülebilir?", options: ["Basınç kaybı, güç düşüklüğü, tıslama/ıslık sesi veya zengin/fakir karışım hatası", "Lastik dişlerinin kalınlaşması", "Camların açılması", "Kornanın ötmesi"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'motor yağ viskozitesi' (örneğin 5W-30) hakkında doğru bir bilgidir?", options: ["Düşük sıcaklık akıcılığı (W öncesi) ile çalışma sıcaklığındaki viskozite sınıfını (W sonrası) gösterir", "Lastik genişliğini gösterir", "Fren hidroliği derecesini gösterir", "Akü amperini gösterir"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'düşük devirde yüksek tork' karakterine sahip araçların günlük sürüşteki avantajıdır?", options: ["Ara hızlanmalarda ve yokuşlarda vites küçültmeye daha az ihtiyaç duyulması", "Sürekli kırmızı çizgide gitmek zorunda kalmak", "Fren balatasının hiç bitmemesi", "Lastiklerin hiç aşınmaması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'yüksek devir çeviren atmosferik' motorların karakteristik özelliğidir?", options: ["Gücünü üst devirlerde ortaya koyması ve devirlenmeye istekli/hızlı tepki vermesi", "Rölantide maksimum güce ulaşması", "Sadece 2000 devirde kesiciye girmesi", "Vites kutusuna ihtiyaç duymaması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'kesici' (rev limiter) ne işe yarar?", options: ["Motor devrinin güvenli üst sınırı aşarak mekanik hasar görmesini engellemeye yardımcı olur", "Aracı durdurur", "Lastikleri şişirir", "Kapıları kilitler"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'araç içi ısıtma / kalorifer'in sıcak üflemesini sağlar?", options: ["Motor soğutma suyunun ısısının kalorifer peteğinden kabin havasına aktarılması", "Klima gazının soğutması", "Egzoz dumanının içeri verilmesi", "Akü ısısı"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'klima' sisteminde soğutma işlevini sağlayan temel döngünün parçasıdır?", options: ["Kompresör, kondenser, genleşme valfi/orifis ve evaporatör", "Triger kayışı, buji, karter", "Rotil, salıncak, viraj demiri", "Balata, disk, kaliper"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'park sensörü veya geri görüş kamerası'nın temel amacıdır?", options: ["Düşük hızlı manevralarda kör noktaları ve engelleri fark etmeye yardımcı olmak", "Otoyolda hız sabitlemek", "Yağ viskozitesini ölçmek", "Vites oranını değiştirmek"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'lastik basınç izleme sistemi' (TPMS) neyi haber verir?", options: ["Lastik basınçlarındaki düşmeyi veya sapmayı", "Motor yağ ömrünü", "Silecek suyunu", "Balata kalınlığını"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'yol bilgisayarı'nda görülebilen tipik verilerden biridir?", options: ["Anlık/ortalama yakıt tüketimi, menzil ve ortalama hız", "Lastik hamur formülü", "Motor bloğu döküm tarihi", "Korna frekansı"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'kısa mesafe sürekli kullanım'ın motorda yaratabileceği olumsuz etkilerdendir?", options: ["Motorun tam çalışma sıcaklığına ulaşamaması ve yoğuşma/kurum birikimi", "Lastiklerin yeni kalması", "Akünün kendi kendine dolması", "Yakıtın azalması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'el freni halatı / kampana / arka kaliper' bakımında önemli bir noktadır?", options: ["Frenlerin serbest bırakıldığında sürtmeden düzgün açılıp kapanması", "Cam suyunun bitmesi", "Radyonun çekmesi", "Kornanın cızırdaması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'şasi numarası' (VIN) ile ilgili doğru bir bilgidir?", options: ["Araca özgü kimlik/şasi tanımlama numarasıdır ve ruhsat/şasi üzerinde yer alır", "Lastik basıncını gösterir", "Yağ değişim tarihidir", "Silecek ölçüsüdür"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'sürüş güvenliği' açısından temel bir alışkanlıktır?", options: ["Emniyet kemeri takmak, takip mesafesini korumak ve hıza/zemine uygun sürmek", "Aynaları kapalı tutmak", "Virajda ani fren yapmak", "Dikkati dağıtacak işlerle uğraşmak"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'güvenli takip mesafesi'nin önemini açıklar?", options: ["Öndeki araç aniden yavaşladığında veya durduğunda durma/kaçınma için zaman ve mesafe kazandırması", "Yakıtı sıfırlaması", "Lastikleri büyütmesi", "Vites sayısını artırması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'gece sürüşünde' göz yorgunluğunu azaltmaya yardımcı olur?", options: ["Ön camın iç/dış temizliği, uygun gösterge parlaklığı ve farların doğru ayarı", "Gösterge ışığını en parlak yapıp camı kirli bırakmak", "Kısa farları kapatmak", "Aynaları kör bırakmak"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'otomatik şanzımanda P (Park)' konumunun temel işlevidir?", options: ["Şanzıman çıkışını mekanik olarak kilitleyerek aracın park halindeyken hareket etmesini önlemeye yardımcı olur", "Geri vitese geçirir", "Turbo basıncını artırır", "Motoru soğutur"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'otomatik şanzımanda N (Neutral / Boş)' konumunu ifade eder?", options: ["Motor ile tekerlekler arasındaki aktarımın boşa alındığı konum", "Dört çeker kilidi", "Yokuş iniş desteği", "Spor sürüş modu"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'otomatik şanzımanda D (Drive)' konumunu ifade eder?", options: ["İleri sürüş sırasında viteslerin otomatik olarak değiştiği ana sürüş konumu", "Geri manevra konumu", "Park kilidi", "Cam yıkama modu"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'otomatik şanzımanda R (Reverse)' konumunu ifade eder?", options: ["Geri vites konumu", "Yarış başlangıç modu", "Boş vites", "Park kilidi"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'yokuş kalkış desteği'nin (Hill Start Assist) sağladığı kolaylıktır?", options: ["Eğimli yolda frenden ayağı çekip gaza basana kadar aracın geri kaymasını kısa süreli frenle engellemeye yardımcı olmak", "Yokuşta vitesi boşa almak", "Lastikleri şişirmek", "Kornayı çalmak"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'süspansiyon sisteminde' salıncak burcu ile rotilin ortak özelliğiyle ilgilidir?", options: ["Zamanla aşınıp boşluk yapabildiklerinden periyodik kontrolde incelenmeleri gerekir", "Sıvı yakıtla çalışırlar", "Cam suyunu pompalarlar", "Radyo sinyali alırlar"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'motor kulakları / şanzıman takozları' yıprandığında görülebilir?", options: ["Kalkışta, vites geçişinde veya rölantide ekstra sarsıntı/vuruntu", "Lastik ebadının küçülmesi", "Cam suyunun taşması", "Kornanın susması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'otomobil kültüründe' bir aracın fabrika çıkış çizgilerini ve parçalarını özenle korumayı ifade eder?", options: ["Orijinal / stok (OEM) kondisyonda tutmak", "Kaportayı sökmek", "Plakasız gezmek", "Aynaları kırmak"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'OEM' kısaltmasının otomotivdeki karşılığına yakındır?", options: ["Original Equipment Manufacturer (Orijinal ekipman üreticisi)", "Oil Engine Meter", "Overdrive Electronic Mode", "Outer Exhaust Muffler"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'aftermarket' parça kavramını tanımlar?", options: ["Araç üreticisi dışında yan sanayi veya performans/modifiye amaçlı üretilen parçalar", "Sadece fabrika anahtarı", "Ruhsat belgesi", "Trafik cezası"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'son hız' ile 'ivmelenme' arasındaki farkı özetler?", options: ["İvmelenme hızın ne kadar çabuk arttığını, son hız ise ulaşılabilen en yüksek hızı ifade eder", "İkisi birebir aynıdır", "Son hız sadece geri viteste ölçülür", "İvmelenme lastik genişliğidir"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'aerodinamik sürtünme katsayısı (Cd)' düşük olmasının etkilerinden biridir?", options: ["Yüksek hızlarda hava direncinin azalması ve rüzgar gürültüsü/tüketimde avantaj", "Tekerleklerin küçülmesi", "Frenlerin kalkması", "Kornanın büyümesi"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'downforce' (yere basma kuvveti) ile ilgilidir?", options: ["Hava akışının aracı yere doğru bastırarak özellikle yüksek hızlı virajlarda tutuşa katkı sağlaması", "Yakıtı buharlaştırması", "Cam suyu püskürtmesi", "Silecekleri durdurması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'garaj kültüründe' bakımlı bir aracın en belirgin işaretlerinden biridir?", options: ["Düzenli sıvı/filtre bakımları, sağlıklı yürür aksam ve temiz iç/dış kondisyon", "Yanmayan stop lambaları", "Eksik bijonlar", "Bakımsız yağ kaçakları"], answer: 0 }
     ];
 
     // =========================================================================
-    // 50 ADET MOTOR SORUSU
+    // 200 ADET MOTOR SORUSU
     // =========================================================================
     const motoQuestions = [
-      {
-        q: "Motosiklette 'counter-steering' (karşı direksiyon) viraja yatarken nasıl uygulanır?",
-        options: ["Gidonu hiç kıpırdatmadan sadece ağırlık vermek", "Sola yatmak için gidonu anlık hafifçe sola itip motoru yatırmak", "Ön freni hafif sıkıp gidonu kilitlemek", "Arka frene basıp gidonu ters çevirmek"],
-        answer: 1
-      },
-      {
-        q: "Zincir aktarmalı bir motosiklette zincir aşırı gergin bırakılırsa ne olur?",
-        options: ["Arka süspansiyon esnedikçe zincir ve çıkış mili zorlanır", "Yakıt tüketimi yarıya iner", "Debriyaj balatası yanar", "Ön çatal yağ kaçırır"],
-        answer: 0
-      },
-      {
-        q: "İki zamanlı (2T) motorlarda dört zamanlılara kıyasla temel farklardan biri nedir?",
-        options: ["Her krank turunda bir iş zamanı oluşması ve yağlama mantığının farklılığı", "Subap sayısının 16 olması", "Şanzımanın bulunmaması", "Sadece dizel çalışması"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'target fixation' (hedefe kilitlenme) nedir?",
-        options: ["Tehlikeye veya viraj dışındaki engele odaklanıp istemeden oraya yönelmek", "Ayna ayarını doğru yapmak", "Vites göstergesine bakmak", "GPS rotasını takip etmek"],
-        answer: 0
-      },
-      {
-        q: "Kuru debriyajlı ve L-twin motorlu klasik çizgisiyle bilinen marka hangisidir?",
-        options: ["Ducati", "Kawasaki", "Suzuki", "Royal Enfield"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet lastiğinde 'DOT' kodu neyi gösterir?",
-        options: ["Üretim haftası/yılı ve standart uygunluk bilgisini", "Zincir baklası sayısını", "Motor yağ viskozitesini", "Jant ofset değerini"],
-        answer: 0
-      },
-      {
-        q: "Soğuk havalarda motosiklet lastiklerinin geç ısınmasının temel sebebi nedir?",
-        options: ["Kauçuk hamurunun çalışma sıcaklığına daha geç ulaşması", "Jantların büyümesi", "Fren disklerinin soğuması", "Zincirin yağlanması"],
-        answer: 0
-      },
-      {
-        q: "Aşağıdakilerden hangisi 'naked' (çıplak) motosiklet sınıfına örnektir?",
-        options: ["Yamaha MT-07", "BMW R 1250 RT", "Honda Gold Wing", "Yamaha TMAX"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette viraj içinde panikle ön freni sert sıkmak neye yol açar?",
-        options: ["Motorun dikilmeye çalışıp viraj dışına açılmasına", "Vitesin boşa düşmesine", "Gidon amortisörünün devreye girmesine", "Yakıt pompasının durmasına"],
-        answer: 0
-      },
-      {
-        q: "Hava soğutmalı bir motosiklette silindirdeki metal kanatçıkların amacı nedir?",
-        options: ["Isı dağılım yüzeyini artırarak hava akımıyla soğutmayı desteklemek", "Gürültüyü azaltmak", "Rüzgar direncini sıfırlamak", "Şasiyi güçlendirmek"],
-        answer: 0
-      },
-      {
-        q: "Zincir temizliği ve yağlaması ideal olarak ne zaman yapılır?",
-        options: ["Sürüş sonrası zincir hafif ılıkken, temizleyip uygun zincir yağı sürerek", "Motor tam kırmızı çizgide çalışırken", "Çamurlu halde hiç temizlemeden kalın gres basarak", "Sadece yılda bir kez"],
-        answer: 0
-      },
-      {
-        q: "'Quickshifter' motosiklette ne işe yarar?",
-        options: ["Debriyaj kolunu sıkmadan hızlı vites değişimi sağlar", "Lastik basıncını otomatik ayarlar", "Motoru yokuşta tutar", "Far yüksekliğini değiştirir"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet kaskında 'ECE 22.06' neyi ifade eder?",
-        options: ["Güncel kask güvenlik standart sertifikasını", "Vizör buğu önleyici spreyi", "İnterkom bluetooth sürümünü", "Kask çene kayışı uzunluğunu"],
-        answer: 0
-      },
-      {
-        q: "Scooter veya commuter motosiklette CVT şanzımanın temel çalışma mantığı nedir?",
-        options: ["Kayış ve hareketli kasnaklarla devire göre kademesiz oran değişimi", "6 ileri sıralı dişli kutusu", "Tork konvertörlü 8 ileri şanzıman", "Sadece tek sabit dişli"],
-        answer: 0
-      },
-      {
-        q: "Motosikletle yola çıkmadan önce yapılan günlük temel kontrolde ilk bakılan şeylerden biri nedir?",
-        options: ["Lastik basıncı/diş derinliği, frenler, ışıklar ve yağ/sıvı kaçakları", "Sadece sele kilidi", "Korna sesi tonu", "Plaka çerçevesi"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'slipper clutch' (kaydırmalı debriyaj) ne işe yarar?",
-        options: ["Sert vites küçültmede arka tekerleğin zıplama/kilitlenme eğilimini azaltır", "Yakıtı enjekte eder", "Aynaları katlar", "Lastiği şişirir"],
-        answer: 0
-      },
-      {
-        q: "Islak zeminde veya çizgili yolda boyalı yaya geçidi ve mazgallar neden tehlikelidir?",
-        options: ["Tutuş katsayısı asfalta göre çok daha düşük olduğu için kayma riski artar", "Lastikleri erittiği için", "Fren disklerini büyüttüğü için", "Motoru stop ettirdiği için"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'Trail braking' nedir?",
-        options: ["Viraj girişinde başlayan frenlemeyi virajın apeksine doğru yumuşatarak taşımak", "Sadece arka frene basarak durmak", "Motoru boşa alıp süzülmek", "Gidonu tam kilitlemek"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet motor yağında 'JASO MA / MA2' ibaresi neyi gösterir?",
-        options: ["Islak debriyajlı motosikletlere uygun sürtünme karakteristiğini", "Kask camı temizleyici standardını", "Lastik diş derinliğini", "Zincir bakla ölçüsünü"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'highside' (yüksekten fırlama) düşüşü genelde nasıl tetiklenir?",
-        options: ["Kayan arka tekerleğin aniden tutunup motoru ters yöne fırlatmasıyla", "Motorun dururken yan yatmasıyla", "Ayna ayarının bozulmasıyla", "Benzin kapağının açık kalmasıyla"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'lowside' düşüş nedir?",
-        options: ["Ön veya arka tekerleğin tutuşunu kaybedip motorun yana kayarak yatması", "Sele yüksekliğinin düşmesi", "Gidonun yükselmesi", "Rölantinin düşmesi"],
-        answer: 0
-      },
-      {
-        q: "Uzun yolda veya otoyolda rüzgar türbülansını ve yorgunluğu azaltmak için hangisi faydalıdır?",
-        options: ["Uygun ön cam/siperlik, kulak tıkacı ve mont/kask uyumu", "Kask kayışını gevşek bırakmak", "Aynaları kapatmak", "Tek elle hızlanmak"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet sürücüsünde 'ATGATT' ne anlama gelir?",
-        options: ["All The Gear, All The Time (Her sürüşte tam koruyucu ekipman)", "Automatic Transmission Gear Assist", "Anti-Throttle Grip System", "Air Tuned Gas Tank"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette ön fren genellikle toplam fren gücünün yaklaşık ne kadarını sağlar?",
-        options: ["Yaklaşık %70 ve üzerini (ağırlık öne transfer olduğu için)", "Sadece %10'unu", "Hiçbir katkısı yoktur", "Sadece yokuş aşağı çalışır"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet lastiğinde '180/55 ZR17' ifadesindeki '55' neyi belirtir?",
-        options: ["Yanak yüksekliğinin taban genişliğine oranını (%55)", "Jant çapını", "Azami hızı", "Zincir kalınlığını"],
-        answer: 0
-      },
-      {
-        q: "Motor bloğunun silindirlerinin yatay/karşılıklı (Boxer) dizilimiyle bilinen marka hangisidir?",
-        options: ["BMW Motorrad (R serisi)", "Aprilia", "Benelli", "Triumph"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'steering damper' (gidon amortisörü) özellikle ne zaman işe yarar?",
-        options: ["Hızlanmada ön teker hafiflediğinde veya bozuk asfaltta gidon çırpmasını sönümlemede", "Park halinde motoru dik tutmada", "Zinciri yağlamada", "Vites ışığını yakmada"],
-        answer: 0
-      },
-      {
-        q: "Zincir dişli setinde 'ön dişli küçültme' (örneğin -1 diş) nasıl bir etki verir?",
-        options: ["İvmelenme/tork hissi artar, son hız düşer ve devir yükselir", "Son hız iki katına çıkar, yakıt sıfırlanır", "Frenler iptal olur", "Debriyaj kaybolur"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'O-ring' veya 'X-ring' zincirlerin temel avantajı nedir?",
-        options: ["Baklalar arasındaki yağlayıcıyı içeride tutup toz/kiri uzak tutarak ömrü uzatması", "Zinciri paslanmaz çelikten yapması", "Yağlamaya hiç ihtiyaç bırakmaması", "Vites sayısını artırması"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet aküsü uzun süre yatarsa ne yapmak gerekir?",
-        options: ["Kutup başını sökmek veya akıllı şarj/bakım cihazına bağlamak", "Aküyü delmek", "Benzin deposuna koymak", "Lastik havasını indirmek"],
-        answer: 0
-      },
-      {
-        q: "Kask vizöründe buğu oluşmasını engellemeye yardımcı en yaygın çözüm nedir?",
-        options: ["Pinlock buğu önleyici cam veya buğu önleyici iç kaplama", "Vizörü tamamen çizmek", "Kaskı güneşte eritmek", "Çene kayışını açmak"],
-        answer: 0
-      },
-      {
-        q: "Motosikletle kör noktaya girmemek için trafikte neye dikkat etmelisin?",
-        options: ["Diğer araçların aynalarından görünür konumda kalmaya ve ani kör nokta beklememeye", "Sadece şerit çizgilerinin tam üzerinde gitmeye", "Aynaları içe çevirmeye", "Koraya sürekli basmaya"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'crossplane' krank yapısıyla bilinen popüler model hangisidir?",
-        options: ["Yamaha MT-09 / R1", "Honda PCX 125", "Vespa Primavera", "Kuba Blueberry"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet sürerken çukura veya tümseğe girerken ayaklıkta hafif yükselmek (footpeg weighting) ne sağlar?",
-        options: ["Darbenin omurgaya ve seleye doğrudan binmesini azaltıp dengeyi korur", "Motoru hızlandırır", "Kornayı çalar", "Farı söndürür"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'engine braking' (motor freni) nedir?",
-        options: ["Gazı kapatıp uygun viteste kalarak motor kompresyonuyla hızı yavaşlatmak", "Kontağı kapatıp yokuş aşağı inmek", "Ön ve arka freni aynı anda kilitlemek", "Rölanti vidasını sıkmak"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet eldiveni seçerken avuç içi ve eklem bölgelerinde ne aranmalıdır?",
-        options: ["Aşınmaya dayanıklı malzeme, darbe koruması ve bilek sabitlemesi", "Sadece ince pamuk kumaş", "Kaygan plastik kaplama", "Parmak uçlarının açık olması"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'enduro / dual-sport' sınıfı neye yöneliktir?",
-        options: ["Hem asfalt hem bozuk yol / arazi kullanımına uygun süspansiyon ve yapıya", "Sadece kapalı pist yarışına", "Sadece otoyol kruvazörlüğüne", "Yalnızca kapalı garaj sergisine"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet sürüşünde bakış nereye odaklanmalıdır?",
-        options: ["Gitmek istediğin çizgi ve viraj çıkışına (yakın ön tekerin hemen önüne çakılı kalmadan)", "Sadece kilometre sayacına", "Kendi dizine", "Arka çantaya"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet fren hidroliği ne kadar sürede bir kontrol edilip yenilenmelidir?",
-        options: ["Genelde üretici programına göre 1-2 yılda bir (nem emilimi nedeniyle)", "Hiçbir zaman", "Her benzincide", "Sadece lastik patlayınca"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'ABS' ile 'kombine fren (CBS)' arasındaki fark nedir?",
-        options: ["ABS tekerlek kilidini önler; CBS bir fren kumandasının diğer freni de oransal devreye almasını sağlar", "CBS sadece elektrikli motorlarda vardır", "ABS motoru stop ettirir", "İkisi aynı şeydir"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet sürerken yan rüzgar çıktığında ne yapmalısın?",
-        options: ["Gidonu kasmadan gevşek tutmak ve rüzgar yönüne göre hafif açı/denge vermek", "Gidonu sımsıkı kilitlemek", "Ani fren yapmak", "Ayağı yere bırakmak"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet lastiğinde 'tubeless' (iç lastiksiz) lastik delindiğinde en önemli fark nedir?",
-        options: ["İç lastikliye göre hava kaybı çoğu zaman daha kademeli olabilir ve fitil/yama uygulaması yaygındır", "Hiç hava kaçırmaz", "Lastik kendi kendine şişer", "Janta kaynaklanır"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet park ederken yan ayaklık (yan sehpa) eğimli zeminde nasıl bırakılmalıdır?",
-        options: ["Motorun devrilmeyeceği eğimde ve mümkünse 1. viteste (ve düz/sağlam zeminde)", "Boşta ve yokuş aşağı burun aşağı", "Gidon tam kilitli olmadan dik yokuşta", "Sadece ön fren açık"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'throttle body' (gaz kelebeği) temizliği ihmal edilirse ne görülebilir?",
-        options: ["Dalgalı rölanti veya gaz tepkisinde gecikme/tekleme", "Lastik dişlerinin silinmesi", "Zincirin uzaması", "Aynaların buğulanması"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet kaskının çene kayışı nasıl bağlanmalıdır?",
-        options: ["Kask başa takılıyken öne/arkaya/yukarı oynadığında çeneden sıyrılmayacak kadar sıkı", "Sallansın diye gevşek", "Sadece çene ucuna takılı", "Hiç bağlamadan"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'cruiser' tarzı motosikletlerin tipik özelliği nedir?",
-        options: ["Alçak sele, ileri alınmış ayaklıklar ve düşük devir tork odaklı rahat sürüş pozisyonu", "Yüksek arazi süspansiyonu", "Tam yatık yarış pozisyonu", "Tek silindirli scooter şasisi"],
-        answer: 0
-      },
-      {
-        q: "Yağmur başladıktan hemen sonraki ilk dakikalarda asfalt neden ekstra kayganlaşır?",
-        options: ["Yoldaki toz, yağ ve kauçuk kalıntıları suyla karışıp kaygan bir film oluşturduğu için", "Asfalt eridiği için", "Lastikler büyüdüğü için", "Rüzgar durduğu için"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet sürerken vites küçültürken 'rev-matching' (ara gaz) ne işe yarar?",
-        options: ["Alt vitesin devrini arka teker hızına yaklaştırıp vites geçişini ve arka tekeri yumuşatmak", "Yakıt tüketimini artırmak", "Kornayı çalmak", "Far ışığını yükseltmek"],
-        answer: 0
-      },
-      {
-        q: "Motosiklet lastik basıncı düşük olursa ne olur?",
-        options: ["Direksiyon ağırlaşır, lastik ısınır/esneme artar ve yol tutuşu bozulur", "Lastik ömrü iki katına çıkar", "Yakıt tüketimi düşer", "Motor gücü artar"],
-        answer: 0
-      },
-      {
-        q: "Motosiklette 'supersport' sınıfının öne çıkan özelliği nedir?",
-        options: ["Yüksek devir çeviren motor, aerodinamik grenaj ve sportif/yatık sürüş ergonomisi", "Yüksek yerden yükseklik ve bagaj kapasitesi", "Düz ayak basma alanı", "Sadece arazi çamur lastikleri"],
-        answer: 0
-      }
+      { q: "Motosiklette 'counter-steering' (karşı direksiyon) viraja yatarken nasıl uygulanır?", options: ["Gidonu hiç kıpırdatmadan sadece ağırlık vermek", "Sola yatmak için gidonu anlık hafifçe sola itip motoru yatırmak", "Ön freni hafif sıkıp gidonu kilitlemek", "Arka frene basıp gidonu ters çevirmek"], answer: 1 },
+      { q: "Zincir aktarmalı bir motosiklette zincir aşırı gergin bırakılırsa ne olur?", options: ["Arka süspansiyon esnedikçe zincir ve çıkış mili zorlanır", "Yakıt tüketimi yarıya iner", "Debriyaj balatası yanar", "Ön çatal yağ kaçırır"], answer: 0 },
+      { q: "İki zamanlı (2T) motorlarda dört zamanlılara kıyasla temel farklardan biri nedir?", options: ["Her krank turunda bir iş zamanı oluşması ve yağlama mantığının farklılığı", "Subap sayısının 16 olması", "Şanzımanın bulunmaması", "Sadece dizel çalışması"], answer: 0 },
+      { q: "Motosiklette 'target fixation' (hedefe kilitlenme) nedir?", options: ["Tehlikeye veya viraj dışındaki engele odaklanıp istemeden oraya yönelmek", "Ayna ayarını doğru yapmak", "Vites göstergesine bakmak", "GPS rotasını takip etmek"], answer: 0 },
+      { q: "Kuru debriyajlı ve L-twin motorlu klasik çizgisiyle bilinen marka hangisidir?", options: ["Ducati", "Kawasaki", "Suzuki", "Royal Enfield"], answer: 0 },
+      { q: "Motosiklet lastiğinde 'DOT' kodu neyi gösterir?", options: ["Üretim haftası/yılı ve standart uygunluk bilgisini", "Zincir baklası sayısını", "Motor yağ viskozitesini", "Jant ofset değerini"], answer: 0 },
+      { q: "Soğuk havalarda motosiklet lastiklerinin geç ısınmasının temel sebebi nedir?", options: ["Kauçuk hamurunun çalışma sıcaklığına daha geç ulaşması", "Jantların büyümesi", "Fren disklerinin soğuması", "Zincirin yağlanması"], answer: 0 },
+      { q: "Aşağıdakilerden hangisi 'naked' (çıplak) motosiklet sınıfına örnektir?", options: ["Yamaha MT-07", "BMW R 1250 RT", "Honda Gold Wing", "Yamaha TMAX"], answer: 0 },
+      { q: "Motosiklette viraj içinde panikle ön freni sert sıkmak neye yol açar?", options: ["Motorun dikilmeye çalışıp viraj dışına açılmasına", "Vitesin boşa düşmesine", "Gidon amortisörünün devreye girmesine", "Yakıt pompasının durmasına"], answer: 0 },
+      { q: "Hava soğutmalı bir motosiklette silindirdeki metal kanatçıkların amacı nedir?", options: ["Isı dağılım yüzeyini artırarak hava akımıyla soğutmayı desteklemek", "Gürültüyü azaltmak", "Rüzgar direncini sıfırlamak", "Şasiyi güçlendirmek"], answer: 0 },
+      { q: "Zincir temizliği ve yağlaması ideal olarak ne zaman yapılır?", options: ["Sürüş sonrası zincir hafif ılıkken, temizleyip uygun zincir yağı sürerek", "Motor tam kırmızı çizgide çalışırken", "Çamurlu halde hiç temizlemeden kalın gres basarak", "Sadece yılda bir kez"], answer: 0 },
+      { q: "'Quickshifter' motosiklette ne işe yarar?", options: ["Debriyaj kolunu sıkmadan hızlı vites değişimi sağlar", "Lastik basıncını otomatik ayarlar", "Motoru yokuşta tutar", "Far yüksekliğini değiştirir"], answer: 0 },
+      { q: "Motosiklet kaskında 'ECE 22.06' neyi ifade eder?", options: ["Güncel kask güvenlik standart sertifikasını", "Vizör buğu önleyici spreyi", "İnterkom bluetooth sürümünü", "Kask çene kayışı uzunluğunu"], answer: 0 },
+      { q: "Scooter veya commuter motosiklette CVT şanzımanın temel çalışma mantığı nedir?", options: ["Kayış ve hareketli kasnaklarla devire göre kademesiz oran değişimi", "6 ileri sıralı dişli kutusu", "Tork konvertörlü 8 ileri şanzıman", "Sadece tek sabit dişli"], answer: 0 },
+      { q: "Motosikletle yola çıkmadan önce yapılan günlük temel kontrolde ilk bakılan şeylerden biri nedir?", options: ["Lastik basıncı/diş derinliği, frenler, ışıklar ve yağ/sıvı kaçakları", "Sadece sele kilidi", "Korna sesi tonu", "Plaka çerçevesi"], answer: 0 },
+      { q: "Motosiklette 'slipper clutch' (kaydırmalı debriyaj) ne işe yarar?", options: ["Sert vites küçültmede arka tekerleğin zıplama/kilitlenme eğilimini azaltır", "Yakıtı enjekte eder", "Aynaları katlar", "Lastiği şişirir"], answer: 0 },
+      { q: "Islak zeminde veya çizgili yolda boyalı yaya geçidi ve mazgallar neden tehlikelidir?", options: ["Tutuş katsayısı asfalta göre çok daha düşük olduğu için kayma riski artar", "Lastikleri erittiği için", "Fren disklerini büyüttüğü için", "Motoru stop ettirdiği için"], answer: 0 },
+      { q: "Motosiklette 'Trail braking' nedir?", options: ["Viraj girişinde başlayan frenlemeyi virajın apeksine doğru yumuşatarak taşımak", "Sadece arka frene basarak durmak", "Motoru boşa alıp süzülmek", "Gidonu tam kilitlemek"], answer: 0 },
+      { q: "Motosiklet motor yağında 'JASO MA / MA2' ibaresi neyi gösterir?", options: ["Islak debriyajlı motosikletlere uygun sürtünme karakteristiğini", "Kask camı temizleyici standardını", "Lastik diş derinliğini", "Zincir bakla ölçüsünü"], answer: 0 },
+      { q: "Motosiklette 'highside' (yüksekten fırlama) düşüşü genelde nasıl tetiklenir?", options: ["Kayan arka tekerleğin aniden tutunup motoru ters yöne fırlatmasıyla", "Motorun dururken yan yatmasıyla", "Ayna ayarının bozulmasıyla", "Benzin kapağının açık kalmasıyla"], answer: 0 },
+      { q: "Motosiklette 'lowside' düşüş nedir?", options: ["Ön veya arka tekerleğin tutuşunu kaybedip motorun yana kayarak yatması", "Sele yüksekliğinin düşmesi", "Gidonun yükselmesi", "Rölantinin düşmesi"], answer: 0 },
+      { q: "Uzun yolda veya otoyolda rüzgar türbülansını ve yorgunluğu azaltmak için hangisi faydalıdır?", options: ["Uygun ön cam/siperlik, kulak tıkacı ve mont/kask uyumu", "Kask kayışını gevşek bırakmak", "Aynaları kapatmak", "Tek elle hızlanmak"], answer: 0 },
+      { q: "Motosiklet sürücüsünde 'ATGATT' ne anlama gelir?", options: ["All The Gear, All The Time (Her sürüşte tam koruyucu ekipman)", "Automatic Transmission Gear Assist", "Anti-Throttle Grip System", "Air Tuned Gas Tank"], answer: 0 },
+      { q: "Motosiklette ön fren genellikle toplam fren gücünün yaklaşık ne kadarını sağlar?", options: ["Yaklaşık %70 ve üzerini (ağırlık öne transfer olduğu için)", "Sadece %10'unu", "Hiçbir katkısı yoktur", "Sadece yokuş aşağı çalışır"], answer: 0 },
+      { q: "Motosiklet lastiğinde '180/55 ZR17' ifadesindeki '55' neyi belirtir?", options: ["Yanak yüksekliğinin taban genişliğine oranını (%55)", "Jant çapını", "Azami hızı", "Zincir kalınlığını"], answer: 0 },
+      { q: "Motor bloğunun silindirlerinin yatay/karşılıklı (Boxer) dizilimiyle bilinen marka hangisidir?", options: ["BMW Motorrad (R serisi)", "Aprilia", "Benelli", "Triumph"], answer: 0 },
+      { q: "Motosiklette 'steering damper' (gidon amortisörü) özellikle ne zaman işe yarar?", options: ["Hızlanmada ön teker hafiflediğinde veya bozuk asfaltta gidon çırpmasını sönümlemede", "Park halinde motoru dik tutmada", "Zinciri yağlamada", "Vites ışığını yakmada"], answer: 0 },
+      { q: "Zincir dişli setinde 'ön dişli küçültme' (örneğin -1 diş) nasıl bir etki verir?", options: ["İvmelenme/tork hissi artar, son hız düşer ve devir yükselir", "Son hız iki katına çıkar, yakıt sıfırlanır", "Frenler iptal olur", "Debriyaj kaybolur"], answer: 0 },
+      { q: "Motosiklette 'O-ring' veya 'X-ring' zincirlerin temel avantajı nedir?", options: ["Baklalar arasındaki yağlayıcıyı içeride tutup toz/kiri uzak tutarak ömrü uzatması", "Zinciri paslanmaz çelikten yapması", "Yağlamaya hiç ihtiyaç bırakmaması", "Vites sayısını artırması"], answer: 0 },
+      { q: "Motosiklet aküsü uzun süre yatarsa ne yapmak gerekir?", options: ["Kutup başını sökmek veya akıllı şarj/bakım cihazına bağlamak", "Aküyü delmek", "Benzin deposuna koymak", "Lastik havasını indirmek"], answer: 0 },
+      { q: "Kask vizöründe buğu oluşmasını engellemeye yardımcı en yaygın çözüm nedir?", options: ["Pinlock buğu önleyici cam veya buğu önleyici iç kaplama", "Vizörü tamamen çizmek", "Kaskı güneşte eritmek", "Çene kayışını açmak"], answer: 0 },
+      { q: "Motosikletle kör noktaya girmemek için trafikte neye dikkat etmelisin?", options: ["Diğer araçların aynalarından görünür konumda kalmaya ve ani kör nokta beklememeye", "Sadece şerit çizgilerinin tam üzerinde gitmeye", "Aynaları içe çevirmeye", "Kornaya sürekli basmaya"], answer: 0 },
+      { q: "Motosiklette 'crossplane' krank yapısıyla bilinen popüler model hangisidir?", options: ["Yamaha MT-09 / R1", "Honda PCX 125", "Vespa Primavera", "Kuba Blueberry"], answer: 0 },
+      { q: "Motosiklet sürerken çukura veya tümseğe girerken ayaklıkta hafif yükselmek (footpeg weighting) ne sağlar?", options: ["Darbenin omurgaya ve seleye doğrudan binmesini azaltıp dengeyi korur", "Motoru hızlandırır", "Kornayı çalar", "Farı söndürür"], answer: 0 },
+      { q: "Motosiklette 'engine braking' (motor freni) nedir?", options: ["Gazı kapatıp uygun viteste kalarak motor kompresyonuyla hızı yavaşlatmak", "Kontağı kapatıp yokuş aşağı inmek", "Ön ve arka freni aynı anda kilitlemek", "Rölanti vidasını sıkmak"], answer: 0 },
+      { q: "Motosiklet eldiveni seçerken avuç içi ve eklem bölgelerinde ne aranmalıdır?", options: ["Aşınmaya dayanıklı malzeme, darbe koruması ve bilek sabitlemesi", "Sadece ince pamuk kumaş", "Kaygan plastik kaplama", "Parmak uçlarının açık olması"], answer: 0 },
+      { q: "Motosiklette 'enduro / dual-sport' sınıfı neye yöneliktir?", options: ["Hem asfalt hem bozuk yol / arazi kullanımına uygun süspansiyon ve yapıya", "Sadece kapalı pist yarışına", "Sadece otoyol kruvazörlüğüne", "Yalnızca kapalı garaj sergisine"], answer: 0 },
+      { q: "Motosiklet sürüşünde bakış nereye odaklanmalıdır?", options: ["Gitmek istediğin çizgi ve viraj çıkışına (yakın ön tekerin hemen önüne çakılı kalmadan)", "Sadece kilometre sayacına", "Kendi dizine", "Arka çantaya"], answer: 0 },
+      { q: "Motosiklet fren hidroliği ne kadar sürede bir kontrol edilip yenilenmelidir?", options: ["Genelde üretici programına göre 1-2 yılda bir (nem emilimi nedeniyle)", "Hiçbir zaman", "Her benzincide", "Sadece lastik patlayınca"], answer: 0 },
+      { q: "Motosiklette 'ABS' ile 'kombine fren (CBS)' arasındaki fark nedir?", options: ["ABS tekerlek kilidini önler; CBS bir fren kumandasının diğer freni de oransal devreye almasını sağlar", "CBS sadece elektrikli motorlarda vardır", "ABS motoru stop ettirir", "İkisi aynı şeydir"], answer: 0 },
+      { q: "Motosiklet sürerken yan rüzgar çıktığında ne yapmalısın?", options: ["Gidonu kasmadan gevşek tutmak ve rüzgar yönüne göre hafif açı/denge vermek", "Gidonu sımsıkı kilitlemek", "Ani fren yapmak", "Ayağı yere bırakmak"], answer: 0 },
+      { q: "Motosiklet lastiğinde 'tubeless' (iç lastiksiz) lastik delindiğinde en önemli fark nedir?", options: ["İç lastikliye göre hava kaybı çoğu zaman daha kademeli olabilir ve fitil/yama uygulaması yaygındır", "Hiç hava kaçırmaz", "Lastik kendi kendine şişer", "Janta kaynaklanır"], answer: 0 },
+      { q: "Motosiklet park ederken yan ayaklık (yan sehpa) eğimli zeminde nasıl bırakılmalıdır?", options: ["Motorun devrilmeyeceği eğimde ve mümkünse 1. viteste (ve düz/sağlam zeminde)", "Boşta ve yokuş aşağı burun aşağı", "Gidon tam kilitli olmadan dik yokuşta", "Sadece ön fren açık"], answer: 0 },
+      { q: "Motosiklette 'throttle body' (gaz kelebeği) temizliği ihmal edilirse ne görülebilir?", options: ["Dalgalı rölanti veya gaz tepkisinde gecikme/tekleme", "Lastik dişlerinin silinmesi", "Zincirin uzaması", "Aynaların buğulanması"], answer: 0 },
+      { q: "Motosiklet kaskının çene kayışı nasıl bağlanmalıdır?", options: ["Kask başa takılıyken öne/arkaya/yukarı oynadığında çeneden sıyrılmayacak kadar sıkı", "Sallansın diye gevşek", "Sadece çene ucuna takılı", "Hiç bağlamadan"], answer: 0 },
+      { q: "Motosiklette 'cruiser' tarzı motosikletlerin tipik özelliği nedir?", options: ["Alçak sele, ileri alınmış ayaklıklar ve düşük devir tork odaklı rahat sürüş pozisyonu", "Yüksek arazi süspansiyonu", "Tam yatık yarış pozisyonu", "Tek silindirli scooter şasisi"], answer: 0 },
+      { q: "Yağmur başladıktan hemen sonraki ilk dakikalarda asfalt neden ekstra kayganlaşır?", options: ["Yoldaki toz, yağ ve kauçuk kalıntıları suyla karışıp kaygan bir film oluşturduğu için", "Asfalt eridiği için", "Lastikler büyüdüğü için", "Rüzgar durduğu için"], answer: 0 },
+      { q: "Motosiklet sürerken vites küçültürken 'rev-matching' (ara gaz) ne işe yarar?", options: ["Alt vitesin devrini arka teker hızına yaklaştırıp vites geçişini ve arka tekeri yumuşatmak", "Yakıt tüketimini artırmak", "Kornayı çalmak", "Far ışığını yükseltmek"], answer: 0 },
+      { q: "Motosiklet lastik basıncı düşük olursa ne olur?", options: ["Direksiyon ağırlaşır, lastik ısınır/esneme artar ve yol tutuşu bozulur", "Lastik ömrü iki katına çıkar", "Yakıt tüketimi düşer", "Motor gücü artar"], answer: 0 },
+      { q: "Motosiklette 'supersport' sınıfının öne çıkan özelliği nedir?", options: ["Yüksek devir çeviren motor, aerodinamik grenaj ve sportif/yatık sürüş ergonomisi", "Yüksek yerden yükseklik ve bagaj kapasitesi", "Düz ayak basma alanı", "Sadece arazi çamur lastikleri"], answer: 0 },
+      { q: "Motosiklette 'adventure / touring' (ADV) sınıfının temel karakteri nedir?", options: ["Uzun yol konforu, dik/rahat oturuş, geniş süspansiyon ve bagaj/rota esnekliği", "Sadece kapalı pist slick lastik kullanımı", "Tek kişilik minibike şasisi", "Sadece 50cc şehir içi kullanım"], answer: 0 },
+      { q: "Motosiklette 'wheelie' (tek teker) sırasında arka frenin kritik rolü nedir?", options: ["Arka tekerin açı/denge kontrolünde güvenlik sigortası gibi devreye girebilmesi", "Motoru soğutmak", "Zinciri yağlamak", "Far açısını ayarlamak"], answer: 0 },
+      { q: "Motosiklette 'stoppie' (ön teker üstünde kalkma) sırasında ön fren ve ağırlık nasıl davranır?", options: ["Ağırlık aşırı öne/ön tekere yüklenir ve arka teker havalanır", "Arka teker yere yapışır", "Vites kendiliğinden boşa geçer", "Gidon kilitlenir"], answer: 0 },
+      { q: "Motosiklette zincir bol bırakılırsa (aşırı gevşek olursa) ne riski oluşur?", options: ["Zincirin atlama, çırpma veya dişli/karter hasarı verme ihtimali artar", "Yakıt tüketimi sıfırlanır", "Motor gücü iki katına çıkar", "Lastik basıncı artar"], answer: 0 },
+      { q: "Zincir gerginliği kontrol edilirken motosiklet genellikle nasıl konumlandırılır?", options: ["Kullanım kılavuzuna göre (orta sehpa, yan sehpa veya sürücü/ölçüm referansıyla) ve zincirin en gergin noktasında", "Tam yüklü yokuş aşağı giderken", "Ön teker havada vites 6'da", "Sadece yıkanırken"], answer: 0 },
+      { q: "Motosiklette 'kask camı/vizörü' gece sürüşünde çok koyu (dark smoke) ise ne risk doğar?", options: ["Gece görüşünü ciddi düşürüp yol kusurlarını ve engelleri geç fark etmeye yol açabilir", "Kaskın ağırlığını artırır", "Rüzgar sesini keser", "Vizörü buğusuz yapar"], answer: 0 },
+      { q: "Motosiklet montunda 'CE sertifikalı koruma' (omuz, dirsek, sırt) neyi ifade eder?", options: ["Darbe emilimi ve aşınma/koruma standartlarına göre test edilmiş korumayı", "Montun su geçirmez boyasını", "Fermuar markasını", "Cep sayısını"], answer: 0 },
+      { q: "Motosiklet ayakkabısı/botunda bilek desteği ve taban sertliği neden önemlidir?", options: ["Düşme veya ezilme/burkulma anında ayak bileğini korumaya ve ayaklıkta sağlam basmaya yardımcı olur", "Sadece kafe oturumunda şık durmak için", "Vites pedalı hissini sıfırlamak için", "Lastik havasını ölçmek için"], answer: 0 },
+      { q: "Motosiklette 'start-stop / öldürme şalteri' (kill switch) ne işe yarar?", options: ["Motoru acil veya pratik durumda kontak çevirmeden ateşleme/yakıt keserek durdurmaya yarar", "Kornayı çalar", "Farı yakar", "Benzin kapağını açar"], answer: 0 },
+      { q: "Yan ayaklık açıkken vitese takıldığında motorun stop etmesi hangi güvenlik özelliğindendir?", options: ["Yan ayaklık sensörü / kesici emniyet sisteminden", "ABS sensöründen", "Hız göstergesinden", "Korna rölesinden"], answer: 0 },
+      { q: "Motosiklette 'sürüş modları' (Rain / Road / Sport vb.) genellikle neyi ayarlar?", options: ["Gaz tepkisi, tork dağılımı, çekiş kontrolü (TC) ve bazen ABS/süspansiyon haritalarını", "Sele rengini", "Lastik genişliğini", "Kask bedenini"], answer: 0 },
+      { q: "Motosiklette 'traction control' (TC / çekiş kontrolü) ne işe yarar?", options: ["Arka tekerin hızlanmada patinaj/kayma eğilimini algılayıp torku/ateşlemeyi yönetmeye yardımcı olur", "Zinciri yağlar", "Aynaları açar", "Benzin doldurur"], answer: 0 },
+      { q: "Motosiklette 'cornering ABS' (viraj ABS'si) klasik ABS'ye kıyasla neyi de hesaba katar?", options: ["Motorun yatma açısını (IMU sensörü verisiyle) dikkate alarak yatık haldeki frenlemeyi yönetir", "Sadece dururken fren yapar", "Arka tekeri kilitler", "Debriyajı basar"], answer: 0 },
+      { q: "Motosiklette 'IMU' (Ataletsel Ölçüm Birimi) ne işe yarar?", options: ["Motorun yatış, yunuslama ve sapma gibi hareket/ivme verilerini sensörlerle elektronik sistemlere sağlar", "Benzin oktanını ölçer", "Kask vizörünü siler", "Zincir baklası sayar"], answer: 0 },
+      { q: "Motosiklet sürüşünde 'karşıdan gelen araç aniden şeridine girerse' ilk reflekslerden biri nedir?", options: ["Gözü tehlikeye kilitlemeden kaçış/boş alana bakmak, hızı kontrol etmek ve kornayı/sinyali kullanmak", "Gözleri kapatıp beklemek", "Gidonu tam kırmak", "Kontağı kapatmak"], answer: 0 },
+      { q: "Motosiklette 'kör nokta kontrolü' için omuz üstü bakış (head check) neden önemlidir?", options: ["Aynaların göstermediği yan/arka açıdaki araç veya motosikletleri görmek için", "Kaskı düzeltmek için", "Rüzgarı hissetmek için", "Vites saymak için"], answer: 0 },
+      { q: "Motosikletle şerit değiştirirken 'SMIDSY' kavramı neyi çağrıştırır?", options: ["'Sorry Mate, I Didn't See You' — sürücülerin motosikleti fark edememe/görememe riskini", "Süspansiyon ayarını", "Zincir yağını", "Bir motor markasını"], answer: 0 },
+      { q: "Motosiklette 'ön çatal keçesi' (fork seal) patlarsa ne görülür?", options: ["Ön amortisör borularında yağ kaçağı/ıslaklık ve sönümlemede bozulma", "Arka lastiğin şişmesi", "Kornanın cızırdaması", "Sileceklerin durması"], answer: 0 },
+      { q: "Motosiklette 'ön fren diskinde yamulma' varsa fren sıkarken ne hissedilir?", options: ["Fren manetinde/kolunda nabız gibi atma veya ön takımda titreme", "Vitesin boşa düşmesi", "Sele ısınması", "Radyonun kapanması"], answer: 0 },
+      { q: "Motosiklette 'fren balatası' bittiğinde ne yapmalısın?", options: ["Disk hasarı ve fren kaybı yaşamadan balataları vakitlice yenilemelisin", "Sadece arka frenle devam etmelisin", "Balatayı yağlamalısın", "Diski çizmelisin"], answer: 0 },
+      { q: "Motosiklette 'rölanti devri' normalden çok yüksekse ne olabilir?", options: ["Gaz teli ayarı/takılması, hava/vakum kaçağı veya boğaz kelebeği/sensör sorunu", "Lastik basıncının artması", "Zincirin temiz olması", "Kaskın yeni olması"], answer: 0 },
+      { q: "Motosiklette 'motor soğukken ilk çalıştırmada' dikkat edilmesi gereken iyi bir alışkanlık nedir?", options: ["Motoru soğukken yüksek devire/sert yüke sokmadan yağ dolaşımının oturmasına izin vermek", "Hemen kesiciye sokmak", "Kontağı kapatmak", "Lastik havasını indirmek"], answer: 0 },
+      { q: "Motosiklette 'ıslak debriyaj' ile 'kuru debriyaj' arasındaki temel fark nedir?", options: ["Islak debriyaj motor yağı içinde çalışır, kuru debriyaj yağsız ortamda (örneğin bazı klasik/özel tasarımlarda) çalışır", "Kuru debriyaj su altında çalışır", "Islak debriyaj vites kutusuzdur", "İkisi tamamen aynıdır"], answer: 0 },
+      { q: "Motosiklette 'tek silindirli' motorların tipik karakteri nedir?", options: ["Basit yapı, düşük devir torku ve belirgin titreşim/karakter", "16 subaplı V12 akıcılığı", "Sıfır titreşim", "Sadece 1000cc üstü hacim"], answer: 0 },
+      { q: "Motosiklette 'paralel çift silindir' (parallel twin) motorların yaygın tercih edilme sebebi nedir?", options: ["Genişlik, tork, yakıt verimliliği ve sürüş karakteri dengesi", "Sadece tek viteste çalışması", "Lastik gerektirmemesi", "Sadece araziye çıkması"], answer: 0 },
+      { q: "Motosiklette 'sıralı 4 silindir' (inline-4) motorların klasik özelliği nedir?", options: ["Yüksek devir çevirme isteği, pürüzsüz üst devir gücü ve karakteristik ses", "Çok düşük devirde bitmesi", "Tek tekerle çalışması", "Debriyajının olmaması"], answer: 0 },
+      { q: "Motosiklette 'V-twin / L-twin' motorların öne çıkan yanı nedir?", options: ["Alt ve orta devirlerde tok/canlı tork hissi ve kendine özgü ritim/ses", "Sadece elektrikli çalışması", "Zincirsiz olması", "Kasksız kullanım"], answer: 0 },
+      { q: "Motosiklette 'üçlü silindir' (triple) motorların sürüş karakteri nasıl tanımlanır?", options: ["Çift silindirin alt/orta torku ile dört silindirin üst devir canlılığı arasında köprü kurması", "Sadece geri vitesli olması", "Tek kişilik scooter olması", "Yağsız çalışması"], answer: 0 },
+      { q: "Motosiklette 'CVT kayışı' veya 'varyatör bagaları' (roller) yıpranırsa ne görülebilir?", options: ["Kalkışta devirlenme/ivmelenme bozukluğu, titreşim veya kayış kayması", "Lastik ebadının değişmesi", "Farların sönmesi", "Kornanın kesilmesi"], answer: 0 },
+      { q: "Scooter'da 'varyatör bagaları' (rolantide/kalkışta ağırlık yapan parçalar) hafifletilirse ne eğilimi görülür?", options: ["Motorun daha yüksek devirde tutunup kalkış/ivmelenmenin değişmesi", "Benzin deposunun büyümesi", "Frenlerin kalkması", "Aynaların katlanması"], answer: 0 },
+      { q: "Motosiklette 'yakıt musluğu' (karbüratörlü modellerde ON / RES / PRI) ne işe yarar?", options: ["Yakıt akışını normal, yedek (reserve) veya doğrudan/hazırlık konumuna almaya yarar", "Lastiği şişirir", "Kornayı çalar", "Farı yakar"], answer: 0 },
+      { q: "Karbüratörlü motosiklette 'jikle' (choke) soğuk havada ne için kullanılır?", options: ["Soğuk motorda ilk çalışmada karışımı zenginleştirerek çalışmayı kolaylaştırmak için", "Sıcak motorda hızı artırmak için", "Lastik basıncını düşürmek için", "Zinciri yağlamak için"], answer: 0 },
+      { q: "Motosiklette 'enjeksiyonlu (EFI)' sistemin karbüratöre göre öne çıkan avantajı nedir?", options: ["Rakım, sıcaklık ve gaz açısına göre daha tutarlı yakıt/hava karışımı ve kolay ilk çalışma", "Hiç yakıt harcamaması", "Lastik aşınmasını durdurması", "Kask gerektirmemesi"], answer: 0 },
+      { q: "Motosiklette 'viraj çizgisi' (dış - iç - dış) prensibi temel olarak neyi hedefler?", options: ["Viraj yarıçapını mümkün olduğunca genişletip görünürlüğü ve sürüş akıcılığını artırmayı", "Viraj içinde sert frene basmayı", "Şerit ortasında durmayı", "Aynaları kapatmayı"], answer: 0 },
+      { q: "Motosiklette 'viraj içine girerken hız çok yüksekse' ne yapmalısın?", options: ["Bakışı viraj çıkışına sabitleyip motoru yatırmaya/çizgiyi yönetmeye odaklanmak; panikle dikilip freni köklemekten kaçınmak", "Gözleri kapatıp beklemek", "Kontağı kapatmak", "Ayakları yere uzatmak"], answer: 0 },
+      { q: "Motosiklette 'arka fren' düşük hızda manevra (U dönüşü, dar alan) yaparken neden sık kullanılır?", options: ["Motoru dengede tutarken hızı nazikçe kontrol etmeye ve ön frenin gidonu çekme etkisinden kaçınmaya yardımcı olduğu için", "Lastikleri ısıtmak için", "Benzin tasarrufu için", "Kornayı susturmak için"], answer: 0 },
+      { q: "Motosiklette 'yavaş manevrada (dar dönüşte) bakış ve denge' nasıl olmalıdır?", options: ["Bakış gidilecek yere yönlendirilmiş, gövde/diz/ayaklık dengesi kontrollü ve gaz-arka fren uyumlu olmalıdır", "Sadece gidonun ucuna bakılmalıdır", "Motor boşa alınmalıdır", "Gözler ön tekere sabitlenmelidir"], answer: 0 },
+      { q: "Motosiklet lastiğinde 'soğuk basınç' ile 'sıcak basınç' arasında ne fark görülür?", options: ["Sürüşle lastik ısındıkça içindeki hava genleşir ve basınç bir miktar yükselir", "Basınç sıfırlanır", "Lastik küçülür", "Jant erir"], answer: 0 },
+      { q: "Motosiklet lastiğinin 'üretim tarihi' (DOT son 4 hanesi, örneğin 2425) neyi ifade eder?", options: ["2025 yılının 24. haftasında üretildiğini", "2425 km ömrü kaldığını", "24.25 bar basıncı", "2425 gram ağırlığı"], answer: 0 },
+      { q: "Motosiklet lastiği 'raf ömrü / sertleşmiş hamur' nedeniyle eski ise ne risk taşır?", options: ["Diş derinliği olsa bile kauçuk sertleştiği için tutuş düşebilir ve kayma riski artabilir", "Daha iyi yapışır", "Kendi kendine yumuşar", "Yakıtı azaltır"], answer: 0 },
+      { q: "Motosiklette 'zincir bakımı' sonrası fazla zincir yağının lastiğe veya fren diskine sıçraması neden tehlikelidir?", options: ["Lastik tutuşunu bozabilir veya fren performansını düşürebilir", "Zinciri uzatır", "Farı yakar", "Kornayı çalar"], answer: 0 },
+      { q: "Motosiklette 'orta sehpa' (ana sehpa) ne işe yarar?", options: ["Motoru düz zeminde dik ve dengeli tutarak zincir bakımı, lastik kontrolü veya park kolaylığı sağlar", "Virajda yatmayı sağlar", "Freni sıkar", "Motoru çalıştırır"], answer: 0 },
+      { q: "Motosikletle 'artçılı (yolculu)' sürüşte ne değişir?", options: ["Toplam ağırlık ve ağırlık merkezi değişir; fren mesafesi, süspansiyon oturması ve lastik basıncı/ayar ihtiyacı artar", "Fren mesafesi kısalır", "Lastik havası düşürülmelidir", "Rüzgar etkisi biter"], answer: 0 },
+      { q: "Motosiklet artçısına sürüş öncesi en temel tavsiyelerden biri nedir?", options: ["Sürücünün hareketlerine ani ters yük bindirmemek, virajda sürücüyle uyumlu/sakin kalmak ve ayaklıkları kullanmak", "Virajda ters tarafa eğilmek", "Sürücünün omuzlarına asılmak", "Gidona tutunmak"], answer: 0 },
+      { q: "Motosikletle 'rüzgarlı havalarda kamyon/otobüs sollarken veya geçerken' neye dikkat edilmelidir?", options: ["Araç geçildikten sonra hava akımı/vakum değişimine ve yan rüzgara karşı hazırlıklı olunmalıdır", "Tam yanındayken durulmalıdır", "Aynalar kapatılmalıdır", "Sinyal verilmemelidir"], answer: 0 },
+      { q: "Motosiklette 'farların gündüz de açık olması' neden önemlidir?", options: ["Karşıdan ve yan açılardan fark edilebilirliği artırarak görünürlüğü güçlendirir", "Aküyü doldurur", "Lastiği soğutur", "Yakıtı azaltır"], answer: 0 },
+      { q: "Motosiklette 'sinyal iptali' unutulursa ne risk oluşur?", options: ["Diğer sürücüler dönüş yapacağını sanıp yanlış hamle yapabilir", "Motor stop eder", "Lastik patlar", "Korna çalar"], answer: 0 },
+      { q: "Motosiklette 'ön cam / siperlik' yüksekliği yanlış seçilirse ne görülebilir?", options: ["Tam göz hizasına denk gelen kenar veya türbülans rüzgar sesi/titreme veya görüş bozulması yaratabilir", "Lastik ebadı değişir", "Vites sayısı artar", "Zincir kısalır"], answer: 0 },
+      { q: "Motosiklette 'elcik ısıtma' özellikle hangi koşullarda konfor sağlar?", options: ["Soğuk ve yağışlı havalarda parmakların uyuşmasını/soğumasını azaltarak kumanda hakimiyetini korumaya yardımcı olur", "Yaz sıcağında", "Lastik şişirirken", "Park halinde"], answer: 0 },
+      { q: "Motosiklette 'gidon elcik koruması' (handguard) ne işe yarar?", options: ["Rüzgar, taş/dal/çamur darbeleri ve manet korumasına katkı sağlar", "Vites değiştirir", "Benzin ölçer", "Korna çalar"], answer: 0 },
+      { q: "Motosiklette 'fren ve debriyaj manetleri' ayarlanabilir ise ne amaçlanır?", options: ["Sürücünün el/parmak boyutuna göre erişim ve kavrama ergonomisini ayarlamak", "Fren diskini büyütmek", "Motoru soğutmak", "Zinciri germek"], answer: 0 },
+      { q: "Motosiklette 'debriyaj telinin' aşınması veya bakımsız kalması neye yol açabilir?", options: ["Debriyajın sertleşmesine veya kopup vites değişiminde sorun çıkarmasına", "Lastik patlamasına", "Farın sönmesine", "Radyonun kapanmasına"], answer: 0 },
+      { q: "Motosiklette 'gaz telinin' takılması veya yanlış gerginlikte olması ne risk taşır?", options: ["Gazın geç kapanması veya takılı kalması gibi ciddi güvenlik riski doğurabilir", "Lastik dişini uzatır", "Silecekleri çalıştırır", "Kornayı susturur"], answer: 0 },
+      { q: "Motosiklette 'buji' arızalı veya kirli ise ne görülebilir?", options: ["Çalıştırma zorluğu, tekleme, düzensiz rölanti veya çekiş düşüklüğü", "Lastik basıncının artması", "Aynaların buğulanması", "Zincirin yağlanması"], answer: 0 },
+      { q: "Motosiklette 'hava filtresi' çok kirliyse ne olabilir?", options: ["Hava akışı azalır, güç/tepki düşer ve yakıt tüketimi artabilir", "Lastik havası yükselir", "Vites sayısı değişir", "Korna ötmez"], answer: 0 },
+      { q: "Motosiklette 'egzoz susturucusu / katalizör' ile ilgili yapılan değişikliklerde nelere dikkat edilmelidir?", options: ["Yasal ses/emisyon kuralları, motor ayarı ve komşular/trafikteki çevresel etki", "Lastik ebadı", "Kask rengi", "Sele kumaşı"], answer: 0 },
+      { q: "Motosiklette 'ısınmış egzoz borusu veya susturucu' neden dikkat gerektirir?", options: ["Yüksek sıcaklığı nedeniyle el, bacak veya ekipman temaslarında yanık/erime riski oluşturur", "Lastikleri şişirir", "Benzini soğutur", "Vitesi boşa alır"], answer: 0 },
+      { q: "Motosikletle 'mıcır, kum veya çakıl' üzerinde sürüş yaparken en önemli prensiplerden biri nedir?", options: ["Ani gaz ve sert ön frenden kaçınmak, yumuşak kumanda vermek ve dengeyi korumak", "Sert ön fren sıkmak", "Ani direksiyon kırmak", "Gözleri kapatmak"], answer: 0 },
+      { q: "Motosiklette 'bozuk asfaltta / yama üzerinde' sürüş yaparken nasıl davranmak daha güvenlidir?", options: ["Mümkünse çizgiyi önceden seçip sarsıntıyı yumuşak karşılamak ve ani/sert manevralardan kaçınmak", "Tam hızla çukura girmek", "Gidonu kilitlemek", "Kontağı kapatmak"], answer: 0 },
+      { q: "Motosiklette 'kaskın iç pedleri' zamanla ne yapar?", options: ["Ter ve kullanıma bağlı olarak kirlenir ve zamanla bir miktar esneyip/sıkılığını kaybedebilir", "Kaskı büyütür", "Vizörü temizler", "Zinciri yağlar"], answer: 0 },
+      { q: "Motosiklet kaskını 'düşürdükten veya darbe aldıktan sonra' ne yapmak gerekir?", options: ["Dış kabuk sağlam görünse bile darbe emici iç yapı zedelenmiş olabileceğinden dikkatle değerlendirmek/yenilemek", "Hiç önemsememek", "Sadece sticker yapıştırmak", "Boyamak"], answer: 0 },
+      { q: "Motosiklette 'kulak tıkacı' (özellikle otoyol/uzun yolda) ne işe yarar?", options: ["Rüzgar gürültüsünü azaltarak işitme sağlığını ve sürüş odaklanmasını korumaya yardımcı olur", "Motoru susturur", "Lastikleri şişirir", "Vites sayar"], answer: 0 },
+      { q: "Motosiklette 'interkom' kullanımında temel güvenlik yaklaşımı nedir?", options: ["Sohbet veya müzik yüzünden trafik farkındalığını ve odaklanmayı kaybetmemek", "Kask kayışını açmak", "Aynaları kapatmak", "Tek elle sürmek"], answer: 0 },
+      { q: "Motosiklette 'gps / telefon tutucu' kullanırken dikkat edilmesi gereken nedir?", options: ["Göstergeleri ve görüşü engellememesi, sarsıntıya dayanıklı olması ve dikkati yoldan ayırmaması", "Sürüş sırasında uzun mesaj/ekran kurcalamamak", "Gidona bağlayıp kask takmamak", "Lastik üstüne koymak"], answer: 0 },
+      { q: "Motosiklette 'zincir ve dişli aşınması' beraber değerlendirilirken neden set halinde değişim sık önerilir?", options: ["Aşınmış dişli yeni zinciri, aşınmış zincir de yeni dişliyi hızlı tüketebileceği için", "Renkleri uysun diye", "Benzin deposu büyüsün diye", "Aynalar düzelsin diye"], answer: 0 },
+      { q: "Motosiklette 'arka çanta / topcase' takılıyken arka teker ve rüzgar açısından neye dikkat edilmelidir?", options: ["Üretici yük sınırını aşmamak ve yüksek hızda yan rüzgar/denge etkisini göz önünde bulundurmak", "İçine su doldurmak", "Lastik havasını indirmek", "Frenleri sökmek"], answer: 0 },
+      { q: "Motosiklette 'yan çantalar' (saddlebags) takılıyken motorun genişliği arttığından nerede dikkatli olunmalıdır?", options: ["Dar aralıklar, trafik arası geçişler ve park manevralarında", "Sadece düz yolda", "Park halinde", "Benzin alırken"], answer: 0 },
+      { q: "Motosiklette 'disk kilidi' takılı unutulursa en sık hangi risk yaşanır?", options: ["Hareket etmeye çalışırken fren diskine, kaliper veya ön çatal/çamurluğa hasar verme veya düşme", "Lastiğin şişmesi", "Radyonun açılması", "Kornanın kesilmesi"], answer: 0 },
+      { q: "Disk kilidi kullanırken gidona/manete uzanan 'hatırlatıcı kablo' (reminder) ne işe yarar?", options: ["Kilidi takılı unuttuğunda görsel olarak uyararak hareket etmeyi önlemeye yardımcı olur", "Motoru çalıştırır", "Zinciri yağlar", "Benzin ölçer"], answer: 0 },
+      { q: "Motosikletle 'yokuş aşağı inerken' motor freni kullanmanın avantajı nedir?", options: ["Frenlerin aşırı ısınmasını önlemeye ve daha kontrollü hız yönetimine yardımcı olur", "Yakıtı artırır", "Lastikleri şişirir", "Kornayı çalar"], answer: 0 },
+      { q: "Motosiklette 'boşta (N) yokuş aşağı inmek' neden önerilmez?", options: ["Motor freni kaybolur, hız kontrolü zorlaşır ve aktarma/sürüş hakimiyeti azalır", "Benzin tasarrufu sağlar", "Lastikleri soğutur", "Frenleri güçlendirir"], answer: 0 },
+      { q: "Motosiklette 'yağ seviyesi kontrolü' (cam/çubuk) yapılırken neden kılavuzdaki yönteme uyulmalıdır?", options: ["Bazı modellerde motor dik tutulurken, bazılarında yağ çubuğu vidalanmadan/vidalanarak veya belirli ısıda ölçülür", "Hepsinde aynı değildir", "Lastik havasıyla ölçülür", "Kornayla ölçülür"], answer: 0 },
+      { q: "Motosiklette 'soğutma sıvısı' (radinatörlü modellerde) kontrol edilirken sıcak motorda kapağı aniden açmak neden tehlikelidir?", options: ["Basınçlı sıcak sıvı veya buhar fışkırarak ciddi yanık riski oluşturur", "Lastik patlar", "Zincir kopar", "Korna çalar"], answer: 0 },
+      { q: "Motosiklette 'ön fren maneti'nin süngerimsi/yumuşak hissetmesi neye işaret edebilir?", options: ["Fren sisteminde hava olması, hidrolik seviyesi/kalitesi veya kaçak/bileşen sorunu", "Lastik dişinin artması", "Zincirin yağlanması", "Kaskın yeni olması"], answer: 0 },
+      { q: "Motosiklette 'arka fren pedalının' aşırı boşluklu veya sert olması neye işaret edebilir?", options: ["Arka fren ayarı, hidrolik durumu veya balata/disk durumuyla ilgili kontrol gerektiğine", "Far ampulüne", "Radyo antenine", "Kask vizörüne"], answer: 0 },
+      { q: "Motosiklette 'komuter' (günlük şehir içi) motosikletlerin öne çıkan özelliği nedir?", options: ["Ekonomik yakıt tüketimi, pratik kullanım, çeviklik ve günlük işe/okula ulaşım uygunluğu", "Sadece pist hızı", "Çok ağır arazi lastikleri", "Tek teker şov şasisi"], answer: 0 },
+      { q: "Motosiklette 'naked' ile 'fairing'li (grenajlı spor/sport-touring) motosiklet arasındaki temel farklardan biri nedir?", options: ["Grenajın rüzgar koruması ve aerodinamik yönlendirme sağlaması, naked'ın ise rüzgarı açıkta hissettirip daha sade/çevik görünmesi", "Naked'ın tekerleğinin olmaması", "Grenajlının vitesinin olmaması", "İkisinin de kasksız olması"], answer: 0 },
+      { q: "Motosiklette 'sele yüksekliği' sürüş güvenliğinde nasıl bir rol oynar?", options: ["Dururken ayakların yere basma güveni ve denge hissini doğrudan etkiler", "Motorun beygirini belirler", "Zincir yağını değiştirir", "Benzin kapağını açar"], answer: 0 },
+      { q: "Motosiklette 'ağırlık merkezi' düşük olan bir modelin avantajı nedir?", options: ["Düşük hızda denge ve yön değiştirme hissinde daha kolay/güvenli kontrol sağlaması", "Hiç devrilmemesi", "Fren gerektirmemesi", "Lastik istememesi"], answer: 0 },
+      { q: "Motosiklette 'ıslak zeminde çizgi, metal mazgal ve yağlı lekeler' neden ekstra dikkat ister?", options: ["Bu yüzeylerde sürtünme çok azaldığından fren ve yatış sırasında tekerlek tutuşu ani kaybolabilir", "Lastiği yapıştırdığı için", "Motoru hızlandırdığı için", "Aynayı büyüttüğü için"], answer: 0 },
+      { q: "Motosiklet sürüşünde 'erken fren, yumuşak bırakma' alışkanlığı viraj girişinde ne sağlar?", options: ["Hızı viraj öncesinde makul seviyeye çekip motorun viraja dengeli ve akıcı girmesini sağlar", "Viraj ortasında panik fren yapmayı", "Motoru stop ettirmeyi", "Lastiği patlatmayı"], answer: 0 },
+      { q: "Motosiklette 'dışarıdan bakıldığında her şey normal görünse bile' sürüş öncesi kontrol edilmesi gereken şey nedir?", options: ["Lastik basınçları ve dişleri, frenler, ışıklar, zincir ve olası sızıntılar", "Sadece kask rengi", "Korna sesi", "Plaka vidaları"], answer: 0 },
+      { q: "Motosikletle 'uzun yol' planlarken mola, sıvı/dinlenme ve rota kontrolü neden önemlidir?", options: ["Konsantrasyon ve refleks düşüşünü önleyip sürüş güvenliğini korumak için", "Lastikleri eritmek için", "Yakıtı artırmak için", "Motoru kırmak için"], answer: 0 },
+      { q: "Motosiklette 'akü voltajı' çok düşükse ilk çalıştırmada ne görülebilir?", options: ["Marşın isteksiz/yavaş dönmesi, gösterge/ışıkların zayıflaması veya tıkırtı sesi gelip çalışmaması", "Lastiklerin şişmesi", "Zincirin gerilmesi", "Aynaların açılması"], answer: 0 },
+      { q: "Motosiklette 'şarj sistemi' (statör / konjektör) arızalanırsa ne olabilir?", options: ["Sürüş sırasında akü beslenemez ve voltaj düştükçe ateşleme/enjektör/ışıklar aksayabilir", "Lastik dişleri artar", "Benzin deposu büyür", "Korna güzelleşir"], answer: 0 },
+      { q: "Motosiklette 'süspansiyon önyükü' (preload) ayarı neyi etkiler?", options: ["Sürücü/yük altında yayların oturma yüksekliğini ve süspansiyonun çalışma aralığını", "Lastik hamurunu", "Kask bedenini", "Yakıt oktanını"], answer: 0 },
+      { q: "Motosiklette 'geri vites' neden çoğu motosiklette bulunmaz veya sadece çok ağır/özel modellerde yer alır?", options: ["Motosikletin hafif/manevra edilebilir yapısı ve basit şanzıman tasarımı nedeniyle genellikle ayakla/manevrayla hareket ettirilmesi", "Motosikletlerin geri gidemediği için", "Lastikler ters döndüğü için", "Yasal olarak yasak olduğu için"], answer: 0 },
+      { q: "Motosikletle 'dar alanda dönüş yaparken' ayakları yere koymak mı yoksa ayaklıkta durup denge kurmak mı genelde daha kontrollüdür?", options: ["Uygun hız/denge seviyesinde ayaklıkta durup arka fren ve bakışla denge kurmak sürüş kontrolünü artırır (dururken güvenli şekilde ayak yere basılır)", "Her zaman 100 km/s ile dönmek", "Gözleri kapatmak", "Motoru kapatmak"], answer: 0 },
+      { q: "Motosiklette 'kask camını temizlerken' neden sert/kuru kağıt veya aşındırıcı bezlerden kaçınılır?", options: ["Vizör yüzeyini çizip gece ışık yansımalarını ve görüşü bozabileceği için", "Vizörü erittiği için", "Kaskı küçülttüğü için", "Rüzgarı artırdığı için"], answer: 0 },
+      { q: "Motosiklette 'montun içindeki rüzgarlık / termal astar' hangi durumda işe yarar?", options: ["Serin ve rüzgarlı havalarda vücut ısısını koruyup sürüş konforunu sürdürmek için", "Yazın serinletmek için", "Lastiği şişirmek için", "Freni sıkmak için"], answer: 0 },
+      { q: "Motosiklette 'yağmurluk ekipmanı' kullanmanın temel faydası nedir?", options: ["Islanıp üşümeyi ve dikkatin/konforun bozulmasını önleyerek güvenli sürüşe katkı sağlar", "Lastik tutuşunu kuruya çevirir", "Motoru hızlandırır", "Kornayı çalar"], answer: 0 },
+      { q: "Motosiklet sürüşünde 'ön teker kilitlenmesi' (özellikle ABS'siz veya ani frende) neye yol açabilir?", options: ["Yön kontrolünün kaybolmasına ve hızlıca düşmeye", "Motorun kendi kendine dikilmesine", "Vitesin boşa geçmesine", "Lastiğin şişmesine"], answer: 0 },
+      { q: "Motosiklet sürüşünde 'arka teker kilitlenmesi' neye yol açabilir?", options: ["Arka kısmın savrulmasına/kaymasına ve dikkat edilmezse yüksek/düşük düşüş riskine", "Ön lastiğin kalkmasına", "Benzin dolmasına", "Aynaların kapanmasına"], answer: 0 },
+      { q: "Motosiklette 'tek parmak veya iki parmakla ön fren kullanımı' ne zaman daha rahat/kontrollü olur?", options: ["Manetin ayarı uygun olduğunda ve diğer parmakların gidonu sağlam kavramaya devam ettiği kontrollü frenlemelerde", "Hiç fren yapılmadığında", "Tam kilitlendiğinde", "Motor kapalıyken"], answer: 0 },
+      { q: "Motosiklette 'viraj çıkışında gaz açma' nasıl olmalıdır?", options: ["Virajın açılmaya başladığı noktada motor yatış açısına ve tutuşa göre kademeli ve yumuşak", "Viraj girişinde aniden en sona kökleyerek", "Viraj içinde gazı tamamen kesip zıplayarak", "Boşta süzülerek"], answer: 0 },
+      { q: "Motosiklette 'sürüş eğitimi ve pratik'in gerçek trafikteki karşılığı nedir?", options: ["Acil fren, denge, viraj ve tehlike öngörüsünde daha sakin ve doğru karar verebilmek", "Hız sınırlarını aşmak", "Ekipmansız çıkmak", "Bakımı bırakmak"], answer: 0 },
+      { q: "Motosiklette 'güvenli sürüşün en sağlam temeli' hangisiyle özetlenebilir?", options: ["Doğru ekipman, bakımlı motosiklet, öngörülü bakış ve hız/koşul uyumu", "Sadece yüksek beygir", "Sadece koyu vizör", "Sadece açık egzoz"], answer: 0 }
     ];
 
     // =========================================================================
@@ -836,7 +685,6 @@
       const optionsContainer = document.getElementById('options-container');
       optionsContainer.innerHTML = '';
 
-      // Şıkları karıştırırken doğru şıkkı takip et
       const indexedOptions = qObj.options.map((optText, idx) => ({
         text: optText,
         isCorrect: idx === qObj.answer
