@@ -1,749 +1,980 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Garaj Quiz | Sanayi & Cadde Bilgi Testi</title>
-    <!-- Google Fonts: Inter & Chakra Petch (otomotiv/kadran havası için) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Chakra Petch', 'sans-serif'],
-                    },
-                    colors: {
-                        asphalt: '#0b0d10',
-                        garage: '#14171d',
-                        steel: '#1e232c',
-                        amberNeon: '#f59e0b',
-                        cyanNeon: '#06b6d4',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Karbon / Asfalt dokulu arka plan ve ince parlamalar */
-        body {
-            background-color: #0b0d10;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-        }
-
-        /* Seçim kartları ve şık animasyonları */
-        .option-btn {
-            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .option-btn:active:not(:disabled) {
-            transform: scale(0.985);
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.2); }
-            50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.4); }
-        }
-        .rank-card-glow {
-            animation: pulseGlow 3s infinite ease-in-out;
-        }
-
-        @keyframes slideUpFade {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-enter {
-            animation: slideUpFade 0.3s ease-out forwards;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garaj Quiz — Araba & Motor Testi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b1120;
+      color: #f8fafc;
+    }
+    .font-display {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .bg-steel {
+      background-color: #131c31;
+    }
+    .bg-steel-light {
+      background-color: #1c2944;
+    }
+    .rank-card-glow {
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.16);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-enter {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col justify-between antialiased selection:bg-amber-500 selection:text-black">
+<body class="min-h-screen flex flex-col items-center justify-center p-4 selection:bg-amber-500 selection:text-slate-950">
+  <main class="w-full max-w-xl mx-auto">
 
-    <!-- Üst Marka Barı -->
-    <header class="w-full max-w-2xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
-        <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-black font-display font-bold text-lg shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
-                GQ
-            </div>
-            <div class="text-left">
-                <span class="font-display font-bold text-lg tracking-wide text-white block leading-none">GARAJ<span class="text-amber-500">QUIZ</span></span>
-                <span class="text-[11px] text-slate-400 tracking-wider uppercase">Sanayi & Cadde Arenası</span>
-            </div>
+    <!-- 1. GİRİŞ EKRANI -->
+    <section id="screen-home" class="animate-enter space-y-6">
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+          <span>GARAJQUIZ.APP</span>
+          <span>•</span>
+          <span>100 SORU HAVUZU</span>
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">
+          GARAJ <span class="text-amber-500">QUIZ</span>
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto">
+          Her turda 50 soruluk havuzdan rastgele 10 soru gelir. Süre 15 saniye; sanayi, teknik ve efsane kasalarda rütbeni kap!
+        </p>
+      </div>
+
+      <!-- Rakip Meydan Okuma Bannerı -->
+      <div id="challenge-banner" class="hidden rounded-2xl bg-amber-500/10 border border-amber-500/40 p-4 text-center space-y-1">
+        <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Arkadaş Kapışması</p>
+        <p id="challenge-text" class="text-sm sm:text-base font-semibold text-white"></p>
+      </div>
+
+      <!-- Opsiyonel İsim Girişi -->
+      <div class="bg-steel border border-slate-800 rounded-2xl p-4 space-y-2">
+        <label for="player-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+          Garaj Nicki / Adın (İsteğe Bağlı)
+        </label>
+        <input
+          id="player-name"
+          type="text"
+          maxlength="20"
+          placeholder="Örn: Tarık, MakasUstası..."
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500"
+        />
+      </div>
+
+      <!-- Kategori Seçim Kartları -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button
+          onclick="startQuiz('car')"
+          class="group text-left p-5 rounded-2xl bg-steel hover:bg-steel-light border border-slate-800 hover:border-amber-500/60 transition-all cursor-pointer space-y-2"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🚗</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400">50 Soru</span>
+          </div>
+          <h2 class="font-display text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
+            Araba Testi
+          </h2>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Motor mimarisi, turbo/şanzıman mantığı, sanayi terimleri ve efsane kasalar.
+          </p>
         </button>
 
-        <div id="header-badge" class="hidden px-3 py-1 rounded-full bg-steel border border-slate-700/70 text-xs font-semibold text-slate-300">
-            10 Soru • 15 Sn
+        <button
+          onclick="startQuiz('moto')"
+          class="group text-left p-5 rounded-2xl bg-steel hover:bg-steel-light border border-slate-800 hover:border-amber-500/60 transition-all cursor-pointer space-y-2"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🏍️</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400">50 Soru</span>
+          </div>
+          <h2 class="font-display text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
+            Motor Testi
+          </h2>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Viraj dinamikleri, zincir/lastik/kask güvenliği, motor tipleri ve iki teker kültürü.
+          </p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. SORU EKRANI -->
+    <section id="screen-quiz" class="hidden animate-enter space-y-4">
+      <div class="bg-steel border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+        <!-- Üst Bilgi Barı -->
+        <div class="flex items-center justify-between gap-3">
+          <span id="quiz-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-400">
+            Araba Testi
+          </span>
+          <div class="flex items-center gap-3 text-sm font-semibold">
+            <span id="question-counter" class="text-slate-400">Soru 1/10</span>
+            <span id="timer-badge" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-400 font-mono">
+              15s
+            </span>
+          </div>
         </div>
-    </header>
 
-    <!-- Ana İçerik Alanı -->
-    <main class="w-full max-w-2xl mx-auto px-4 py-4 flex-1 flex flex-col justify-center">
-
-        <!-- 1. ANA EKRAN (KATEGORİ SEÇİMİ) -->
-        <section id="screen-home" class="animate-enter space-y-6">
-            <div class="text-center space-y-3 pt-2">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold">
-                    <span>⚡</span> 10 Soru • 15 Saniye • Rütbeni Kap
-                </div>
-                <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-                    Sanayi & Cadde Bilgisi Testi
-                </h1>
-                <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
-                    Kuru ansiklopedi sorusu yok. Tarafını seç, süreyi eritmeden soruları patlat, <span class="text-slate-200 font-medium">rütbe kartını</span> kap!
-                </p>
-            </div>
-
-            <!-- Mod Seçim Kartları -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <!-- Motor Testi Kartı -->
-                <button onclick="startQuiz('motor')" class="group relative text-left bg-garage hover:bg-steel/80 border border-slate-800 hover:border-cyan-500/60 rounded-2xl p-6 transition-all duration-200 shadow-xl hover:shadow-cyan-500/10 focus:outline-none">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
-                            🏍️
-                        </div>
-                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase tracking-wider">
-                            2 Teker
-                        </span>
-                    </div>
-                    <h2 class="font-display text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
-                        Motor Testi
-                    </h2>
-                    <p class="text-slate-400 text-sm mt-1.5 leading-relaxed">
-                        Rodaj, egzoz, viraj, zincir bakımı ve motorcu tayfa muhabbeti.
-                    </p>
-                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-cyan-400">
-                        <span>Rastgele 10 Soru Başlat</span>
-                        <span class="group-hover:translate-x-1 transition-transform">→</span>
-                    </div>
-                </button>
-
-                <!-- Araba Testi Kartı -->
-                <button onclick="startQuiz('araba')" class="group relative text-left bg-garage hover:bg-steel/80 border border-slate-800 hover:border-amber-500/60 rounded-2xl p-6 transition-all duration-200 shadow-xl hover:shadow-amber-500/10 focus:outline-none">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
-                            🚗
-                        </div>
-                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-wider">
-                            4 Teker
-                        </span>
-                    </div>
-                    <h2 class="font-display text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">
-                        Araba Testi
-                    </h2>
-                    <p class="text-slate-400 text-sm mt-1.5 leading-relaxed">
-                        Sanayi ustaları, baskı balata, hararet, ön takım ve cadde jargonu.
-                    </p>
-                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
-                        <span>Rastgele 10 Soru Başlat</span>
-                        <span class="group-hover:translate-x-1 transition-transform">→</span>
-                    </div>
-                </button>
-            </div>
-
-            <!-- Alt Bilgi Bandı -->
-            <div class="bg-garage/70 border border-slate-800/80 rounded-2xl p-4 flex items-center justify-between text-xs text-slate-400">
-                <div class="flex items-center gap-2">
-                    <span class="text-amber-500 text-base">🎲</span>
-                    <span>Her girişte sorular ve şıklar otomatik karıştırılır.</span>
-                </div>
-                <span class="hidden sm:inline text-slate-500 font-medium">Ücretsiz • Hızlı Tur</span>
-            </div>
-        </section>
-
-        <!-- 2. TEST EKRANI (OYUN ALANI) -->
-        <section id="screen-quiz" class="hidden space-y-5">
-            <!-- Üst Durum Çubuğu -->
-            <div class="bg-garage border border-slate-800 rounded-2xl p-4 space-y-3 shadow-lg">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <span id="quiz-category-badge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30">
-                            🚗 Araba Testi
-                        </span>
-                        <span id="quiz-progress-text" class="text-sm font-bold text-slate-300">
-                            1 / 10
-                        </span>
-                    </div>
-
-                    <div class="flex items-center gap-3">
-                        <div class="text-xs font-semibold text-slate-400">
-                            Skor: <span id="quiz-score-text" class="text-white font-bold text-sm">0</span>
-                        </div>
-                        <div id="timer-pill" class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-steel border border-slate-700 font-display font-bold text-sm text-amber-400">
-                            <span>⏱</span>
-                            <span id="timer-seconds">15</span>s
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 15 Saniyelik Geri Sayım Barı -->
-                <div class="w-full h-2 bg-steel rounded-full overflow-hidden">
-                    <div id="timer-bar" class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-100 ease-linear" style="width: 100%;"></div>
-                </div>
-            </div>
-
-            <!-- Soru Kartı -->
-            <div id="question-card" class="bg-garage border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl space-y-6">
-                <div class="space-y-2">
-                    <span id="question-number-label" class="text-xs font-bold uppercase tracking-widest text-slate-500">Soru 1</span>
-                    <h2 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-snug">
-                        Soru metni buraya gelecek...
-                    </h2>
-                </div>
-
-                <!-- Şıklar Listesi -->
-                <div id="options-container" class="space-y-3">
-                    <!-- JS ile doldurulacak -->
-                </div>
-
-                <!-- Anlık Geri Bildirim & Sonraki Butonu -->
-                <div id="feedback-bar" class="hidden pt-2 border-t border-slate-800/80 flex items-center justify-between gap-3">
-                    <p id="feedback-message" class="text-sm font-semibold"></p>
-                    <button onclick="nextQuestion()" class="shrink-0 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
-                        Sonraki Soru →
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. SONUÇ & RÜTBE KARTI EKRANI -->
-        <section id="screen-result" class="hidden animate-enter space-y-5">
-            <!-- Ekran Görüntüsüne Hazır Rütbe Kartı -->
-            <div id="rank-card" class="rank-card-glow relative overflow-hidden bg-gradient-to-b from-garage to-[#0e1116] border-2 border-amber-500/50 rounded-3xl p-6 sm:p-8 text-center shadow-2xl space-y-5">
-                <!-- Üst Etiket -->
-                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
-                    <span id="result-category-tag" class="px-3 py-1 rounded-full bg-steel border border-slate-700 text-slate-200">
-                        🚗 Araba Testi
-                    </span>
-                    <span class="font-display text-amber-500">GARAJQUIZ.APP</span>
-                </div>
-
-                <!-- Rütbe İkonu ve Başlığı -->
-                <div class="pt-2 space-y-2">
-                    <div id="result-rank-icon" class="w-20 h-20 mx-auto rounded-2xl bg-steel/90 border border-slate-700 flex items-center justify-center text-5xl shadow-inner">
-                        🏁
-                    </div>
-                    <p class="text-xs font-bold uppercase tracking-widest text-amber-400 pt-1">Kazanılan Rütbe</p>
-                    <h2 id="result-rank-title" class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                        Cadde / Makas Ustası
-                    </h2>
-                </div>
-
-                <!-- Samimi Yorum -->
-                <p id="result-rank-desc" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto bg-steel/50 border border-slate-800 rounded-2xl p-4 leading-relaxed">
-                    "Gazı açınca neyin ne olduğunu çözüyorsun, boş değilmişsin."
-                </p>
-
-                <!-- Skor İstatistikleri -->
-                <div class="grid grid-cols-3 gap-3 pt-1">
-                    <div class="bg-steel/70 border border-slate-800 rounded-2xl p-3">
-                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Doğru</span>
-                        <span id="result-score" class="font-display text-xl sm:text-2xl font-bold text-white">8/10</span>
-                    </div>
-                    <div class="bg-steel/70 border border-slate-800 rounded-2xl p-3">
-                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">İsabet</span>
-                        <span id="result-accuracy" class="font-display text-xl sm:text-2xl font-bold text-emerald-400">%80</span>
-                    </div>
-                    <div class="bg-steel/70 border border-slate-800 rounded-2xl p-3">
-                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Hız Puanı</span>
-                        <span id="result-speed-bonus" class="font-display text-xl sm:text-2xl font-bold text-cyan-400">+42</span>
-                    </div>
-                </div>
-
-                <div class="text-[11px] text-slate-500 pt-1">
-                    Ekran görüntüsü al, arkadaşlarına at bakalım geçebilecekler mi!
-                </div>
-            </div>
-
-            <!-- Aksiyon Butonları -->
-            <div class="space-y-3">
-                <button onclick="copyShareResult()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
-                    <span>📋</span>
-                    <span>Sonucu Kopyala / Paylaş</span>
-                </button>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <button onclick="replayQuiz()" class="py-3 px-4 rounded-2xl bg-garage hover:bg-steel border border-slate-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
-                        <span>🔄</span>
-                        <span>Tekrar Oyna</span>
-                    </button>
-                    <button onclick="goHome()" class="py-3 px-4 rounded-2xl bg-garage hover:bg-steel border border-slate-700 text-slate-300 font-semibold text-sm flex items-center justify-center gap-2 transition">
-                        <span>🏠</span>
-                        <span>Kategori Değiştir</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Alt Bilgi -->
-    <footer class="w-full max-w-2xl mx-auto px-4 py-4 text-center text-xs text-slate-500">
-        GarajQuiz • Tamamen eğlence ve sanayi muhabbeti amaçlıdır.
-    </footer>
-
-    <!-- Bildirim (Toast) Kutusu -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-2">
-        <div class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-bold text-xs sm:text-sm shadow-xl flex items-center gap-2">
-            <span>✅</span>
-            <span id="toast-text">Sonuç panoya kopyalandı!</span>
+        <!-- İlerleme Çubuğu -->
+        <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
+          <div id="progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 10%;"></div>
         </div>
-    </div>
 
-    <script>
-        /**
-         * SORU HAVUZLARI (YENİ SORU EKLEMEK İÇİN SADECE DİZİYE YENİ OBJE EKLEYİN)
-         * Format: { q: "Soru", correct: "Doğru Cevap", wrong: ["Yanlış 1", "Yanlış 2", "Yanlış 3"] }
-         */
-        const QUESTION_POOLS = {
-            motor: [
-                {
-                    q: 'Motorcu tayfada "kanka rodajdayım, devri çok zorlamıyorum" lafı ne anlama gelir?',
-                    correct: 'Motoru yeni açtım/topladım, parçalar birbirine alışsın diye sakin gidiyorum',
-                    wrong: ['Depo tam dolu, hiç durmayacağım', 'Fren balatalarını yeni söktüm', 'Lastik basıncını 40 yaptım']
-                },
-                {
-                    q: 'Gazı kapattığında egzozdan "pat pat" ses geliyorsa ve sağa sola sıkarken coşuyorsa ilk akla ne gelir?',
-                    correct: 'Egzoz kaçağı / çiğ benzin / patlak muhabbeti',
-                    wrong: ['Far ampulü patlamıştır', 'Ayna gevşemiştir', 'Gösterge saati donmuştur']
-                },
-                {
-                    q: 'Şehir içinde kask takmadan veya açık kaskla yüksek sürate çıkınca yaşanan en klasik olay nedir?',
-                    correct: 'Gözler yaşarır, rüzgar sesi/uğultu beyni yorar ve sinek-böcek radar olur',
-                    wrong: ['Yakıt tüketimi düşer', 'Vitesler kendi kendine geçer', 'Lastik soğur']
-                },
-                {
-                    q: 'Yağmur ilk başladığında yolda en tehlikeli an neden o ilk 10-15 dakikadır?',
-                    correct: 'Yoldaki toz, yağ ve kir suyla karışıp sabun gibi kaygan tabaka yapar',
-                    wrong: ['Asfalt yumuşayıp erir', 'Lastikler şişer', 'Frenler ısınır']
-                },
-                {
-                    q: 'Zincir bakımı yapılmamış, kupkuru ve paslı bir zincirle gezerken ne olur?',
-                    correct: 'Şıkırtı/uğultu artar, zincir-dişli çabuk yıpranır ve kopma riski doğar',
-                    wrong: ['Motor daha az yakar', 'Süspansiyon yumuşar', 'Sele daha rahat olur']
-                },
-                {
-                    q: 'Lastik ısınmadan viraja sert girersen ne yaşarsın?',
-                    correct: 'Yol tutuşu zayıf olur, kayma/atılma ihtimali artar',
-                    wrong: ['Lastik asfaltı jilet gibi tutar', 'Egzoz sesi kısılır', 'Devir kesici devreye girer']
-                },
-                {
-                    q: 'Aküsü bitik bir motosiklette marşa basınca "tık tık" sesi geliyorsa ne anlama gelir?',
-                    correct: 'Akü voltajı marş motorunu çevirmeye yetmiyor',
-                    wrong: ['Şanzıman kilitlenmiş', 'Depoda hava kalmış', 'Debriyaj teli kopmuş']
-                },
-                {
-                    q: 'Kırmızı ışıkta dururken ayağını yere koymak yerine dengede durmaya çalışıp ayağı son anda indiren tiplere ne denir?',
-                    correct: 'Denge / lastik şovu yapan tayfa',
-                    wrong: ['Rodajcı', 'Kurye', 'Turcu']
-                },
-                {
-                    q: 'Soğuk havalarda motoru çalıştırıp hemen gazı köklemek neden sevilmez?',
-                    correct: 'Yağ henüz her yere tam dolaşmamış ve motor ısınmamış olur',
-                    wrong: ['Depo kapağı açılır', 'Fren hidroliği biter', 'Sinyaller yanmaz']
-                },
-                {
-                    q: 'Uzun yola çıkarken yanına alman gereken en temel koruyucu parçalardan biri nedir?',
-                    correct: 'Kask, mont, eldiven gibi koruyucu ekipman',
-                    wrong: ['Sadece güneş gözlüğü', 'Şemsiye', 'Termos']
-                }
-            ],
-            araba: [
-                {
-                    q: 'Sanayide ustaya "arabada avans vuruntusu var, bir de sibop ayarı kaçık galiba" dedin. Usta sana nasıl bakar?',
-                    correct: 'Sende para çok galiba, gel önce bir çay içelim',
-                    wrong: ['Gel kardeşim hemen şu bobini değiştirelim', 'O lastik havasındandır, sen devam et', 'Buna komple motor lazım']
-                },
-                {
-                    q: 'Frene basınca direksiyonda titreme hissediyorsan ilk bakılan yerlerden biri neresidir?',
-                    correct: 'Ön fren diskleri (yamulma/aşınma)',
-                    wrong: ['Silecek lastiği', 'Teyp sigortası', 'Ayna ayarı']
-                },
-                {
-                    q: 'Araçta "yağ yakma" muhabbeti döndüğünde genelde neye dikkat edilir?',
-                    correct: 'Egzozdan mavi/gri duman çıkması ve yağ seviyesinin eksilmesi',
-                    wrong: ['Cam suyunun azalması', 'Farların sararması', 'Kapı fitillerinin ötmesi']
-                },
-                {
-                    q: 'Baskı balata bitmeye yakınsa sürüşte en sık hangi belirti görülür?',
-                    correct: 'Gaza basınca devir yükselir ama araba hızlanmakta nazlanır (kaçırma)',
-                    wrong: ['Direksiyon ağırlaşır', 'Radyatör soğur', 'Kornanın sesi değişir']
-                },
-                {
-                    q: 'Kasislerden geçerken alttan "tak tuk" ya da "gacır gucur" ses geliyorsa akla ne gelir?',
-                    correct: 'Ön takım / amortisör / rotil / salıncak / burç bakımı',
-                    wrong: ['Yakıt filtresi', 'Buji kablosu', 'Anten']
-                },
-                {
-                    q: 'Hararet ibresi normalin üstüne çıkıp tırmanmaya başlarsa ilk yapman gereken nedir?',
-                    correct: 'Güvenli bir yerde durup motoru kontrol etmek, radyatör/su/fan durumuna bakmak',
-                    wrong: ['Gaza daha sert basıp rüzgarla soğutmak', 'Camları açıp müziği kısmak', 'Silecekleri çalıştırmak']
-                },
-                {
-                    q: 'Alt devirde cansız ama devirlenince açılan atmosferik bir araç için arkadaş ortamında ne denir?',
-                    correct: 'Üst devirde canlanıyor, çevirdikçe yürüyor',
-                    wrong: ['Dizel gibi torklu', 'Elektrikli gibi sessiz', 'Otomatik gibi vites atıyor']
-                },
-                {
-                    q: 'Sanayide "şunu bi bilgisayara bağlayalım" dendiğinde ne yapılıyor demektir?',
-                    correct: 'OBD arıza tespit cihazıyla beyindeki hata kodlarına bakılıyor',
-                    wrong: ['Oyun açılıyor', 'Lastik balans ayarı yapılıyor', 'Pasta-cila çekiliyor']
-                },
-                {
-                    q: 'Lastik basınçları dengesizse veya rot ayarı bozuksa araba ne yapar?',
-                    correct: 'Düz yolda bir tarafa çekme eğilimi gösterir ve lastik düzensiz aşınır',
-                    wrong: ['Vites kolu kilitlenir', 'Yakıt ibresi sıfırlanır', 'Sinyaller yanmaz']
-                },
-                {
-                    q: 'Aracı ilk çalıştırdığında akü lambası sönmüyorsa neye işaret eder?',
-                    correct: 'Şarj dinamosu / şarj sisteminde bir problem olabileceğine',
-                    wrong: ['Kapıların açık olduğuna', 'Klima gazının bittiğine', 'Camların kirli olduğuna']
-                }
-            ]
+        <!-- Soru Metni -->
+        <h2 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-snug"></h2>
+
+        <!-- Şıklar -->
+        <div id="options-container" class="space-y-2.5"></div>
+
+        <!-- Anlık Geri Bildirim & Sonraki Butonu -->
+        <div id="feedback-bar" class="hidden pt-2 border-t border-slate-800/80 flex items-center justify-between gap-3">
+          <p id="feedback-message" class="text-sm font-semibold"></p>
+          <button
+            onclick="nextQuestion()"
+            class="shrink-0 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
+          >
+            Sonraki Soru →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SONUÇ & RÜTBE KARTI EKRANI -->
+    <section id="screen-result" class="hidden animate-enter space-y-5">
+      <div id="rank-card" class="rank-card-glow relative overflow-hidden rounded-3xl bg-gradient-to-b from-slate-900 via-steel to-slate-950 border border-amber-500/40 p-6 text-center space-y-4">
+        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+          <span id="result-category-tag" class="px-3 py-1 rounded-full bg-slate-950/80 border border-slate-700 text-slate-300">
+            🚗 Araba Testi
+          </span>
+          <span class="font-display text-amber-500">GARAJQUIZ.APP</span>
+        </div>
+
+        <div class="pt-1 space-y-2">
+          <div id="result-rank-icon" class="w-20 h-20 mx-auto rounded-2xl bg-slate-950/90 border border-amber-500/30 flex items-center justify-center text-4xl">
+            🏁
+          </div>
+          <p class="text-xs font-bold uppercase tracking-widest text-amber-400">Kazanılan Rütbe</p>
+          <h2 id="result-rank-title" class="font-display text-2xl sm:text-3xl font-bold text-white"></h2>
+          <p id="result-rank-desc" class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3">
+            <p class="text-xs text-slate-400">Doğru Sayısı</p>
+            <p id="result-score" class="font-display text-2xl font-bold text-white"></p>
+          </div>
+          <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3">
+            <p class="text-xs text-slate-400">Yarışmacı</p>
+            <p id="result-player" class="font-display text-xl font-bold text-amber-400 truncate"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aksiyon Butonları -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          onclick="shareChallenge()"
+          class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
+        >
+          ⚔️ Arkadaşına Meydan Oku (Link Kopyala)
+        </button>
+        <button
+          onclick="restartSameMode()"
+          class="w-full py-3.5 px-4 rounded-xl bg-steel hover:bg-steel-light border border-slate-700 text-white font-bold text-sm transition-colors cursor-pointer"
+        >
+          🔄 Tekrar Oyna (Yeni Sorular)
+        </button>
+      </div>
+
+      <p id="share-status" class="text-center text-xs font-semibold text-emerald-400 h-4"></p>
+
+      <button
+        onclick="goHome()"
+        class="w-full py-2.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer"
+      >
+        ← Ana Menüye Dön
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 50 ADET ARABA SORUSU
+    // =========================================================================
+    const carQuestions = [
+      {
+        q: "Sanayide 'yatak sarmak' ne anlama gelir?",
+        options: ["Krank/biyel yataklarının yağsızlıktan aşınıp kaynaması", "Debriyaj balatasının sıyırması", "Triger kayışının kopması", "Radyatörün delinmesi"],
+        answer: 0
+      },
+      {
+        q: "Turbo beslemeli bir motorda 'wastegate' ne işe yarar?",
+        options: ["Yakıt pompasını soğutur", "Aşırı boost basıncını tahliye ederek turboyu korur", "Egzoz gazını katalizöre yönlendirir", "Emiş manifoldundaki vakumu artırır"],
+        answer: 1
+      },
+      {
+        q: "Kısa stroklu ve geniş çaplı (over-square) silindir yapısı neyi destekler?",
+        options: ["Düşük devirde dizel torku", "Daha yüksek devir çevirme isteği", "Daha az yağ tüketimi", "Daha uzun vites oranları"],
+        answer: 1
+      },
+      {
+        q: "Aşağıdaki araçlardan hangisi 'Wankel' (döner pistonlu) motoruyla efsaneleşmiştir?",
+        options: ["Mazda RX-7", "Honda Civic EG", "Nissan Silvia S15", "Subaru Impreza GC8"],
+        answer: 0
+      },
+      {
+        q: "Süspansiyonda 'negatif kamber' virajda nasıl bir etki sağlar?",
+        options: ["Tekerleğin üstü içeri yatar ve viraj tutuşu artar", "Tekerleğin altı dışa açılır ve direksiyon ağırlaşır", "Süspansiyon esnemesi tamamen kapanır", "Fren mesafesi iki katına çıkar"],
+        answer: 0
+      },
+      {
+        q: "Hangi şanzıman türünde vites geçişleri hidrolik kavrama ve planet dişli setleriyle yapılır?",
+        options: ["Klasik tam otomatik", "DSG / Çift kavramalı", "Sıralı (Sequential) yarış şanzımanı", "Kuru tip manuel"],
+        answer: 0
+      },
+      {
+        q: "Hararet göstergesi aniden yükseldiğinde ve kaloriferden soğuk hava geliyorsa ilk şüphelenilen nedir?",
+        options: ["Termostatın kapalı kalması veya soğutma suyu eksikliği", "Silecek suyunun bitmesi", "Akü kutup başının gevşemesi", "Alternatör kayışının gerginliği"],
+        answer: 0
+      },
+      {
+        q: "'LSD (Limited Slip Differential)' ne sağlar?",
+        options: ["İki tahrik tekerleği arasındaki hız farkını sınırlayıp tutuşu artırır", "Motor yağ basıncını sabitler", "ABS pompasının devreden çıkmasını sağlar", "Yakıt enjektör zamanlamasını değiştirir"],
+        answer: 0
+      },
+      {
+        q: "Efsanevi '2JZ-GTE' motoru hangi modelle özdeşleşmiştir?",
+        options: ["Toyota Supra Mk4", "Mitsubishi Lancer Evo VI", "Audi RS2 Avant", "BMW M3 E46"],
+        answer: 0
+      },
+      {
+        q: "Araçta 'blow-off valve' gazdan ayağı çekince ne yapar?",
+        options: ["Emiş hattındaki sıkışmış havayı tahliye eder", "Turbo pervanesini ters yönde döndürür", "Yakıt rail basıncını sıfırlar", "Egzoz kelebeğini kapatır"],
+        answer: 0
+      },
+      {
+        q: "Düşük devirde yüksek tork üreten atmosferik motorlarda hangisi öne çıkar?",
+        options: ["Daha uzun strok ve uygun emme manifoldu geometrisi", "Çok büyük tek turbo ve çok kısa vites", "Aşırı hafif volan ve dar emme kanalı", "Sadece yüksek oktan zorunluluğu"],
+        answer: 0
+      },
+      {
+        q: "Hangi marka 'Quattro' dört çeker sistemiyle ralli tarihinde iz bırakmıştır?",
+        options: ["Audi", "Peugeot", "Fiat", "Volvo"],
+        answer: 0
+      },
+      {
+        q: "Fren hidroliği zamanla ne emer ve bu durum freni nasıl etkiler?",
+        options: ["Nem emer; kaynama noktası düşer ve fren şişmesi yapabilir", "Motor yağı emer; balatalar yağlanır", "Hava emer; direksiyon sertleşir", "Frene hiçbir etkisi yoktur"],
+        answer: 0
+      },
+      {
+        q: "'Sleeper' terimi otomotiv kültüründe neyi ifade eder?",
+        options: ["Dışarıdan sıradan görünen ama kaput altında çok güçlü olan araç", "Sadece pist için soyulmuş yarış aracı", "Uzun yol kamyonu", "Fabrika çıkışı üstü açılır model"],
+        answer: 0
+      },
+      {
+        q: "Motor çalışırken yağ lambasının yanması ne anlama gelir?",
+        options: ["Yağ basıncının yetersiz olabileceğini gösterir; aracı durdurup kontrol etmelisin", "Cam suyunun azaldığını gösterir", "Sadece ampul testi yapıldığını gösterir", "Lastik basıncının düştüğünü gösterir"],
+        answer: 0
+      },
+      {
+        q: "BMW E46 M3'te yer alan ve yüksek devir çeviren atmosferik sıralı 6 silindir motor hangisidir?",
+        options: ["S54", "M50", "N20", "B58"],
+        answer: 0
+      },
+      {
+        q: "'Turbo lag' ne demektir?",
+        options: ["Gaz pedalına basıldıktan sonra turbonun istenen basıncı üretene kadar geçen gecikme", "Egzoz susturucusunun patlaması", "Vites kolunun boşluk yapması", "Radyatör fanının geç çalışması"],
+        answer: 0
+      },
+      {
+        q: "Hangi parça motorun krank milindeki titreşimleri sönümlemeye yardımcı olur?",
+        options: ["Krank kasnağı / harmonik dengeleyici", "Distribütör kapağı", "Yakıt şamandırası", "Silecek motoru"],
+        answer: 0
+      },
+      {
+        q: "Arkadan itişli (RWD) bir araçta 'oversteer' (arkadan kopma) nedir?",
+        options: ["Arka aksın virajda dışa doğru kaymaya başlaması", "Ön tekerleklerin direksiyonu dinlemeyip düz gitmesi", "Fren pedalının sertleşmesi", "Debriyajın kaçırması"],
+        answer: 0
+      },
+      {
+        q: "Önden çekişli (FWD) bir araçta viraj içinde gaza fazla basılınca sık görülen davranış nedir?",
+        options: ["Understeer (önden kayma / dışa açılma)", "Geri vitese geçme", "El freninin çekilmesi", "Direksiyonun kilitlenmesi"],
+        answer: 0
+      },
+      {
+        q: "'VTEC' sistemiyle bilinen marka hangisidir?",
+        options: ["Honda", "Mazda", "Hyundai", "Renault"],
+        answer: 0
+      },
+      {
+        q: "Triger kayışı koparsa girişim (interference) tipi bir motorda ne riski doğar?",
+        options: ["Pistonların subaplara çarparak ağır hasar vermesi", "Korna sesinin kesilmesi", "Bagaj kapağının açılması", "Klima gazının bitmesi"],
+        answer: 0
+      },
+      {
+        q: "'Intercooler' ne işe yarar?",
+        options: ["Turbo ile sıkıştırılıp ısınan havayı soğutarak yoğunluğunu artırır", "Motor yağını ısıtır", "Aküyü şarj eder", "Egzoz dumanını renklendirir"],
+        answer: 0
+      },
+      {
+        q: "Nissan Skyline GT-R R32, R33 ve R34 nesilleriyle özdeşleşen motor serisi hangisidir?",
+        options: ["RB26DETT", "SR20DE", "VQ35HR", "KA24DE"],
+        answer: 0
+      },
+      {
+        q: "Debriyaj baskı balatası bittiğinde en tipik belirti nedir?",
+        options: ["Devir yükseldiği halde hızlanmanın aynı oranda artmaması (kaçırma)", "Direksiyonun titremesi", "Farların sönmesi", "Hararetin sıfıra inmesi"],
+        answer: 0
+      },
+      {
+        q: "'Toe' (açı / klerans) ayarı bozuksa lastiklerde en sık ne görülür?",
+        options: ["Lastik sırtında düzensiz/kenar aşınması", "Jantın paslanması", "Subap kapağının çatlaması", "Yakıt deposunun delinmesi"],
+        answer: 0
+      },
+      {
+        q: "Hangi sistem frenleme sırasında tekerleklerin kilitlenmesini önleyerek direksiyon hakimiyetini korur?",
+        options: ["ABS", "TCS", "EGR", "TPMS"],
+        answer: 0
+      },
+      {
+        q: "Egzoz gazının bir kısmını yanma odasına geri göndererek NOx emisyonunu azaltan parça hangisidir?",
+        options: ["EGR valfi", "Baskı balata", "Rot başı", "Karter muhafazası"],
+        answer: 0
+      },
+      {
+        q: "Klasikleşmiş 'AE86' (Toyota Corolla Levin/Trueno) hangi sürüş tarzıyla özdeşleşmiştir?",
+        options: ["Drift / dağ inişi (touge)", "F1 pit stop", "Traktör çekişi", "Off-road kaya tırmanışı"],
+        answer: 0
+      },
+      {
+        q: "Volanın (flywheel) normalden daha hafif olması motorda nasıl bir etki yaratır?",
+        options: ["Motor devrinin daha çabuk yükselip düşmesi", "Rölantide klimanın kapanması", "Vites sayısının artması", "Direksiyonun hidrolik olması"],
+        answer: 0
+      },
+      {
+        q: "Motorda 'avansı vurmak' (detonasyon / vuruntu) neye yol açabilir?",
+        options: ["Piston ve segmanlarda ciddi hasar", "Camların buğulanması", "Sileceklerin hızlanması", "Gösterge ışığının sönmesi"],
+        answer: 0
+      },
+      {
+        q: "'Coilover' süspansiyon sisteminin temel özelliği nedir?",
+        options: ["Amortisör ve helezon yayın tek entegre ünite halinde yükseklik/sertlik ayarına izin vermesi", "Sadece arka camı ısıtması", "Yakıt pompasını devre dışı bırakması", "Far yıkama yapması"],
+        answer: 0
+      },
+      {
+        q: "Aşağıdakilerden hangisi 'boxer' (karşılıklı yatay silindir) motor düzeniyle bilinir?",
+        options: ["Subaru ve Porsche", "Fiat ve Alfa Romeo", "Peugeot ve Citroen", "Kia ve Hyundai"],
+        answer: 0
+      },
+      {
+        q: "Araçta 'karter basıncı' (kRANK karteri üflemesi) arttığında ne görülebilir?",
+        options: ["Yağ çubuğundan veya yağ kapağından duman/yağ buharı gelmesi", "Silecek suyunun taşması", "Radyatörün buz tutması", "Kornanın cızırdaması"],
+        answer: 0
+      },
+      {
+        q: "Jant 'offset (ET)' değeri azaldıkça (örneğin ET35'ten ET15'e indikçe) jant nasıl konumlanır?",
+        options: ["Dışa doğru daha fazla çıkar", "Tamamen içeri gömülür", "Çapı iki katına çıkar", "Bijon sayısı değişir"],
+        answer: 0
+      },
+      {
+        q: "'DSG' şanzımanların temel mimarisi nedir?",
+        options: ["Çift kavramalı yarı otomatik şanzıman", "CVT kayışlı şanzıman", "Tork konvertörlü klasik 4 ileri", "Sadece elektrikli tek oran"],
+        answer: 0
+      },
+      {
+        q: "Motor soğukken beyaz buhar çıkması her zaman arıza mıdır?",
+        options: ["Soğuk havalarda yoğuşma nedeniyle kısa süreli normal olabilir; sürekli yoğun beyaz duman contaya işaret edebilir", "Her zaman şanzıman bittiğini gösterir", "Her zaman lastik basıncının düşük olduğunu gösterir", "Her zaman akünün bittiğini gösterir"],
+        answer: 0
+      },
+      {
+        q: "Hangi parça alternatörden gelen elektriği düzenler ve aküyü aşırı şarjdan korur?",
+        options: ["Konjektör / voltaj regülatörü", "Rotil", "Salıncak burcu", "Egzantrik kasnağı"],
+        answer: 0
+      },
+      {
+        q: "'Restomod' ne demektir?",
+        options: ["Klasik bir aracın dış/iç karakterini koruyup modern yürür, fren veya motor teknolojisiyle yenilenmesi", "Aracın hurdaya ayrılması", "Sadece boyasının kazınması", "Plakasının iptal edilmesi"],
+        answer: 0
+      },
+      {
+        q: "Fren disklerinde 'yamulma' (warp) olduğunda frenlemede ne hissedilir?",
+        options: ["Frene basıldığında pedalda veya direksiyonda titreşim/vuruntu", "Vitesin boşa atması", "Klima kompresörünün durması", "Bagajın açılması"],
+        answer: 0
+      },
+      {
+        q: "Hangi motor tipi buji kıvılcımı olmadan sıkıştırılan havanın ısısıyla yakıtı ateşler?",
+        options: ["Dizel motor", "Wankel motor", "İki zamanlı benzinli motor", "Hidrojen yakıt hücreli motor"],
+        answer: 0
+      },
+      {
+        q: "'Strut bar' (kule gergisi) ön kuleler arasına takıldığında ne amaçlar?",
+        options: ["Şasi ön kısmının esnemesini azaltarak ön takım tepkisini netleştirmek", "Yakıt tüketimini yarıya indirmek", "Egzoz sesini susturmak", "Far ampulünü soğutmak"],
+        answer: 0
+      },
+      {
+        q: "Araçta 'sarı/turuncu motor arıza lambası' yandığında ne yapmalısın?",
+        options: ["Aracı güvenli şekilde kontrol edip OBD arıza kodu okutmak; ağır titreşim/hararet varsa durmak", "Hemen kontak kapatıp yokuş aşağı vurdurmak", "Sadece sigortayı sökmek", "Hiç aldırmadan kırmızı çizgide devir çevirmek"],
+        answer: 0
+      },
+      {
+        q: "Lancia Delta HF Integrale hangi alanın efsanesidir?",
+        options: ["Ralli (WRC) yarışları", "Formula 1 pit duvarı", "Drag yarışları", "Kamyon rallileri"],
+        answer: 0
+      },
+      {
+        q: "'Subframe' (ön/arka şasi beşiği) ne işe yarar?",
+        options: ["Süspansiyon ve aktarma organlarını taşıyıp yükü ana gövdeye yayar", "Cam sileceklerini çalıştırır", "Koltuk ısıtmasını sağlar", "Radyo antenini yükseltir"],
+        answer: 0
+      },
+      {
+        q: "Mavi renkli egzoz dumanı çoğunlukla neyin habercisidir?",
+        options: ["Motor yağının yanma odasında yakılması (segman/subap lastiği vb.)", "Cam suyunun karıştığını", "Klima gazının kaçtığını", "Lastiklerin yeni olduğunu"],
+        answer: 0
+      },
+      {
+        q: "Sanayide 'şanzıman inmesi' ne demektir?",
+        options: ["Debriyaj veya şanzıman tamiri için şanzımanın araçtan sökülüp indirilmesi", "Aracın çamura saplanması", "Havalı süspansiyonun alçalması", "Yakıt deposunun boşalması"],
+        answer: 0
+      },
+      {
+        q: "Hangi kavram motorun ürettiği döndürme kuvvetini ifade eder?",
+        options: ["Tork (Nm)", "Beygir gücü (HP)", "Sıkıştırma oranı", "Kamber açısı"],
+        answer: 0
+      },
+      {
+        q: "Beygir gücü (HP) ile tork arasındaki temel ilişki nedir?",
+        options: ["Güç, tork ile devrin çarpımıyla doğru orantılıdır", "Tork yalnızca elektrikli araçlarda bulunur", "Beygir gücü sadece fren mesafesini gösterir", "İkisi tamamen aynı fiziksel büyüklüktür"],
+        answer: 0
+      },
+      {
+        q: "Klasik 'Golf Mk1 GTI' otomotiv tarihinde neden önemlidir?",
+        options: ["Hot hatch sınıfının öncülerinden biri olarak kompakt spor otomobil akımını başlatması", "İlk uçan otomobil olması", "Altı tekerlekli üretilmesi", "Sadece tarım aracı olması"],
+        answer: 0
+      }
+    ];
+
+    // =========================================================================
+    // 50 ADET MOTOR SORUSU
+    // =========================================================================
+    const motoQuestions = [
+      {
+        q: "Motosiklette 'counter-steering' (karşı direksiyon) viraja yatarken nasıl uygulanır?",
+        options: ["Gidonu hiç kıpırdatmadan sadece ağırlık vermek", "Sola yatmak için gidonu anlık hafifçe sola itip motoru yatırmak", "Ön freni hafif sıkıp gidonu kilitlemek", "Arka frene basıp gidonu ters çevirmek"],
+        answer: 1
+      },
+      {
+        q: "Zincir aktarmalı bir motosiklette zincir aşırı gergin bırakılırsa ne olur?",
+        options: ["Arka süspansiyon esnedikçe zincir ve çıkış mili zorlanır", "Yakıt tüketimi yarıya iner", "Debriyaj balatası yanar", "Ön çatal yağ kaçırır"],
+        answer: 0
+      },
+      {
+        q: "İki zamanlı (2T) motorlarda dört zamanlılara kıyasla temel farklardan biri nedir?",
+        options: ["Her krank turunda bir iş zamanı oluşması ve yağlama mantığının farklılığı", "Subap sayısının 16 olması", "Şanzımanın bulunmaması", "Sadece dizel çalışması"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'target fixation' (hedefe kilitlenme) nedir?",
+        options: ["Tehlikeye veya viraj dışındaki engele odaklanıp istemeden oraya yönelmek", "Ayna ayarını doğru yapmak", "Vites göstergesine bakmak", "GPS rotasını takip etmek"],
+        answer: 0
+      },
+      {
+        q: "Kuru debriyajlı ve L-twin motorlu klasik çizgisiyle bilinen marka hangisidir?",
+        options: ["Ducati", "Kawasaki", "Suzuki", "Royal Enfield"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet lastiğinde 'DOT' kodu neyi gösterir?",
+        options: ["Üretim haftası/yılı ve standart uygunluk bilgisini", "Zincir baklası sayısını", "Motor yağ viskozitesini", "Jant ofset değerini"],
+        answer: 0
+      },
+      {
+        q: "Soğuk havalarda motosiklet lastiklerinin geç ısınmasının temel sebebi nedir?",
+        options: ["Kauçuk hamurunun çalışma sıcaklığına daha geç ulaşması", "Jantların büyümesi", "Fren disklerinin soğuması", "Zincirin yağlanması"],
+        answer: 0
+      },
+      {
+        q: "Aşağıdakilerden hangisi 'naked' (çıplak) motosiklet sınıfına örnektir?",
+        options: ["Yamaha MT-07", "BMW R 1250 RT", "Honda Gold Wing", "Yamaha TMAX"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette viraj içinde panikle ön freni sert sıkmak neye yol açar?",
+        options: ["Motorun dikilmeye çalışıp viraj dışına açılmasına", "Vitesin boşa düşmesine", "Gidon amortisörünün devreye girmesine", "Yakıt pompasının durmasına"],
+        answer: 0
+      },
+      {
+        q: "Hava soğutmalı bir motosiklette silindirdeki metal kanatçıkların amacı nedir?",
+        options: ["Isı dağılım yüzeyini artırarak hava akımıyla soğutmayı desteklemek", "Gürültüyü azaltmak", "Rüzgar direncini sıfırlamak", "Şasiyi güçlendirmek"],
+        answer: 0
+      },
+      {
+        q: "Zincir temizliği ve yağlaması ideal olarak ne zaman yapılır?",
+        options: ["Sürüş sonrası zincir hafif ılıkken, temizleyip uygun zincir yağı sürerek", "Motor tam kırmızı çizgide çalışırken", "Çamurlu halde hiç temizlemeden kalın gres basarak", "Sadece yılda bir kez"],
+        answer: 0
+      },
+      {
+        q: "'Quickshifter' motosiklette ne işe yarar?",
+        options: ["Debriyaj kolunu sıkmadan hızlı vites değişimi sağlar", "Lastik basıncını otomatik ayarlar", "Motoru yokuşta tutar", "Far yüksekliğini değiştirir"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet kaskında 'ECE 22.06' neyi ifade eder?",
+        options: ["Güncel kask güvenlik standart sertifikasını", "Vizör buğu önleyici spreyi", "İnterkom bluetooth sürümünü", "Kask çene kayışı uzunluğunu"],
+        answer: 0
+      },
+      {
+        q: "Scooter veya commuter motosiklette CVT şanzımanın temel çalışma mantığı nedir?",
+        options: ["Kayış ve hareketli kasnaklarla devire göre kademesiz oran değişimi", "6 ileri sıralı dişli kutusu", "Tork konvertörlü 8 ileri şanzıman", "Sadece tek sabit dişli"],
+        answer: 0
+      },
+      {
+        q: "Motosikletle yola çıkmadan önce yapılan günlük temel kontrolde ilk bakılan şeylerden biri nedir?",
+        options: ["Lastik basıncı/diş derinliği, frenler, ışıklar ve yağ/sıvı kaçakları", "Sadece sele kilidi", "Korna sesi tonu", "Plaka çerçevesi"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'slipper clutch' (kaydırmalı debriyaj) ne işe yarar?",
+        options: ["Sert vites küçültmede arka tekerleğin zıplama/kilitlenme eğilimini azaltır", "Yakıtı enjekte eder", "Aynaları katlar", "Lastiği şişirir"],
+        answer: 0
+      },
+      {
+        q: "Islak zeminde veya çizgili yolda boyalı yaya geçidi ve mazgallar neden tehlikelidir?",
+        options: ["Tutuş katsayısı asfalta göre çok daha düşük olduğu için kayma riski artar", "Lastikleri erittiği için", "Fren disklerini büyüttüğü için", "Motoru stop ettirdiği için"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'Trail braking' nedir?",
+        options: ["Viraj girişinde başlayan frenlemeyi virajın apeksine doğru yumuşatarak taşımak", "Sadece arka frene basarak durmak", "Motoru boşa alıp süzülmek", "Gidonu tam kilitlemek"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet motor yağında 'JASO MA / MA2' ibaresi neyi gösterir?",
+        options: ["Islak debriyajlı motosikletlere uygun sürtünme karakteristiğini", "Kask camı temizleyici standardını", "Lastik diş derinliğini", "Zincir bakla ölçüsünü"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'highside' (yüksekten fırlama) düşüşü genelde nasıl tetiklenir?",
+        options: ["Kayan arka tekerleğin aniden tutunup motoru ters yöne fırlatmasıyla", "Motorun dururken yan yatmasıyla", "Ayna ayarının bozulmasıyla", "Benzin kapağının açık kalmasıyla"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'lowside' düşüş nedir?",
+        options: ["Ön veya arka tekerleğin tutuşunu kaybedip motorun yana kayarak yatması", "Sele yüksekliğinin düşmesi", "Gidonun yükselmesi", "Rölantinin düşmesi"],
+        answer: 0
+      },
+      {
+        q: "Uzun yolda veya otoyolda rüzgar türbülansını ve yorgunluğu azaltmak için hangisi faydalıdır?",
+        options: ["Uygun ön cam/siperlik, kulak tıkacı ve mont/kask uyumu", "Kask kayışını gevşek bırakmak", "Aynaları kapatmak", "Tek elle hızlanmak"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet sürücüsünde 'ATGATT' ne anlama gelir?",
+        options: ["All The Gear, All The Time (Her sürüşte tam koruyucu ekipman)", "Automatic Transmission Gear Assist", "Anti-Throttle Grip System", "Air Tuned Gas Tank"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette ön fren genellikle toplam fren gücünün yaklaşık ne kadarını sağlar?",
+        options: ["Yaklaşık %70 ve üzerini (ağırlık öne transfer olduğu için)", "Sadece %10'unu", "Hiçbir katkısı yoktur", "Sadece yokuş aşağı çalışır"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet lastiğinde '180/55 ZR17' ifadesindeki '55' neyi belirtir?",
+        options: ["Yanak yüksekliğinin taban genişliğine oranını (%55)", "Jant çapını", "Azami hızı", "Zincir kalınlığını"],
+        answer: 0
+      },
+      {
+        q: "Motor bloğunun silindirlerinin yatay/karşılıklı (Boxer) dizilimiyle bilinen marka hangisidir?",
+        options: ["BMW Motorrad (R serisi)", "Aprilia", "Benelli", "Triumph"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'steering damper' (gidon amortisörü) özellikle ne zaman işe yarar?",
+        options: ["Hızlanmada ön teker hafiflediğinde veya bozuk asfaltta gidon çırpmasını sönümlemede", "Park halinde motoru dik tutmada", "Zinciri yağlamada", "Vites ışığını yakmada"],
+        answer: 0
+      },
+      {
+        q: "Zincir dişli setinde 'ön dişli küçültme' (örneğin -1 diş) nasıl bir etki verir?",
+        options: ["İvmelenme/tork hissi artar, son hız düşer ve devir yükselir", "Son hız iki katına çıkar, yakıt sıfırlanır", "Frenler iptal olur", "Debriyaj kaybolur"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'O-ring' veya 'X-ring' zincirlerin temel avantajı nedir?",
+        options: ["Baklalar arasındaki yağlayıcıyı içeride tutup toz/kiri uzak tutarak ömrü uzatması", "Zinciri paslanmaz çelikten yapması", "Yağlamaya hiç ihtiyaç bırakmaması", "Vites sayısını artırması"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet aküsü uzun süre yatarsa ne yapmak gerekir?",
+        options: ["Kutup başını sökmek veya akıllı şarj/bakım cihazına bağlamak", "Aküyü delmek", "Benzin deposuna koymak", "Lastik havasını indirmek"],
+        answer: 0
+      },
+      {
+        q: "Kask vizöründe buğu oluşmasını engellemeye yardımcı en yaygın çözüm nedir?",
+        options: ["Pinlock buğu önleyici cam veya buğu önleyici iç kaplama", "Vizörü tamamen çizmek", "Kaskı güneşte eritmek", "Çene kayışını açmak"],
+        answer: 0
+      },
+      {
+        q: "Motosikletle kör noktaya girmemek için trafikte neye dikkat etmelisin?",
+        options: ["Diğer araçların aynalarından görünür konumda kalmaya ve ani kör nokta beklememeye", "Sadece şerit çizgilerinin tam üzerinde gitmeye", "Aynaları içe çevirmeye", "Koraya sürekli basmaya"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'crossplane' krank yapısıyla bilinen popüler model hangisidir?",
+        options: ["Yamaha MT-09 / R1", "Honda PCX 125", "Vespa Primavera", "Kuba Blueberry"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet sürerken çukura veya tümseğe girerken ayaklıkta hafif yükselmek (footpeg weighting) ne sağlar?",
+        options: ["Darbenin omurgaya ve seleye doğrudan binmesini azaltıp dengeyi korur", "Motoru hızlandırır", "Kornayı çalar", "Farı söndürür"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'engine braking' (motor freni) nedir?",
+        options: ["Gazı kapatıp uygun viteste kalarak motor kompresyonuyla hızı yavaşlatmak", "Kontağı kapatıp yokuş aşağı inmek", "Ön ve arka freni aynı anda kilitlemek", "Rölanti vidasını sıkmak"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet eldiveni seçerken avuç içi ve eklem bölgelerinde ne aranmalıdır?",
+        options: ["Aşınmaya dayanıklı malzeme, darbe koruması ve bilek sabitlemesi", "Sadece ince pamuk kumaş", "Kaygan plastik kaplama", "Parmak uçlarının açık olması"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'enduro / dual-sport' sınıfı neye yöneliktir?",
+        options: ["Hem asfalt hem bozuk yol / arazi kullanımına uygun süspansiyon ve yapıya", "Sadece kapalı pist yarışına", "Sadece otoyol kruvazörlüğüne", "Yalnızca kapalı garaj sergisine"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet sürüşünde bakış nereye odaklanmalıdır?",
+        options: ["Gitmek istediğin çizgi ve viraj çıkışına (yakın ön tekerin hemen önüne çakılı kalmadan)", "Sadece kilometre sayacına", "Kendi dizine", "Arka çantaya"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet fren hidroliği ne kadar sürede bir kontrol edilip yenilenmelidir?",
+        options: ["Genelde üretici programına göre 1-2 yılda bir (nem emilimi nedeniyle)", "Hiçbir zaman", "Her benzincide", "Sadece lastik patlayınca"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'ABS' ile 'kombine fren (CBS)' arasındaki fark nedir?",
+        options: ["ABS tekerlek kilidini önler; CBS bir fren kumandasının diğer freni de oransal devreye almasını sağlar", "CBS sadece elektrikli motorlarda vardır", "ABS motoru stop ettirir", "İkisi aynı şeydir"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet sürerken yan rüzgar çıktığında ne yapmalısın?",
+        options: ["Gidonu kasmadan gevşek tutmak ve rüzgar yönüne göre hafif açı/denge vermek", "Gidonu sımsıkı kilitlemek", "Ani fren yapmak", "Ayağı yere bırakmak"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet lastiğinde 'tubeless' (iç lastiksiz) lastik delindiğinde en önemli fark nedir?",
+        options: ["İç lastikliye göre hava kaybı çoğu zaman daha kademeli olabilir ve fitil/yama uygulaması yaygındır", "Hiç hava kaçırmaz", "Lastik kendi kendine şişer", "Janta kaynaklanır"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet park ederken yan ayaklık (yan sehpa) eğimli zeminde nasıl bırakılmalıdır?",
+        options: ["Motorun devrilmeyeceği eğimde ve mümkünse 1. viteste (ve düz/sağlam zeminde)", "Boşta ve yokuş aşağı burun aşağı", "Gidon tam kilitli olmadan dik yokuşta", "Sadece ön fren açık"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'throttle body' (gaz kelebeği) temizliği ihmal edilirse ne görülebilir?",
+        options: ["Dalgalı rölanti veya gaz tepkisinde gecikme/tekleme", "Lastik dişlerinin silinmesi", "Zincirin uzaması", "Aynaların buğulanması"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet kaskının çene kayışı nasıl bağlanmalıdır?",
+        options: ["Kask başa takılıyken öne/arkaya/yukarı oynadığında çeneden sıyrılmayacak kadar sıkı", "Sallansın diye gevşek", "Sadece çene ucuna takılı", "Hiç bağlamadan"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'cruiser' tarzı motosikletlerin tipik özelliği nedir?",
+        options: ["Alçak sele, ileri alınmış ayaklıklar ve düşük devir tork odaklı rahat sürüş pozisyonu", "Yüksek arazi süspansiyonu", "Tam yatık yarış pozisyonu", "Tek silindirli scooter şasisi"],
+        answer: 0
+      },
+      {
+        q: "Yağmur başladıktan hemen sonraki ilk dakikalarda asfalt neden ekstra kayganlaşır?",
+        options: ["Yoldaki toz, yağ ve kauçuk kalıntıları suyla karışıp kaygan bir film oluşturduğu için", "Asfalt eridiği için", "Lastikler büyüdüğü için", "Rüzgar durduğu için"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet sürerken vites küçültürken 'rev-matching' (ara gaz) ne işe yarar?",
+        options: ["Alt vitesin devrini arka teker hızına yaklaştırıp vites geçişini ve arka tekeri yumuşatmak", "Yakıt tüketimini artırmak", "Kornayı çalmak", "Far ışığını yükseltmek"],
+        answer: 0
+      },
+      {
+        q: "Motosiklet lastik basıncı düşük olursa ne olur?",
+        options: ["Direksiyon ağırlaşır, lastik ısınır/esneme artar ve yol tutuşu bozulur", "Lastik ömrü iki katına çıkar", "Yakıt tüketimi düşer", "Motor gücü artar"],
+        answer: 0
+      },
+      {
+        q: "Motosiklette 'supersport' sınıfının öne çıkan özelliği nedir?",
+        options: ["Yüksek devir çeviren motor, aerodinamik grenaj ve sportif/yatık sürüş ergonomisi", "Yüksek yerden yükseklik ve bagaj kapasitesi", "Düz ayak basma alanı", "Sadece arazi çamur lastikleri"],
+        answer: 0
+      }
+    ];
+
+    // =========================================================================
+    // OYUN MOTORU
+    // =========================================================================
+    const QUESTIONS_PER_ROUND = 10;
+    const SECONDS_PER_QUESTION = 15;
+
+    let currentMode = 'car';
+    let roundQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let timeLeft = SECONDS_PER_QUESTION;
+    let timerId = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getRank(correctCount, totalCount) {
+      const ratio = correctCount / totalCount;
+      if (ratio >= 0.9) {
+        return {
+          icon: "🏆",
+          title: "Garaj Efsanesi",
+          desc: "Sanayi, teknik ve sürüş dinamiklerinde nokta atışı. Kimse kolay kolay bu skoru geçemez."
         };
+      }
+      if (ratio >= 0.7) {
+        return {
+          icon: "⚡",
+          title: "Cadde / Makas Ustası",
+          desc: "Sağlam bilgi, keskin refleks. Rakibine meydan okumak için tam kıvamında bir skor."
+        };
+      }
+      if (ratio >= 0.4) {
+        return {
+          icon: "🔧",
+          title: "Çırak / Pist Adayı",
+          desc: "Temel sağlam; birkaç tur daha atınca rütbeyi üst seviyelere taşırsın."
+        };
+      }
+      return {
+        icon: "🛠️",
+        title: "Sanayi Çaylağı",
+        desc: "Isınma turu tamamlandı. Yeni sorularla tekrar girip skoru büyütme zamanı!"
+      };
+    }
 
-        // Oyun Durum Değişkenleri
-        const QUESTION_DURATION = 15; // Saniye
-        const QUESTIONS_PER_ROUND = 10;
+    function showScreen(screenId) {
+      ['screen-home', 'screen-quiz', 'screen-result'].forEach((id) => {
+        document.getElementById(id).classList.toggle('hidden', id !== screenId);
+      });
+    }
 
-        let currentCategory = 'araba';
-        let activeQuestions = [];
-        let currentIndex = 0;
-        let score = 0;
-        let speedBonus = 0;
-        let timeLeft = QUESTION_DURATION;
-        let timerInterval = null;
-        let autoAdvanceTimeout = null;
-        let isLocked = false;
-        let lastShareText = '';
+    function checkChallengeParam() {
+      const params = new URLSearchParams(window.location.search);
+      const challenger = params.get('challenger');
+      const cScore = params.get('score');
+      const cTotal = params.get('total') || QUESTIONS_PER_ROUND;
+      const cMode = params.get('mode');
 
-        // Fisher-Yates Karıştırma Algoritması (Hem soruları hem şıkları rastgele yapmak için)
-        function shuffleArray(array) {
-            const arr = [...array];
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
+      if (challenger && cScore !== null) {
+        const banner = document.getElementById('challenge-banner');
+        const text = document.getElementById('challenge-text');
+        const modeLabel = cMode === 'moto' ? 'Motor Testi' : 'Araba Testi';
+        text.textContent = `${challenger}, ${modeLabel}'nde ${cScore}/${cTotal} yaptı! Geçebilir misin?`;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function startQuiz(mode) {
+      currentMode = mode;
+      const pool = mode === 'moto' ? motoQuestions : carQuestions;
+      roundQuestions = shuffleArray(pool).slice(0, QUESTIONS_PER_ROUND);
+      currentIndex = 0;
+      score = 0;
+      showScreen('screen-quiz');
+      renderQuestion();
+    }
+
+    function restartSameMode() {
+      startQuiz(currentMode);
+    }
+
+    function goHome() {
+      clearInterval(timerId);
+      showScreen('screen-home');
+    }
+
+    function renderQuestion() {
+      clearInterval(timerId);
+      answered = false;
+      timeLeft = SECONDS_PER_QUESTION;
+
+      const qObj = roundQuestions[currentIndex];
+      const isMoto = currentMode === 'moto';
+
+      document.getElementById('quiz-badge').textContent = isMoto ? '🏍️ Motor Testi' : '🚗 Araba Testi';
+      document.getElementById('question-counter').textContent = `Soru ${currentIndex + 1}/${roundQuestions.length}`;
+      document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / roundQuestions.length) * 100}%`;
+      document.getElementById('question-text').textContent = qObj.q;
+
+      const feedbackBar = document.getElementById('feedback-bar');
+      feedbackBar.classList.add('hidden');
+      document.getElementById('feedback-message').textContent = '';
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      // Şıkları karıştırırken doğru şıkkı takip et
+      const indexedOptions = qObj.options.map((optText, idx) => ({
+        text: optText,
+        isCorrect: idx === qObj.answer
+      }));
+      const shuffledOptions = shuffleArray(indexedOptions);
+
+      shuffledOptions.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className =
+          'w-full text-left px-4 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-sm sm:text-base text-slate-100 font-medium transition-all cursor-pointer flex items-start gap-3';
+        const letter = ['A', 'B', 'C', 'D'][i] || '';
+        btn.innerHTML = `<span class="font-display font-bold text-amber-400 shrink-0">${letter})</span><span>${opt.text}</span>`;
+        btn.onclick = () => selectOption(btn, opt.isCorrect, shuffledOptions);
+        optionsContainer.appendChild(btn);
+      });
+
+      updateTimerUI();
+      timerId = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          handleTimeout(shuffledOptions);
         }
+      }, 1000);
+    }
 
-        // Ekran Geçiş Yardımcısı
-        function showScreen(screenId) {
-            ['screen-home', 'screen-quiz', 'screen-result'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            const target = document.getElementById(screenId);
-            target.classList.remove('hidden');
-            target.classList.remove('animate-enter');
-            void target.offsetWidth; // Animasyonu yeniden tetikle
-            target.classList.add('animate-enter');
+    function updateTimerUI() {
+      const timerBadge = document.getElementById('timer-badge');
+      timerBadge.textContent = `${timeLeft}s`;
+      if (timeLeft <= 4) {
+        timerBadge.className = 'px-2.5 py-1 rounded-lg bg-rose-950/90 border border-rose-500 text-rose-300 font-mono font-bold';
+      } else {
+        timerBadge.className = 'px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-400 font-mono';
+      }
+    }
+
+    function lockOptions(shuffledOptions) {
+      const buttons = document.getElementById('options-container').querySelectorAll('button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-slate-800', 'cursor-pointer');
+        if (shuffledOptions[idx].isCorrect) {
+          btn.classList.remove('bg-slate-900/90', 'border-slate-700/80');
+          btn.classList.add('bg-emerald-950/70', 'border-emerald-500', 'text-emerald-200');
         }
+      });
+    }
 
-        // Ana Ekrana Dön
-        function goHome() {
-            clearTimers();
-            document.getElementById('header-badge').classList.add('hidden');
-            showScreen('screen-home');
-        }
+    function selectOption(clickedBtn, isCorrect, shuffledOptions) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerId);
+      lockOptions(shuffledOptions);
 
-        // Zamanlayıcıları Temizle
-        function clearTimers() {
-            if (timerInterval) clearInterval(timerInterval);
-            if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
-            timerInterval = null;
-            autoAdvanceTimeout = null;
-        }
+      const feedbackMsg = document.getElementById('feedback-message');
+      if (isCorrect) {
+        score++;
+        feedbackMsg.textContent = '✅ Doğru! Rütbeye bir adım daha.';
+        feedbackMsg.className = 'text-sm font-semibold text-emerald-400';
+      } else {
+        clickedBtn.classList.remove('bg-slate-900/90', 'border-slate-700/80');
+        clickedBtn.classList.add('bg-rose-950/70', 'border-rose-500', 'text-rose-200');
+        feedbackMsg.textContent = '❌ Yanlış! Doğru cevap yeşille işaretlendi.';
+        feedbackMsg.className = 'text-sm font-semibold text-rose-400';
+      }
 
-        // Testi Başlat
-        function startQuiz(category) {
-            clearTimers();
-            currentCategory = category;
-            currentIndex = 0;
-            score = 0;
-            speedBonus = 0;
+      document.getElementById('feedback-bar').classList.remove('hidden');
+    }
 
-            // Havuzdan rastgele 10 soru seç
-            const pool = QUESTION_POOLS[category] || QUESTION_POOLS.araba;
-            activeQuestions = shuffleArray(pool).slice(0, QUESTIONS_PER_ROUND);
+    function handleTimeout(shuffledOptions) {
+      if (answered) return;
+      answered = true;
+      lockOptions(shuffledOptions);
 
-            // Kategori rozetlerini güncelle
-            const badgeEl = document.getElementById('quiz-category-badge');
-            const headerBadge = document.getElementById('header-badge');
-            headerBadge.classList.remove('hidden');
+      const feedbackMsg = document.getElementById('feedback-message');
+      feedbackMsg.textContent = '⏱️ Süre doldu! Doğru cevap yeşille işaretlendi.';
+      feedbackMsg.className = 'text-sm font-semibold text-amber-400';
+      document.getElementById('feedback-bar').classList.remove('hidden');
+    }
 
-            if (category === 'motor') {
-                badgeEl.innerHTML = '🏍️ Motor Testi';
-                badgeEl.className = 'px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-400 border border-cyan-500/30';
-                headerBadge.textContent = '🏍️ Motor Modu';
-            } else {
-                badgeEl.innerHTML = '🚗 Araba Testi';
-                badgeEl.className = 'px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30';
-                headerBadge.textContent = '🚗 Araba Modu';
-            }
+    function nextQuestion() {
+      if (currentIndex + 1 < roundQuestions.length) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
 
-            showScreen('screen-quiz');
-            renderQuestion();
-        }
+    function showResult() {
+      clearInterval(timerId);
+      const total = roundQuestions.length;
+      const rank = getRank(score, total);
+      const rawName = document.getElementById('player-name').value.trim();
+      const playerName = rawName || 'Garaj Pilotu';
+      const isMoto = currentMode === 'moto';
 
-        // Aynı Kategoriyi Tekrar Oyna
-        function replayQuiz() {
-            startQuiz(currentCategory);
-        }
+      document.getElementById('result-category-tag').textContent = isMoto ? '🏍️ Motor Testi' : '🚗 Araba Testi';
+      document.getElementById('result-rank-icon').textContent = rank.icon;
+      document.getElementById('result-rank-title').textContent = rank.title;
+      document.getElementById('result-rank-desc').textContent = rank.desc;
+      document.getElementById('result-score').textContent = `${score}/${total}`;
+      document.getElementById('result-player').textContent = playerName;
+      document.getElementById('share-status').textContent = '';
 
-        // Soruyu Ekrana Bas
-        function renderQuestion() {
-            clearTimers();
-            isLocked = false;
+      showScreen('screen-result');
+    }
 
-            const qObj = activeQuestions[currentIndex];
-            const total = activeQuestions.length;
+    function shareChallenge() {
+      const rawName = document.getElementById('player-name').value.trim();
+      const challenger = rawName || 'Bir Arkadaşın';
+      const total = roundQuestions.length;
 
-            // Üst sayaç ve ilerleme güncelle
-            document.getElementById('quiz-progress-text').textContent = `${currentIndex + 1} / ${total}`;
-            document.getElementById('quiz-score-text').textContent = score;
-            document.getElementById('question-number-label').textContent = `Soru ${currentIndex + 1}`;
-            document.getElementById('question-text').textContent = qObj.q;
+      const url = new URL(window.location.href);
+      url.searchParams.set('challenger', challenger);
+      url.searchParams.set('score', String(score));
+      url.searchParams.set('total', String(total));
+      url.searchParams.set('mode', currentMode);
 
-            // Geri bildirim barını gizle
-            document.getElementById('feedback-bar').classList.add('hidden');
+      const shareUrl = url.toString();
+      const statusEl = document.getElementById('share-status');
 
-            // Şıkları oluştur ve rastgele karıştır
-            const allOptions = shuffleArray([
-                { text: qObj.correct, isCorrect: true },
-                ...qObj.wrong.map(w => ({ text: w, isCorrect: false }))
-            ]);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(
+          () => {
+            statusEl.textContent = 'Meydan okuma linki kopyalandı! WhatsApp’a yapıştırıp atabilirsin.';
+          },
+          () => {
+            prompt('Meydan okuma linkini kopyala:', shareUrl);
+          }
+        );
+      } else {
+        prompt('Meydan okuma linkini kopyala:', shareUrl);
+      }
+    }
 
-            const letters = ['A', 'B', 'C', 'D'];
-            const container = document.getElementById('options-container');
-            container.innerHTML = '';
-
-            allOptions.forEach((opt, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.dataset.correct = opt.isCorrect ? '1' : '0';
-                btn.className = 'option-btn w-full text-left p-4 rounded-xl bg-steel/70 hover:bg-steel border border-slate-700/80 hover:border-slate-500 flex items-start gap-3.5 focus:outline-none';
-                btn.innerHTML = `
-                    <span class="opt-letter shrink-0 w-7 h-7 rounded-lg bg-garage border border-slate-700 flex items-center justify-center font-display font-bold text-xs text-slate-300 mt-0.5">
-                        ${letters[idx]}
-                    </span>
-                    <span class="text-sm sm:text-base font-medium text-slate-100 leading-snug">
-                        ${opt.text}
-                    </span>
-                `;
-                btn.onclick = () => handleAnswer(btn, opt.isCorrect);
-                container.appendChild(btn);
-            });
-
-            startTimer();
-        }
-
-        // 15 Saniyelik Geri Sayımı Başlat
-        function startTimer() {
-            timeLeft = QUESTION_DURATION;
-            const timerSecondsEl = document.getElementById('timer-seconds');
-            const timerBarEl = document.getElementById('timer-bar');
-            const timerPillEl = document.getElementById('timer-pill');
-
-            timerSecondsEl.textContent = timeLeft;
-            timerBarEl.style.width = '100%';
-            timerBarEl.className = 'h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-100 ease-linear';
-            timerPillEl.className = 'flex items-center gap-1.5 px-3 py-1 rounded-lg bg-steel border border-slate-700 font-display font-bold text-sm text-amber-400';
-
-            const startTime = Date.now();
-            const totalMs = QUESTION_DURATION * 1000;
-
-            timerInterval = setInterval(() => {
-                if (isLocked) return;
-
-                const elapsed = Date.now() - startTime;
-                const remainingMs = Math.max(0, totalMs - elapsed);
-                const remainingSec = Math.ceil(remainingMs / 1000);
-                const pct = (remainingMs / totalMs) * 100;
-
-                timerSecondsEl.textContent = remainingSec;
-                timerBarEl.style.width = `${pct}%`;
-
-                // Son 5 saniyede kırmızı uyarı rengine geç
-                if (remainingSec <= 5) {
-                    timerBarEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-100 ease-linear';
-                    timerPillEl.className = 'flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 font-display font-bold text-sm text-rose-400 animate-pulse';
-                }
-
-                if (remainingMs <= 0) {
-                    handleTimeUp();
-                }
-            }, 100);
-        }
-
-        // Kullanıcı Şık Seçtiğinde
-        function handleAnswer(selectedBtn, isCorrect) {
-            if (isLocked) return;
-            isLocked = true;
-            clearTimers();
-
-            const remainingSec = parseInt(document.getElementById('timer-seconds').textContent, 10) || 0;
-            const buttons = document.querySelectorAll('#options-container .option-btn');
-
-            buttons.forEach(btn => {
-                btn.disabled = true;
-                const btnCorrect = btn.dataset.correct === '1';
-
-                if (btnCorrect) {
-                    btn.className = 'option-btn w-full text-left p-4 rounded-xl bg-emerald-500/20 border-2 border-emerald-500 flex items-start gap-3.5';
-                    btn.querySelector('.opt-letter').className = 'opt-letter shrink-0 w-7 h-7 rounded-lg bg-emerald-500 text-black flex items-center justify-center font-display font-bold text-xs mt-0.5';
-                } else if (btn === selectedBtn && !isCorrect) {
-                    btn.className = 'option-btn w-full text-left p-4 rounded-xl bg-rose-500/20 border-2 border-rose-500 flex items-start gap-3.5';
-                    btn.querySelector('.opt-letter').className = 'opt-letter shrink-0 w-7 h-7 rounded-lg bg-rose-500 text-white flex items-center justify-center font-display font-bold text-xs mt-0.5';
-                } else {
-                    btn.classList.add('opacity-45');
-                }
-            });
-
-            const feedbackBar = document.getElementById('feedback-bar');
-            const feedbackMsg = document.getElementById('feedback-message');
-            feedbackBar.classList.remove('hidden');
-
-            if (isCorrect) {
-                score++;
-                speedBonus += Math.max(2, remainingSec); // Hızlı bilene ekstra hız puanı
-                document.getElementById('quiz-score-text').textContent = score;
-                feedbackMsg.textContent = '🔥 Tam isabet! Temiz bildin.';
-                feedbackMsg.className = 'text-sm font-bold text-emerald-400';
-            } else {
-                feedbackMsg.textContent = '❌ Yanlış şık! Doğrusu yeşille işaretlendi.';
-                feedbackMsg.className = 'text-sm font-bold text-rose-400';
-            }
-
-            // 1.3 saniye sonra otomatik sonraki soruya geç
-            autoAdvanceTimeout = setTimeout(() => {
-                nextQuestion();
-            }, 1300);
-        }
-
-        // Süre Dolduğunda
-        function handleTimeUp() {
-            if (isLocked) return;
-            isLocked = true;
-            clearTimers();
-
-            const buttons = document.querySelectorAll('#options-container .option-btn');
-            buttons.forEach(btn => {
-                btn.disabled = true;
-                if (btn.dataset.correct === '1') {
-                    btn.className = 'option-btn w-full text-left p-4 rounded-xl bg-emerald-500/20 border-2 border-emerald-500 flex items-start gap-3.5';
-                    btn.querySelector('.opt-letter').className = 'opt-letter shrink-0 w-7 h-7 rounded-lg bg-emerald-500 text-black flex items-center justify-center font-display font-bold text-xs mt-0.5';
-                } else {
-                    btn.classList.add('opacity-45');
-                }
-            });
-
-            const feedbackBar = document.getElementById('feedback-bar');
-            const feedbackMsg = document.getElementById('feedback-message');
-            feedbackBar.classList.remove('hidden');
-            feedbackMsg.textContent = '⏰ Süre bitti kanka! Geç kaldın.';
-            feedbackMsg.className = 'text-sm font-bold text-amber-400';
-
-            autoAdvanceTimeout = setTimeout(() => {
-                nextQuestion();
-            }, 1400);
-        }
-
-        // Sonraki Soru veya Sonuç Ekranı
-        function nextQuestion() {
-            clearTimers();
-            currentIndex++;
-            if (currentIndex < activeQuestions.length) {
-                renderQuestion();
-            } else {
-                showResults();
-            }
-        }
-
-        // Rütbe Hesapla ve Sonuç Kartını Göster
-        function showResults() {
-            clearTimers();
-            const total = activeQuestions.length;
-            const accuracy = Math.round((score / total) * 100);
-
-            let rankIcon = '🚌';
-            let rankTitle = 'Yaya / Otobüscü Modu';
-            let rankDesc = 'Kanka sen şimdilik durağa yürüyerek git, oradan bakarız.';
-            let borderClass = 'border-slate-600';
-
-            if (score >= 9) {
-                rankIcon = '👑';
-                rankTitle = 'Garaj Efsanesi';
-                rankDesc = 'Kulağın egzoz sesinden arıza okuyor, sanayide kimse seni kandıramaz.';
-                borderClass = 'border-amber-400';
-            } else if (score >= 7) {
-                rankIcon = '🏁';
-                rankTitle = 'Cadde / Makas Ustası';
-                rankDesc = 'Gazı açınca neyin ne olduğunu çözüyorsun, boş değilmişsin.';
-                borderClass = 'border-cyan-400';
-            } else if (score >= 4) {
-                rankIcon = '🔧';
-                rankTitle = 'Sanayi Çırağı';
-                rankDesc = 'Anahtar tutmayı biliyorsun ama usta gelince kenara çekilmen lazım.';
-                borderClass = 'border-emerald-400';
-            }
-
-            const catLabel = currentCategory === 'motor' ? '🏍️ Motor Testi' : '🚗 Araba Testi';
-            document.getElementById('result-category-tag').textContent = catLabel;
-            document.getElementById('result-rank-icon').textContent = rankIcon;
-            document.getElementById('result-rank-title').textContent = rankTitle;
-            document.getElementById('result-rank-desc').textContent = `"${rankDesc}"`;
-            document.getElementById('result-score').textContent = `${score}/${total}`;
-            document.getElementById('result-accuracy').textContent = `%${accuracy}`;
-            document.getElementById('result-speed-bonus').textContent = `+${speedBonus}`;
-
-            const cardEl = document.getElementById('rank-card');
-            cardEl.className = `rank-card-glow relative overflow-hidden bg-gradient-to-b from-garage to-[#0e1116] border-2 ${borderClass} rounded-3xl p-6 sm:p-8 text-center shadow-2xl space-y-5`;
-
-            // Paylaşım metnini hazırla
-            lastShareText = `GarajQuiz (${catLabel}) Sonucum:\n${rankIcon} Rütbe: ${rankTitle}\n🎯 Skor: ${score}/${total} (%${accuracy} isabet)\n"${rankDesc}"\nSen de bilgini test et!`;
-
-            showScreen('screen-result');
-        }
-
-        // Sonucu Panoya Kopyala (Iframe ve Mobil Uyumlu Fallback ile)
-        function copyShareResult() {
-            const textArea = document.createElement('textarea');
-            textArea.value = lastShareText;
-            textArea.style.position = 'fixed';
-            textArea.style.left = '-9999px';
-            document.body.appendChild(textArea);
-            textArea.select();
-
-            try {
-                document.execCommand('copy');
-                showToast('Rütbe sonucun panoya kopyalandı! Yapıştır paylaş.');
-            } catch (err) {
-                showToast('Kopyalanamadı, kartın ekran görüntüsünü alabilirsin.');
-            }
-            document.body.removeChild(textArea);
-        }
-
-        // Toast Bildirim Göster
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-text').textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-2');
-            toast.classList.add('opacity-100', 'translate-y-0');
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                toast.classList.remove('opacity-100', 'translate-y-0');
-            }, 2600);
-        }
-    </script>
+    checkChallengeParam();
+  </script>
 </body>
 </html>
